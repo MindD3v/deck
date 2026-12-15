@@ -1,0 +1,5 @@
+.DS_Store
+.claude/settings.local.json
+__pycache__/
+scryfall_cache.json
+ManaBox_Collection.csv.bak

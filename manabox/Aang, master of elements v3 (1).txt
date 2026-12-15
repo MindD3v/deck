@@ -1,0 +1,93 @@
+// COMMANDER
+1 Avatar Aang (TLA) 308
+
+1 Aang's Journey (TLA) 1
+1 Aang, Swift Savior (TLA) 204
+1 Aang, at the Crossroads (TLA) 203
+1 Aang, the Last Airbender (TLA) 4
+1 Airbender Ascension (TLA) 6
+1 Airbender's Reversal (TLA) 7
+1 Airbending Lesson (TLA) 8
+1 Airship Engine Room (TLA) 265
+1 An Offer You Can't Refuse (FDN) 160
+1 Appa, Steadfast Guardian (TLA) 10 *F*
+1 Arcane Signet (TLE) 315
+1 Avatar's Wrath (TLA) 12
+1 Ba Sing Se (TLA) 266
+1 Barrels of Blasting Jelly (TLA) 254
+1 Birds of Paradise (LTC) 235
+1 Blood Crypt (ECL) 262
+1 Boiling Rock Prison (TLA) 267
+1 Breeding Pool (RVR) 293
+1 Cascading Cataracts (M3C) 326
+1 Chromatic Lantern (TMC) 58
+1 Command Tower (LCC) 325
+1 Counterspell (FCA) 4
+1 Crashing Wave (TLA) 300
+1 Cycle of Renewal (TLA) 170
+1 Day of Black Sun (TLA) 94
+1 Deflecting Swat (TLE) 311
+1 Earth King's Lieutenant (TLA) 217
+1 Earthbender Ascension (TLA) 175
+1 Earthbending Lesson (TLA) 176
+1 Energybending (TLA) 2 *F*
+1 Enter the Avatar State (TLA) 18
+1 Exotic Orchard (ECC) 148
+1 Fabled Passage (BLB) 252
+1 Farseek (TDC) 255
+1 Fire Lord Zuko (TLA) 315
+1 Fire Nation Palace (TLA) 268
+1 Firebender Ascension (TLA) 137
+4 Forest (SOS) 280
+1 Generous Gift (LCC) 128
+1 Godless Shrine (RVR) 294
+1 Gran-Gran (PW25) 14 *F*
+1 Great Divide Guide (TLA) 181
+1 Hallowed Fountain (RTR) 241
+1 Haru, Hidden Talent (TLA) 182
+1 Hermitic Herbalist (TLA) 226
+1 Heroic Intervention (SLD) 1872 *F*
+1 Iroh, Grand Lotus (TLA) 227 *F*
+4 Island (SOS) 274
+1 It'll Quench Ya! (TLA) 58
+1 Katara, Water Tribe's Hope (TLA) 231
+1 Katara, the Fearless (PURL) 2025-3 *F*
+1 Kyoshi Village (TLA) 271
+1 Lightning Greaves (SLD) 2526 *F*
+1 Meditation Pools (TLA) 272
+1 Momo, Friendly Flier (TLA) 394 *F*
+2 Mountain (SOS) 278
+1 Mystic Remora (ICE) 87
+1 Nature's Lore (EOC) 101
+1 North Pole Gates (TLA) 274
+1 North Pole Patrol (TLA) 65
+1 Origin of Metalbending (TLA) 187
+1 Overgrown Tomb (ECL) 266
+1 Path of Ancestry (PIP) 279
+2 Plains (SOS) 272
+1 Rampant Growth (TDC) 265
+1 Return to Nature (MOC) 309
+1 Sacred Foundry (EOE) 256
+1 Shared Roots (TLA) 196
+1 Sokka, Tenacious Tactician (TLA) 242
+1 Sol Ring (SLD) IFIYW-5 *F*
+1 Spirit Water Revival (TLA) 73
+1 Steam Vents (RVR) 298
+1 Stomping Ground (RVR) 299
+1 Sun Warriors (TLA) 244
+1 Sun-Blessed Peak (TLA) 280
+2 Swamp (SOS) 276
+1 Swiftfoot Boots (TLE) 317
+1 Swords to Plowshares (TDC) 134
+1 Temple Garden (RVR) 300
+1 The Legend of Roku (TLA) 145
+1 The Lion-Turtle (TLA) 232
+1 Toph, the Blind Bandit (TLA) 198
+1 Toph, the First Metalbender (TLA) 353
+1 Uncle Iroh (TLA) 248
+1 Waterbender Ascension (TLA) 79
+1 Waterbending Lesson (TLA) 80
+1 Watery Grave (EOE) 261
+1 Wayfarer's Bauble (PF26) 1 *F*
+1 Yue, the Moon Spirit (TLA) 83
+1 Zuko, Exiled Prince (TLA) 163

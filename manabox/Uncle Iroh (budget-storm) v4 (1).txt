@@ -1,0 +1,86 @@
+// COMMANDER
+1 Iroh, Grand Lotus (TLA) 227 *F*
+
+1 Abandon Attachments (TLA) 205
+1 Accumulate Wisdom (TLA) 44
+1 Aetherflux Reservoir (KLD) 192
+1 Alchemist's Refuge (LCC) 318
+1 Arcane Denial (DRC) 70
+1 Arcane Signet (TLE) 315
+1 Archmage Emeritus (FIC) 261
+1 Baral, Chief of Compliance (MUL) 8
+1 Beast Within (WHO) 228
+1 Blasphemous Act (LTC) 211
+1 Boomerang Basics (TLA) 46
+1 Brain Freeze (SLC) 2
+1 Brainstorm (TLE) 155 *F*
+1 Breeding Pool (RNA) 246
+1 Cascade Bluffs (EOC) 153
+1 Cephalid Coliseum (TDC) 349
+1 Chakra Meditation (TLE) 91
+1 Combustion Technique (TLA) 128
+1 Command Tower (LCC) 325
+1 Consider (TDC) 148
+1 Coruscation Mage (BLB) 131
+1 Counterspell (FCA) 4
+1 Desperate Ritual (MMA) 110
+1 Dualcaster Mage (C21) 165
+1 Energybending (TLA) 2
+1 Exotic Orchard (EOC) 159
+1 Expressive Iteration (SLD) 2305 *F*
+1 Faithless Looting (TDC) 213
+1 Farseek (TDC) 255
+1 Firebending Lesson (TLA) 138
+1 Flooded Grove (TDC) 364
+6 Forest (ECL) 273
+1 Frantic Search (TLE) 159
+1 Gamble (TLE) 312
+1 Gitaxian Probe (NPH) 35
+1 Goblin Electromancer (OTC) 228
+1 Gran-Gran (TLA) 54
+1 Grapeshot (DMR) 125
+1 Guttersnipe (CMM) 229 *F*
+1 Hinterland Harbor (LTC) 317
+1 Iroh's Demonstration (TLA) 141
+6 Island (ECL) 270
+1 It'll Quench Ya! (TLA) 58
+1 Izzet Signet (TDC) 320
+1 Karplusan Forest (EOC) 164
+1 Lightning Greaves (TDC) 102
+1 Mana Geyser (TDC) 223
+1 Manamorphose (2XM) 208
+1 Mizzix's Mastery (FCA) 41
+7 Mountain (ECL) 272
+1 Mystical Tutor (DMR) 60
+1 Nature's Claim (FCA) 47
+1 Nature's Lore (SLD) 2278 *F*
+1 Octopus Form (TLA) 66 *F*
+1 Opt (LTC) 194
+1 Origin of Metalbending (TLA) 187
+1 Past in Flames (SLD) 2303 *F*
+1 Ponder (LRW) 79
+1 Preordain (SLD) 2301 *F*
+1 Pyretic Ritual (M11) 153
+1 Rejuvenating Springs (LTC) 325
+1 Rite of Flame (SLD) 2209
+1 Secrets of the Dead (C19) 95
+1 Seething Song (C21) 179
+1 Shared Roots (TLA) 196
+1 Shivan Reef (BLC) 331
+1 Sleight of Hand (SOA) 87
+1 Sol Ring (TLE) 316
+1 Solstice Revelations (TLA) 153
+1 Spire Garden (TMC) 75
+1 Steam Vents (GRN) 257
+1 Stomping Ground (GTC) 247
+1 Storm-Kiln Artist (TDC) 235
+1 Stormcatch Mentor (BLB) 234
+1 Swan Song (C16) 98
+1 Talisman of Curiosity (WHO) 249
+1 Thornspire Verge (DSK) 270
+1 Three Visits (FIC) 315
+1 Twinflame (2X2) 129
+1 Underworld Breach (PZA) 10
+1 Veyran, Voice of Duality (TDC) 310
+1 Windfall (CM2) 55
+1 Yavimaya Coast (BLC) 355

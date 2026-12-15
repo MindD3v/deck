@@ -1,0 +1,542 @@
+"Colors","CMC","Name","Rarity","Type","Card Kingdom","TCGPlayer","Face to Face","Cardmarket","Cardhoarder","Salt","Decks","Inclusion","Potential Decks","Synergy","Effect"
+"undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined",""
+"G,U","4","Lessons from Life","uncommon","Sorcery","0.35","0.29","0.35","0.19","0.01","0","7","7","194","0.03","Draw three cards. You may put a land card from your hand onto the battlefield tapped."
+"U","3","Irma, Part-Time Mutant","rare","Creature","8.49","6.53","8.61","4.43","undefined","0","5","5","194","0.01","At the beginning of combat on your turn, Irma becomes a copy of up to one other target creature you control, except her name is Irma, Part-Time Mutant and she has this ability. Then put a +1/+1 counter on her."
+"W","3","High-Flying Ace","common","Creature","0.35","0.2","0.21","0.03","0.01","0","4","4","191","0.02","Flying
+{3}{W}: Target creature without flying gains flying until end of turn. Activate only as a sorcery."
+"W","1","Featherbrained Filcher","uncommon","Creature","0.35","0.24","0.21","0.07","0.01","0","3","3","194","0.01","Flying
+When this creature leaves the battlefield, create a Food token. (It's an artifact with ""{2}, {T}, Sacrifice this token: You gain 3 life."")"
+"W","4","East Wind Avatar","common","Creature","0.35","0.19","0.21","0.04","0.01","0","2","2","185","0.01","Flying, vigilance
+Alliance — Whenever another creature you control enters, this creature gets +1/+0 until end of turn."
+"undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined",""
+"G","1","Sazh's Chocobo","uncommon","Creature","1.49","1.03","1.79","0.69","0.21","0.36842105263157887","702","702","766","0.84","Landfall — Whenever a land you control enters, put a +1/+1 counter on this creature."
+"G","5","Chocobo Racetrack","uncommon","Artifact","0.35","0.36","0.35","0.14","0.03","0.27522935779816526","670","670","751","0.82","Landfall — Whenever a land you control enters, create a 2/2 green Bird creature token with ""Whenever a land you control enters, this token gets +1/+0 until end of turn."""
+"W,U","5","Kastral, the Windcrested","rare","Creature","0.69","0.4","0.54","0.23","0.02","0.35","669","669","766","0.81","Flying
+Whenever one or more Birds you control deal combat damage to a player, choose one —
+• You may put a Bird creature card from your hand or graveyard onto the battlefield with a finality counter on it.
+• Put a +1/+1 counter on each Bird you control.
+• Draw a card."
+"G","2","Sidequest: Raise a Chocobo","uncommon","Enchantment","0.35","0.27","0.35","0.11","0.03","0.2815533980582524","660","660","751","0.8","When this enchantment enters, create a 2/2 green Bird creature token with ""Whenever a land you control enters, this token gets +1/+0 until end of turn.""
+At the beginning of your first main phase, if you control four or more Birds, transform this enchantment.
+When this permanent transforms into Black Chocobo, search your library for a land card, put it onto the battlefield tapped, then shuffle.
+Landfall — Whenever a land you control enters, Birds you control get +1/+0 until end of turn."
+"G","5","Bartz and Boko","rare","Creature","0.49","0.4","0.35","0.23","0.02","0.42105263157894735","657","657","766","0.78","Affinity for Birds (This spell costs {1} less to cast for each Bird you control.)
+When Bartz and Boko enters, each other Bird you control deals damage equal to its power to target creature an opponent controls."
+"G","3","Traveling Chocobo","mythic","Creature","20.99","18.5","22.26","20.64","0.36","0.8190954773869348","652","652","766","0.77","You may look at the top card of your library any time.
+You may play lands and cast Bird spells from the top of your library.
+If a land or Bird you control entering the battlefield causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+"W","2","Ambrosia Whiteheart","uncommon","Creature","0.35","0.25","0.35","0.07","0.03","0.13636363636363635","612","612","758","0.74","Flash
+When Ambrosia Whiteheart enters, you may return another permanent you control to its owner's hand.
+Landfall — Whenever a land you control enters, Ambrosia Whiteheart gets +1/+0 until end of turn."
+"W","4","Emeria Angel","rare","Creature","0.69","0.4","0.54","0.2","0.02","0.1884816753926702","596","596","766","0.73","Flying
+Landfall — Whenever a land you control enters, you may create a 1/1 white Bird creature token with flying."
+"W","5","Murmuration","rare","Enchantment","0.49","0.45","0.54","0.51","2","0.08823529411764706","533","533","766","0.64","Birds you control get +1/+1 and have vigilance.
+At the beginning of your end step, for each spell you've cast this turn, create a 1/2 blue Bird creature token with flying named Storm Crow."
+"G","4","Sazh Katzroy","rare","Creature","0.49","0.5","0.54","0.25","0.02","0.20000000000000004","543","543","766","0.64","When Sazh Katzroy enters, you may search your library for a Bird or basic land card, reveal it, put it into your hand, then shuffle.
+Whenever Sazh Katzroy attacks, put a +1/+1 counter on target creature, then double the number of +1/+1 counters on that creature."
+"undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined",""
+"G","1","Birds of Paradise","rare","Creature","14.99","11","8.61","6.62","0.02","0.3054298642533937","627","627","766","0.47","Flying
+{T}: Add one mana of any color."
+"U","1","Mockingbird","rare","Creature","6.49","3.39","7.18","3.43","0.52","0.362857142857143","516","516","766","0.58","Flying
+You may have this creature enter as a copy of any creature on the battlefield with mana value less than or equal to the amount of mana spent to cast this creature, except it's a Bird in addition to its other types and it has flying."
+"G","5","Summon: Fat Chocobo","common","Creature","0.35","0.19","0.35","0.11","0.03","0.2649572649572649","496","496","751","0.6","(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+I — Wark — Create a 2/2 green Bird creature token with ""Whenever a land you control enters, this token gets +1/+0 until end of turn.""
+II, III, IV — Kerplunk — Creatures you control gain trample until end of turn."
+"W","1","Swords to Plowshares","uncommon","Instant","2.29","1","2.15","0.28","0.18","0.4465408805031448","500","500","766","0.03","Exile target creature. Its controller gains life equal to its power."
+"G","2","Farseek","common","Sorcery","1.49","0.69","1.43","0.63","0.03","0.17601760176017606","468","468","766","0.17","Search your library for a Plains, Island, Swamp, or Mountain card, put it onto the battlefield tapped, then shuffle."
+"W","3","Jackdaw Savior","rare","Creature","0.79","0.44","0.71","0.33","0.02","0.375","436","436","766","0.52","Flying
+Whenever this creature or another creature you control with flying dies, return another target creature card with lesser mana value from your graveyard to the battlefield."
+"W","1","Path to Exile","uncommon","Instant","2.49","1","2.51","0.81","0.03","0.4376344086021505","417","417","766","0.06","Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+"W,U","3","Empyrean Eagle","uncommon","Creature","0.35","0.25","0.35","0.11","0.03","0.20754716981132076","409","409","766","0.49","Flying
+Other creatures you control with flying get +1/+1."
+"U","2","Dazzling Denial","common","Instant","0.35","0.2","0.35","0.11","0.03","0.3125","409","409","766","0.49","Counter target spell unless its controller pays {2}. If you control a Bird, counter that spell unless its controller pays {4} instead."
+"W","4","Felidar Retreat","rare","Enchantment","2.79","1.78","2.15","1.12","0.02","0.3808411214953272","396","396","766","0.46","Landfall — Whenever a land you control enters, choose one —
+• Create a 2/2 white Cat Beast creature token.
+• Put a +1/+1 counter on each creature you control. Those creatures gain vigilance until end of turn."
+"undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined",""
+"U","2","Cyclonic Rift","mythic","Instant","39.99","34.04","39.5","22.69","0.02","2.3586776859504135","127","127","766","-0.02","Return target nonland permanent you don't control to its owner's hand.
+Overload {6}{U} (You may cast this spell for its overload cost. If you do, change ""target"" in its text to ""each."")"
+"G","1","Crop Rotation","uncommon","Instant","4.99","3.99","4.3","3.49","5.14","0.9247191011235955","91","91","766","0.06","As an additional cost to cast this spell, sacrifice a land.
+Search your library for a land card, put that card onto the battlefield, then shuffle."
+"W","6","Farewell","rare","Sorcery","4.49","5.55","4.3","3.91","1.8","2.128819157720893","90","90","766","-0.05","Choose one or more —
+• Exile all artifacts.
+• Exile all creatures.
+• Exile all enchantments.
+• Exile all graveyards."
+"","0","Field of the Dead","rare","Land","32.99","32.39","35.91","19.37","0.1","1.4722222222222214","89","89","766","0.1","This land enters tapped.
+{T}: Add {C}.
+Whenever this land or another land you control enters, if you control seven or more lands with different names, create a 2/2 black Zombie creature token."
+"W","3","Teferi's Protection","rare","Instant","59.99","47.54","50.28","29.74","6.17","2.1320000000000023","75","75","766","-0.05","Until your next turn, your life total can't change and you gain protection from everything. All permanents you control phase out. (While they're phased out, they're treated as though they don't exist. They phase in before you untap during your untap step.)
+Exile Teferi's Protection."
+"U","3","Rhystic Study","rare","Enchantment","64.99","58.29","53.87","31.43","4.3","2.729052466718872","75","75","766","-0.1","Whenever an opponent casts a spell, you may draw a card unless that player pays {1}."
+"U","3","Fierce Guardianship","rare","Instant","69.99","59.99","57.46","38.46","15.23","2.2991666666666712","59","59","766","-0.06","If you control a commander, you may cast this spell without paying its mana cost.
+Counter target noncreature spell."
+"G","1","Worldly Tutor","rare","Instant","29.99","24.98","27.29","14.88","5.86","1.1479289940828417","57","57","766","-0.03","Search your library for a creature card, reveal it, then shuffle and put the card on top."
+"G,W","3","Aura Shards","uncommon","Enchantment","24.99","21.22","23.7","13.84","0.65","2.179632248939178","47","47","766","-0.01","Whenever a creature you control enters, you may destroy target artifact or enchantment."
+"W","1","Enlightened Tutor","rare","Instant","37.99","31.95","32.32","24.45","10.01","1.1509803921568644","39","39","766","-0.09","Search your library for an artifact or enchantment card, reveal it, then shuffle and put that card on top."
+"undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined",""
+"W,U","2","Watcher of the Spheres","uncommon","Creature","0.79","0.69","0.71","0.36","0.03","0.030303030303030297","379","379","766","0.45","Flying
+Creature spells with flying you cast cost {1} less to cast.
+Whenever another creature you control with flying enters, this creature gets +1/+1 until end of turn."
+"U","2","Plumecreed Escort","uncommon","Creature","0.35","0.26","0.35","0.18","0.03","0.23529411764705882","378","378","766","0.46","Flash
+Flying
+When this creature enters, target creature you control gains hexproof until end of turn."
+"U","2","Esior, Wardwing Familiar","uncommon","Creature","1.49","0.7","1.43","0.37","0.04","0.34693877551020424","367","367","766","0.45","Flying
+Spells your opponents cast that target one or more commanders you control cost {3} more to cast.
+Partner (You can have two commanders if both have partner.)"
+"W,U","6","Gwaihir the Windlord","uncommon","Creature","0.35","0.25","0.35","0.09","0.03","0.26666666666666666","350","350","766","0.42","This spell costs {2} less to cast as long as you've drawn two or more cards this turn.
+Flying, vigilance
+Other Birds you control have vigilance."
+"G,W,U","3","Derevi, Empyrial Tactician","mythic","Creature","7.99","7.91","7.18","2.42","6.63","1.4210526315789471","346","346","766","0.4","Flying
+When Derevi enters and whenever a creature you control deals combat damage to a player, you may tap or untap target permanent.
+{1}{G}{W}{U}: Put Derevi onto the battlefield from the command zone."
+"U","4","Hermes, Overseer of Elpis","rare","Creature","0.79","0.42","0.71","0.58","1.75","0.27358490566037724","335","335","766","0.4","Whenever you cast a noncreature spell, create a 1/1 blue Bird creature token with flying and vigilance.
+Whenever you attack with one or more Birds, scry 2."
+"U","2","Ledger Shredder","rare","Creature","10.99","7.55","10.77","7.29","0.24","0.5414201183431959","333","333","766","0.38","Flying
+Whenever a player casts their second spell each turn, this creature connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)"
+"G","1","Gilded Goose","rare","Creature","0.99","0.6","0.71","0.96","0.07","0.1726190476190476","328","328","766","0.38","Flying
+When this creature enters, create a Food token. (It's an artifact with ""{2}, {T}, Sacrifice this token: You gain 3 life."")
+{1}{G}, {T}: Create a Food token.
+{T}, Sacrifice a Food: Add one mana of any color."
+"G,U","5","Tawnos, the Toymaker","rare","Creature","0.69","0.49","0.71","0.17","0.02","1.2666666666666666","324","324","766","0.39","Whenever you cast a Beast or Bird creature spell, you may copy it, except the copy is an artifact in addition to its other types. (The copy becomes a token.)"
+"W,U","1","Judge's Familiar","common","Creature","0.35","0.25","0.35","0.16","0.03","0.45","322","322","766","0.38","Flying
+Sacrifice this creature: Counter target instant or sorcery spell unless its controller pays {1}."
+"G,U","2","The Goose Mother","rare","Creature","2.99","1.5","3.23","0.76","0.02","0.19626168224299065","316","316","766","0.36","Flying
+The Goose Mother enters with X +1/+1 counters on it.
+When The Goose Mother enters, create half X Food tokens, rounded up.
+Whenever The Goose Mother attacks, you may sacrifice a Food. If you do, draw a card."
+"W","3","Summon: Choco/Mog","common","Creature","0.35","0.18","0.35","0.05","0.03","0.32291666666666674","301","301","751","0.36","(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+I, II, III, IV — Stampede! — Other creatures you control get +1/+0 until end of turn."
+"W","3","Aven Interrupter","rare","Creature","5.49","4.39","5.74","3.78","0.19","0.46987951807228906","301","301","766","0.35","Flash
+Flying
+When this creature enters, exile target spell. It becomes plotted. (Its owner may cast it as a sorcery on a later turn without paying its mana cost.)
+Spells your opponents cast from graveyards or from exile cost {2} more to cast."
+"U","3","Warden of Evos Isle","uncommon","Creature","0.35","0.24","0.21","0.1","0.01","0.1327433628318584","300","300","766","0.36","Flying
+Creature spells with flying you cast cost {1} less to cast."
+"W","3","Aven Mindcensor","uncommon","Creature","0.79","0.74","0.54","0.32","0.02","1.1167582417582433","269","269","766","0.3","Flash
+Flying
+If an opponent would search a library, that player searches the top four cards of that library instead."
+"W,U","4","Ishai, Ojutai Dragonspeaker","mythic","Creature","5.49","6.01","5.74","2.57","0.91","0.5909090909090907","265","265","766","0.31","Flying
+Whenever an opponent casts a spell, put a +1/+1 counter on Ishai.
+Partner (You can have two commanders if both have partner.)"
+"W","4","Salvation Swan","rare","Creature","0.49","0.33","0.54","0.26","0.02","0.6","263","263","766","0.32","Flash
+Flying
+Whenever this creature or another Bird you control enters, exile up to one target creature you control without flying. Return it to the battlefield under its owner's control with a flying counter on it at the beginning of the next end step."
+"W,U","5","Kangee, Sky Warden","uncommon","Creature","0.49","0.25","0.35","0.13","0.04","0.16666666666666666","232","232","766","0.27","Flying, vigilance
+Whenever Kangee attacks, attacking creatures with flying get +2/+0 until end of turn.
+Whenever Kangee blocks, blocking creatures with flying get +0/+2 until end of turn."
+"G,U","5","Tatyova, Benthic Druid","uncommon","Creature","0.35","0.25","0.35","0.15","0.03","0.8244047619047619","231","231","766","0.23","Landfall — Whenever a land you control enters, you gain 1 life and draw a card."
+"G","3","Tireless Provisioner","uncommon","Creature","3.49","2.57","4.3","1.63","0.03","0.4976689976689992","230","230","766","0.24","Landfall — Whenever a land you control enters, create a Food token or a Treasure token. (Food is an artifact with ""{2}, {T}, Sacrifice this token: You gain 3 life."" Treasure is an artifact with ""{T}, Sacrifice this token: Add one mana of any color."")"
+"W","1","Healer's Hawk","common","Creature","0.35","0.2","0.35","0.12","0.03","0","228","228","766","0.27","Flying
+Lifelink (Damage dealt by this creature also causes you to gain that much life.)"
+"","4","Roaming Throne","rare","Creature","64.99","55.58","57.46","37.96","0.12","1.4484797297297296","222","222","766","0.23","Ward {2}
+As this creature enters, choose a creature type.
+This creature is the chosen type in addition to its other types.
+If a triggered ability of another creature you control of the chosen type triggers, it triggers an additional time."
+"U","4","Curiosity Crafter","rare","Creature","1.29","0.88","1.07","1.02","1.73","0.25443786982248523","209","209","766","0.25","Flying
+You have no maximum hand size.
+Whenever a creature token you control deals combat damage to a player, draw a card."
+"U","2","Wan Shi Tong, Librarian","mythic","Creature","64.99","44.98","68.24","43.56","9.35","0","109","109","456","0.17","Flash
+Flying, vigilance
+When Wan Shi Tong enters, put X +1/+1 counters on him. Then draw half X cards, rounded down.
+Whenever an opponent searches their library, put a +1/+1 counter on Wan Shi Tong and draw a card."
+"W","5","Aerial Extortionist","rare","Creature","5.49","4","5.74","1.7","5.83","0.391304347826087","183","183","766","0.21","Flying
+Whenever this creature enters or deals combat damage to a player, exile up to one target nonland permanent. For as long as that card remains exiled, its owner may cast it.
+Whenever another player casts a spell from anywhere other than their hand, draw a card."
+"W","3","Shrike Force","uncommon","Creature","0.49","0.28","0.54","0.18","0.03","0.2608695652173913","161","161","766","0.19","Flying, double strike, vigilance"
+"G","3","Owlbear Cub","rare","Creature","0.99","0.54","1.07","0.4","undefined","0.05263157894736842","157","157","766","0.19","Mama's Coming — Whenever this creature attacks a player who controls eight or more lands, look at the top eight cards of your library. You may put a creature card from among them onto the battlefield tapped and attacking that player. Put the rest on the bottom of your library in a random order."
+"W,U","3","Plumecreed Mentor","uncommon","Creature","0.35","0.22","0.35","0.11","0.03","0.047619047619047616","156","156","766","0.19","Flying
+Whenever this creature or another creature you control with flying enters, put a +1/+1 counter on target creature you control without flying."
+"U","3","Keeper of the Nine Gales","rare","Creature","5.99","7.47","6.46","3.34","0.02","0.125","156","156","766","0.19","Flying
+{T}, Tap two untapped Birds you control: Return target permanent to its owner's hand."
+"W,U","3","Jubilant Skybonder","uncommon","Creature","0.79","0.25","0.71","0.15","0.02","0.13043478260869565","156","156","766","0.18","Flying
+Creatures you control with flying have ""Spells your opponents cast that target this creature cost {2} more to cast."""
+"G","2","Tifa Lockhart","rare","Creature","1.99","2.5","2.15","2.31","0.06","1.0990099009900995","155","155","766","0.18","Trample
+Landfall — Whenever a land you control enters, double Tifa Lockhart's power until end of turn."
+"W","2","Senu, Keen-Eyed Protector","rare","Creature","1.49","0.89","1.43","1.12","0.02","0.4117647058823529","147","147","766","0.17","Flying, vigilance
+{T}, Exile Senu: You gain 2 life and scry 2.
+When a legendary creature you control attacks and isn't blocked, if this card is exiled, put it onto the battlefield attacking."
+"G","3","Azusa, Lost but Seeking","rare","Creature","14.99","12.72","12.2","7.4","0.02","0.9081967213114753","134","134","766","0.15","You may play two additional lands on each of your turns."
+"W","2","Lifecreed Duo","common","Creature","0.35","0.25","0.35","0.1","0.03","0.0967741935483871","129","129","766","0.15","Flying
+Whenever another creature you control enters, you gain 1 life."
+"W","5","Wingmate Roc","mythic","Creature","0.99","0.57","0.71","0.28","0.02","0.0625","127","127","766","0.15","Flying
+Raid — When this creature enters, if you attacked this turn, create a 3/4 white Bird creature token with flying.
+Whenever this creature attacks, you gain 1 life for each attacking creature."
+"W","4","Nesting Dovehawk","rare","Creature","34.99","26.69","28.73","18.64","1.66","0.3418803418803418","120","120","766","0.13","Flying
+At the beginning of combat on your turn, populate. (Create a token that's a copy of a creature token you control.)
+Whenever a creature token you control enters, put a +1/+1 counter on this creature."
+"G,W,U","4","Falco Spara, Pactweaver","mythic","Creature","2.99","2.32","2.51","1.87","0.02","0.05263157894736842","115","115","766","0.11","Flying, trample
+Falco Spara enters with a shield counter on it.
+You may look at the top card of your library any time.
+You may cast spells from the top of your library by removing a counter from a creature you control in addition to paying their other costs."
+"G","3","Scute Swarm","rare","Creature","7.49","4.71","6.46","4.07","0.02","1.307947019867551","107","107","766","0.11","Landfall — Whenever a land you control enters, create a 1/1 green Insect creature token. If you control six or more lands, create a token that's a copy of this creature instead."
+"U","1","Cloudfin Raptor","common","Creature","0.35","0.22","0.21","0.15","0.02","0.2","103","103","766","0.12","Flying
+Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)"
+"U","1","Harrier Strix","common","Creature","0.35","0.2","0.35","0.16","0.03","0.5","103","103","766","0.12","Flying
+When this creature enters, tap target permanent.
+{2}{U}: Draw a card, then discard a card."
+"W","4","Chocobo Knights","rare","Creature","0.49","0.45","0.35","0.36","1.33","0.35294117647058826","99","99","766","0.04","Whenever you attack, creatures you control with counters on them gain double strike until end of turn."
+"G","2","Lotus Cobra","rare","Creature","8.49","6.35","8.61","5.42","0.02","0.67182320441989","88","88","766","0.08","Landfall — Whenever a land you control enters, add one mana of any color."
+"W","4","Teshar, Ancestor's Apostle","uncommon","Creature","0.49","0.29","0.54","0.16","0.02","0.37078651685393277","86","86","766","0.1","Flying
+Whenever you cast a historic spell, return target creature card with mana value 3 or less from your graveyard to the battlefield. (Artifacts, legendaries, and Sagas are historic.)"
+"W","1","Battlefield Raptor","common","Creature","0.35","0.24","0.35","0.13","0.03","0.23809523809523808","84","84","766","0.1","Flying, first strike"
+"W,U","4","Kangee, Aerie Keeper","rare","Creature","6.49","6.54","5.74","1.37","0.88","0.2857142857142857","83","83","766","0.1","Kicker {X}{2} (You may pay an additional {X}{2} as you cast this spell.)
+Flying
+When Kangee enters, if it was kicked, put X feather counters on it.
+Other Bird creatures get +1/+1 for each feather counter on Kangee."
+"W","5","Steel-Plume Marshal","rare","Creature","0.79","0.42","0.54","0.39","1.34","0","83","83","766","0.1","Flying
+Whenever this creature attacks, other attacking creatures you control with flying get +2/+2 until end of turn."
+"W","2","Cartographer's Hawk","uncommon","Creature","0.59","0.25","0.54","0.22","0.04","0.24561403508771926","83","83","766","0.1","Flying
+When this creature deals combat damage to a player who controls more lands than you, return it to its owner's hand. If you do, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle."
+"G","6","Ancient Greenwarden","mythic","Creature","15.99","12.93","16.51","9.72","0.02","0.6438746438746439","79","79","766","0.1","Reach (This creature can block creatures with flying.)
+You may play lands from your graveyard.
+If a land entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+"G,U","4","Radagast, Wizard of Wilds","rare","Creature","0.49","0.29","0.35","0.59","0.38","0.09090909090909091","77","77","766","0.09","Ward {1}
+Beasts and Birds you control have ward {1}.
+Whenever you cast a spell with mana value 5 or greater, choose one —
+• Create a 3/3 green Beast creature token.
+• Create a 2/2 blue Bird creature token with flying."
+"U","2","Strix Lookout","common","Creature","0.35","0.2","0.21","0.05","0.03","0.09523809523809522","76","76","766","0.09","Flying, vigilance (Attacking doesn't cause this creature to tap.)
+{1}{U}, {T}: Draw a card, then discard a card."
+"undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined",""
+"G,W,U","3","Flurry of Wings","uncommon","Instant","3.49","5.09","2.87","1.55","0.02","0.4666666666666667","378","378","766","0.45","Create X 1/1 white Bird Soldier creature tokens with flying, where X is the number of attacking creatures."
+"U","2","Counterspell","uncommon","Instant","3.49","0.25","2.15","1.02","0.04","0.7013752455795678","297","297","766","0.01","Counter target spell."
+"G","2","Heroic Intervention","rare","Instant","18.99","13.22","18.67","10.2","0.02","0.9025096525096525","268","268","766","0.05","Permanents you control gain hexproof and indestructible until end of turn."
+"W","6","Perch Protection","rare","Instant","0.99","1.67","1.43","2.12","2.09","0.49541284403669744","262","262","766","0.25","Gift an extra turn (You may promise an opponent a gift as you cast this spell. If you do, they take an extra turn after this one.)
+Create four 2/2 blue Bird creature tokens with flying. If the gift was promised, all permanents you control phase out, and until your next turn, your life total can't change and you gain protection from everything.
+Exile Perch Protection."
+"U","1","Swan Song","rare","Instant","10.99","8.33","11.49","7.91","0.33","0.7871690427698572","253","253","766","0.17","Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying."
+"G,U","3","Winged Portent","rare","Instant","0.49","0.4","0.35","0.22","0.02","0.05263157894736842","227","227","766","0.27","Cleave {4}{G}{U} (You may cast this spell for its cleave cost. If you do, remove the words in square brackets.)
+Draw a card for each creature you control [with flying]."
+"G,U","2","Growth Spiral","common","Instant","0.59","0.3","0.54","0.23","0.03","0.1637362637362636","205","205","766","0.13","Draw a card. You may put a land card from your hand onto the battlefield."
+"G","3","Beast Within","uncommon","Instant","0.99","0.74","1.07","0.63","0.21","0.31508379888268156","171","171","766","-0.05","Destroy target permanent. Its controller creates a 3/3 green Beast creature token."
+"W","2","Dawn's Truce","rare","Instant","11.99","6.92","12.2","7.68","0.02","0.4273255813953488","166","166","766","0.11","Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)
+You and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you control also gain indestructible until end of turn."
+"U","1","Strix Serenade","rare","Instant","4.49","2.99","3.58","3.12","0.2","0.45871559633027525","160","160","766","0.17","Counter target artifact, creature, or planeswalker spell. Its controller creates a 2/2 blue Bird creature token with flying."
+"W,U","2","Dovin's Veto","uncommon","Instant","3.49","3.25","3.23","0.95","0.03","0.7020810514786413","156","156","766","0.04","This spell can't be countered.
+Counter target noncreature spell."
+"W","4","Akroma's Will","rare","Instant","18.99","15.68","19.39","11.38","5.02","1.1805668016194322","145","145","766","0.11","Choose one. If you control a commander as you cast this spell, you may choose both instead.
+• Creatures you control gain flying, vigilance, and double strike until end of turn.
+• Creatures you control gain lifelink, indestructible, and protection from each color until end of turn."
+"U","2","Lofty Denial","common","Instant","0.35","0.27","0.35","0.14","0.03","0.07142857142857142","143","143","766","0.17","Counter target spell unless its controller pays {1}. If you control a creature with flying, counter that spell unless its controller pays {4} instead."
+"G","3","Prishe's Wanderings","common","Instant","0.35","0.19","0.35","0.07","0.03","0.19801980198019803","118","118","751","0.14","Search your library for a basic land card or Town card, put it onto the battlefield tapped, then shuffle. When you search your library this way, put a +1/+1 counter on target creature you control."
+"U","1","An Offer You Can't Refuse","uncommon","Instant","4.99","2.74","4.3","2.15","0.03","0.6711259754738018","115","115","766","-0.12","Counter target noncreature spell. Its controller creates two Treasure tokens. (They're artifacts with ""{T}, Sacrifice this token: Add one mana of any color."")"
+"W","3","Generous Gift","uncommon","Instant","1.79","1.11","1.79","0.67","0.03","0.31687715269804795","103","103","766","-0.12","Destroy target permanent. Its controller creates a 3/3 green Elephant creature token."
+"W","3","Stroke of Midnight","uncommon","Instant","0.99","0.41","1.43","0.3","0.02","0.2350230414746543","99","99","766","0.05","Destroy target nonland permanent. Its controller creates a 1/1 white Human creature token."
+"G","3","Harrow","common","Instant","0.59","0.32","0.54","0.19","0.03","0.17514124293785288","92","92","766","0.09","As an additional cost to cast this spell, sacrifice a land.
+Search your library for up to two basic land cards, put them onto the battlefield, then shuffle."
+"G","3","Entish Restoration","uncommon","Instant","4.99","3.83","4.3","1.5","0.03","0.23329682365826934","89","89","766","0.09","Sacrifice a land. Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle. If you control a creature with power 4 or greater, instead search your library for up to three basic land cards, put them onto the battlefield tapped, then shuffle."
+"W","1","Restoration Magic","uncommon","Instant","2.29","1.58","2.15","1.18","0.03","0.29017857142857156","72","72","752","0.07","Tiered (Choose one additional cost.)
+• Cure — {0} — Target permanent gains hexproof and indestructible until end of turn.
+• Cura — {1} — Target permanent gains hexproof and indestructible until end of turn. You gain 3 life.
+• Curaga — {3}{W} — Permanents you control gain hexproof and indestructible until end of turn. You gain 6 life."
+"U","2","Negate","common","Instant","0.35","0.24","0.21","0.06","0.01","0.39908256880733944","71","71","766","-0.05","Counter target noncreature spell."
+"U","2","Arcane Denial","common","Instant","3.99","2.39","3.58","2.18","0.09","0.46238938053097334","69","69","766","-0.08","Counter target spell. Its controller may draw up to two cards at the beginning of the next turn's upkeep.
+You draw a card at the beginning of the next turn's upkeep."
+"U","1","Brainstorm","common","Instant","2.49","1.43","2.15","0.72","0.89","0.21122112211221122","68","68","766","0","Draw three cards, then put two cards from your hand on top of your library in any order."
+"U","6","Harmonized Crescendo","rare","Instant","0.49","0.71","1.07","0.59","0.02","0","29","29","336","0.07","Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+Choose a creature type. Draw a card for each permanent you control of that type."
+"W","3","Flawless Maneuver","rare","Instant","27.99","19.99","25.13","17.23","10.83","1.0049751243781126","54","54","766","0","If you control a commander, you may cast this spell without paying its mana cost.
+Creatures you control gain indestructible until end of turn."
+"U","3","Sink into Stupor","uncommon","Instant","10.99","7.35","10.77","8.59","5.05","0.515151515151515","54","54","766","0.01","Return target spell or nonland permanent an opponent controls to its owner's hand.
+As this land enters, you may pay 3 life. If you don't, it enters tapped.
+{T}: Add {U}."
+"W","4","Clever Concealment","rare","Instant","11.99","8.5","11.49","8.06","3.53","0.6153846153846156","50","50","766","0.04","Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+Any number of target nonland permanents you control phase out. (Treat them and anything attached to them as though they don't exist until your next turn.)"
+"G","1","Nature's Claim","common","Instant","0.99","0.92","1.07","0.49","0.03","0.1915393654524092","47","47","766","0.01","Destroy target artifact or enchantment. Its controller gains 4 life."
+"U","2","Mana Drain","mythic","Instant","64.99","51","57.46","37.91","4.06","1.8879103282626102","46","46","766","-0.04","Counter target spell. At the beginning of your next main phase, add an amount of {C} equal to that spell's mana value."
+"undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined",""
+"G","2","Chocobo Kick","common","Sorcery","0.35","0.21","0.21","0.07","0.03","0.212962962962963","386","386","751","0.47","Kicker—Return a land you control to its owner's hand. (You may return a land you control to its owner's hand in addition to any other costs as you cast this spell.)
+Target creature you control deals damage equal to its power to target creature an opponent controls. If this spell was kicked, the creature you control deals twice that much damage instead."
+"G","2","Gysahl Greens","common","Sorcery","0.35","0.18","0.35","0.02","0.03","0.02499999999999999","365","365","751","0.44","Create a 2/2 green Bird creature token with ""Whenever a land you control enters, this token gets +1/+0 until end of turn.""
+Flashback {6}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+"G","3","Cultivate","common","Sorcery","0.79","0.38","0.54","0.25","0.02","0.1958762886597938","361","361","766","0.09","Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle."
+"U","4","Airborne Aid","common","Sorcery","0.99","0.48","0.54","0.16","0.01","0.26666666666666666","311","311","766","0.38","Draw a card for each Bird on the battlefield."
+"G","2","Nature's Lore","uncommon","Sorcery","4.99","2.5","5.02","2.15","0.04","0.2405063291139241","304","304","766","0.12","Search your library for a Forest card, put that card onto the battlefield, then shuffle."
+"U","5","Raise the Palisade","rare","Sorcery","15.99","12.81","17.23","15.72","4.32","0.8319559228650141","264","264","766","0.29","Choose a creature type. Return all creatures that aren't of the chosen type to their owners' hands."
+"G","2","Rampant Growth","common","Sorcery","0.79","0.45","0.71","0.14","0.03","0.1925601750547046","263","263","766","0.09","Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+"G","2","Three Visits","uncommon","Sorcery","10.99","7","10.05","6.29","0.18","0.22160356347438742","257","257","766","0.08","Search your library for a Forest card, put it onto the battlefield, then shuffle."
+"G","3","Kodama's Reach","common","Sorcery","2.49","1.49","2.15","0.76","0.02","0.18426966292134825","170","170","766","0.03","Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle."
+"W,U","5","Migratory Route","uncommon","Sorcery","0.35","0.25","0.35","0.09","0.04","0.42857142857142855","151","151","766","0.18","Create four 1/1 white Bird creature tokens with flying.
+Basic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)"
+"G","4","Reach the Horizon","uncommon","Sorcery","0.35","0.26","0.21","0.18","0.03","0.11111111111111106","117","117","758","0.14","Search your library for up to two basic land cards and/or Town cards with different names, put them onto the battlefield tapped, then shuffle."
+"U","3","Winged Words","common","Sorcery","0.35","0.23","0.35","0.12","0.03","0.1869158878504673","113","113","766","0.13","This spell costs {1} less to cast if you control a creature with flying.
+Draw two cards."
+"U","4","Distant Melody","common","Sorcery","0.99","0.4","0.71","0.31","0.03","0.26627218934911245","112","112","766","0.11","Choose a creature type. Draw a card for each permanent you control of that type."
+"W","6","Austere Command","rare","Sorcery","0.99","0.5","1.07","0.46","0.02","0.7041062801932366","103","103","766","0.04","Choose two —
+• Destroy all artifacts.
+• Destroy all enchantments.
+• Destroy all creatures with mana value 3 or less.
+• Destroy all creatures with mana value 4 or greater."
+"G","2","Explore","common","Sorcery","0.39","0.27","0.35","0.16","0.03","0.16557734204793023","96","96","766","0.07","You may play an additional land this turn.
+Draw a card."
+"U","7","Alrund's Epiphany","mythic","Sorcery","4.99","3.17","5.02","3.57","0.02","0.8638497652582161","96","96","766","0.1","Create two 1/1 blue Bird creature tokens with flying. Take an extra turn after this one. Exile Alrund's Epiphany.
+Foretell {4}{U}{U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)"
+"W","3","Ascend from Avernus","rare","Sorcery","3.99","2.3","4.3","1.92","1.83","0.4143646408839779","81","81","766","0.09","Return all creature and planeswalker cards with mana value X or less from your graveyard to the battlefield. Exile Ascend from Avernus."
+"G","3","Bala Ged Recovery","uncommon","Sorcery","10.99","7.41","11.49","5.01","0.03","0.1984126984126984","76","76","766","0.04","Return target card from your graveyard to your hand.
+This land enters tapped.
+{T}: Add {G}."
+"W","3","Sevinne's Reclamation","rare","Sorcery","0.69","0.6","0.71","0.32","0.02","0.2832957110609476","65","65","766","0.05","Return target permanent card with mana value 3 or less from your graveyard to the battlefield. If this spell was cast from a graveyard, you may copy this spell and may choose a new target for the copy.
+Flashback {4}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+"W,U","4","Supreme Verdict","rare","Sorcery","2.99","1.96","2.51","1.99","0.35","0.6973684210526319","64","64","766","-0.01","This spell can't be countered.
+Destroy all creatures."
+"W","6","Winnowing","rare","Sorcery","0.49","0.4","0.54","0.24","0.03","0","27","27","336","0.07","Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+For each player, you choose a creature that player controls. Then each player sacrifices all other creatures they control that don't share a creature type with the chosen creature they control."
+"W","4","Battle Screech","common","Sorcery","0.39","0.25","0.35","0.13","0.01","0.5","58","58","766","0.07","Create two 1/1 white Bird creature tokens with flying.
+Flashback—Tap three untapped white creatures you control. (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+"G,W,U","8","Beck // Call","rare","Sorcery","0.49","0.43","0.35","0.23","0.02","0.3333333333333333","49","49","766","0.05","Whenever a creature enters this turn, you may draw a card.
+Fuse (You may cast one or both halves of this card from your hand.)
+Create four 1/1 white Bird creature tokens with flying.
+Fuse (You may cast one or both halves of this card from your hand.)"
+"U","7","Travel the Overworld","uncommon","Sorcery","0.35","0.21","0.21","0.11","0.03","0.16831683168316833","45","45","751","0.05","Affinity for Towns (This spell costs {1} less to cast for each Town you control.)
+Draw four cards."
+"G","1","Commune with Beavers","common","Sorcery","0.35","0.19","0.21","0.07","0.03","0.21818181818181817","45","45","766","0.05","Look at the top three cards of your library. You may reveal an artifact, creature, or land card from among them and put it into your hand. Put the rest on the bottom of your library in any order."
+"U","3","Ravenform","common","Sorcery","0.49","0.26","0.54","0.16","0.03","0.18157181571815717","44","44","766","0.03","Exile target artifact or creature. Its controller creates a 1/1 blue Bird creature token with flying.
+Foretell {U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)"
+"undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined",""
+"","3","Herald's Horn","uncommon","Artifact","4.99","5","5.74","3.69","3.47","0.21405049396267845","263","263","766","0.3","As this artifact enters, choose a creature type.
+Creature spells you cast of the chosen type cost {1} less to cast.
+At the beginning of your upkeep, look at the top card of your library. If it's a creature card of the chosen type, you may reveal it and put it into your hand."
+"","5","Banner of Kinship","rare","Artifact","9.99","7.41","10.05","4.67","0.02","0.37264150943396235","170","170","766","0.19","As this artifact enters, choose a creature type. This artifact enters with a fellowship counter on it for each creature you control of the chosen type.
+Creatures you control of the chosen type get +1/+1 for each fellowship counter on this artifact."
+"U","4","Bident of Thassa","rare","Artifact","0.59","0.44","0.54","0.5","0.02","0.312933025404157","162","162","766","0.17","Whenever a creature you control deals combat damage to a player, you may draw a card.
+{1}{U}, {T}: Creatures your opponents control attack this turn if able."
+"","2","Swiftfoot Boots","uncommon","Artifact","3.49","2.01","3.23","0.96","0.03","0.38401775804661464","112","112","766","-0.13","Equipped creature has hexproof and haste. (It can't be the target of spells or abilities your opponents control. It can attack and {T} no matter when it came under your control.)
+Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)"
+"","2","Lightning Greaves","uncommon","Artifact","5.49","4.99","5.02","2.99","0.03","0.5307692307692314","109","109","766","-0.05","Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)
+Equip {0}"
+"","6","Chronicle of Victory","mythic","Artifact","24.99","22.99","28.73","14.47","0.02","0","42","42","336","0.1","As Chronicle of Victory enters, choose a creature type.
+Creatures you control of the chosen type get +2/+2 and have first strike and trample.
+Whenever you cast a spell of the chosen type, draw a card."
+"G","4","Conduit of Worlds","rare","Artifact","5.99","3.85","5.02","3.21","0.02","0.40289855072463787","90","90","766","0.1","You may play lands from your graveyard.
+{T}: Choose target nonland permanent card in your graveyard. If you haven't cast a spell this turn, you may cast that card. If you do, you can't cast additional spells this turn. Activate only as a sorcery."
+"G","4","The Earth Crystal","rare","Artifact","10.99","9.26","10.05","5.3","0.02","0.4190140845070423","76","76","758","0.02","Green spells you cast cost {1} less to cast.
+If one or more +1/+1 counters would be put on a creature you control, twice that many +1/+1 counters are put on that creature instead.
+{4}{G}{G}, {T}: Distribute two +1/+1 counters among one or two target creatures you control."
+"","5","Vanquisher's Banner","rare","Artifact","6.49","4.54","7.18","4.31","0.02","0.2579505300353356","76","76","766","0.07","As this artifact enters, choose a creature type.
+Creatures you control of the chosen type get +1/+1.
+Whenever you cast a creature spell of the chosen type, draw a card."
+"","3","Urza's Incubator","rare","Artifact","29.99","21.42","32.32","15.73","0.02","0.5188571428571426","69","69","766","0.07","As this artifact enters, choose a creature type.
+Creature spells of the chosen type cost {2} less to cast."
+"","1","Amulet of Vigor","rare","Artifact","57.99","58.13","50.28","27.81","0.8","0.7475247524752475","67","67","766","0.08","Whenever a permanent you control enters tapped, untap it."
+"","2","Sword of the Animist","rare","Artifact","8.99","6.16","9.33","5.03","0.02","0.365767878077374","67","67","766","0.06","Equipped creature gets +1/+1.
+Whenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+Equip {2}"
+"","4","Door of Destinies","rare","Artifact","13.99","8.39","10.05","6.75","0.02","0.46524064171123003","54","54","766","0.06","As this artifact enters, choose a creature type.
+Whenever you cast a spell of the chosen type, put a charge counter on this artifact.
+Creatures you control of the chosen type get +1/+1 for each charge counter on this artifact."
+"","4","Maskwood Nexus","rare","Artifact","1.49","1.28","1.43","0.89","0.02","0.36536312849161984","48","48","766","0.05","Creatures you control are every creature type. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.
+{3}, {T}: Create a 2/2 blue Shapeshifter creature token with changeling. (It is every creature type.)"
+"","3","Crucible of Worlds","mythic","Artifact","37.99","31.75","32.32","14.84","0.02","0.7443181818181815","44","44","766","0.05","You may play lands from your graveyard."
+"undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined",""
+"W","2","Soulcatchers' Aerie","uncommon","Enchantment","6.49","5.25","5.02","3.8","0.06","0.2222222222222222","327","327","766","0.39","Whenever a Bird is put into your graveyard from the battlefield, put a feather counter on this enchantment.
+Bird creatures get +1/+1 for each feather counter on this enchantment."
+"U","5","Kindred Discovery","rare","Enchantment","15.99","13.29","15.08","7.06","1.05","0.4428904428904428","271","271","766","0.3","As this enchantment enters, choose a creature type.
+Whenever a creature you control of the chosen type enters or attacks, draw a card."
+"G","2","Ride the Shoopuf","uncommon","Enchantment","0.35","0.35","0.35","0.16","0.03","0.20202020202020202","229","229","758","0.27","Landfall — Whenever a land you control enters, put a +1/+1 counter on target creature you control.
+{5}{G}{G}: This enchantment becomes a 7/7 Beast creature in addition to its other types."
+"G","3","Beastmaster Ascension","rare","Enchantment","3.99","3.38","3.58","3.36","0.02","0.5604395604395607","201","201","766","0.23","Whenever a creature you control attacks, you may put a quest counter on this enchantment.
+As long as this enchantment has seven or more quest counters on it, creatures you control get +5/+5."
+"G","3","Spelunking","uncommon","Enchantment","5.49","3.75","5.74","2.84","0.03","0.3846153846153845","183","183","766","0.22","When this enchantment enters, draw a card, then you may put a land card from your hand onto the battlefield. If you put a Cave onto the battlefield this way, you gain 4 life.
+Lands you control enter untapped."
+"G","1","Exploration","rare","Enchantment","39.99","29.13","35.91","23.88","12.61","0.849557522123894","130","130","766","0.12","You may play an additional land on each of your turns."
+"U","5","Reflections of Littjara","rare","Enchantment","1.79","1.24","1.79","1.22","0.02","0.46666666666666695","129","129","766","0.14","As this enchantment enters, choose a creature type.
+Whenever you cast a spell of the chosen type, copy that spell. (A copy of a permanent spell becomes a token.)"
+"G","2","Bower Passage","uncommon","Enchantment","0.99","0.59","1.07","0.63","0.02","0.2631578947368421","87","87","766","0.1","Creatures with flying can't block creatures you control."
+"U","4","Reconnaissance Mission","uncommon","Enchantment","2.79","1.57","2.87","1.33","0.02","0.1490683229813665","72","72","766","0.07","Whenever a creature you control deals combat damage to a player, you may draw a card.
+Cycling {2} ({2}, Discard this card: Draw a card.)"
+"G","2","Sphere Grid","rare","Enchantment","13.99","14.14","13.64","8.6","11.76","0.4626865671641791","72","72","766","-0.04","Whenever a creature you control deals combat damage to a player, put a +1/+1 counter on that creature.
+Unlock Ability — Creatures you control with +1/+1 counters on them have reach and trample."
+"G","5","Doubling Season","mythic","Enchantment","32.99","31.31","35.91","13.97","0.02","1.1603694374475244","62","62","766","0","If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead.
+If an effect would put one or more counters on a permanent you control, it puts twice that many of those counters on that permanent instead."
+"U","2","Favorable Winds","uncommon","Enchantment","0.69","0.34","0.54","0.22","0.01","0.12037037037037036","61","61","766","0.07","Creatures you control with flying get +1/+1."
+"G","3","Retreat to Kazandu","uncommon","Enchantment","0.49","0.29","0.54","0.14","0.03","0.1640211640211642","58","58","766","0.07","Landfall — Whenever a land you control enters, choose one —
+• Put a +1/+1 counter on target creature.
+• You gain 2 life."
+"G","2","Druid Class","uncommon","Enchantment","4.49","2.91","4.3","1.9","0.03","0.18934911242603555","56","56","766","0.06","(Gain the next level as a sorcery to add its ability.)
+Landfall — Whenever a land you control enters, you gain 1 life.
+{2}{G}: Level 2
+You may play an additional land on each of your turns.
+{4}{G}: Level 3
+When this Class becomes level 3, target land you control becomes a creature with haste and ""This creature's power and toughness are each equal to the number of lands you control."" It's still a land."
+"U","3","Retreat to Coralhelm","uncommon","Enchantment","0.99","0.5","1.07","0.48","0.03","0.3898305084745762","52","52","766","0.05","Landfall — Whenever a land you control enters, choose one —
+• You may tap or untap target creature.
+• Scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+"W","1","Reconnaissance","uncommon","Enchantment","9.99","5.83","10.05","4.35","0.04","0.648414985590778","49","49","766","0.04","{0}: Remove target attacking creature you control from combat and untap it. (If you activate during end of combat, the creature will untap after it deals combat damage.)"
+"U","4","Coastal Piracy","uncommon","Enchantment","0.79","0.4","0.71","0.45","0.02","0.20441988950276244","43","43","766","0.04","Whenever a creature you control deals combat damage to an opponent, you may draw a card."
+"W,U","6","Dovescape","rare","Enchantment","3.99","4.51","3.23","1.2","0.02","1.214912280701755","42","42","766","0.05","({W/U} can be paid with either {W} or {U}.)
+Whenever a player casts a noncreature spell, counter that spell. That player creates X 1/1 white and blue Bird creature tokens with flying, where X is the spell's mana value."
+"undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined",""
+"G","0","Chocobo Camp","rare","Land","7.99","7.53","8.61","5.07","undefined","0","210","210","496","0.4","This land enters tapped unless you control a legendary creature.
+{T}: Add {G}. When you next cast a Bird creature spell this turn, it enters with an additional +1/+1 counter on it.
+{2}{G}{G}, {T}: Create a 2/2 green Bird creature token with ""Whenever a land you control enters, this token gets +1/+0 until end of turn."""
+"","0","Three Tree City","rare","Land","29.99","22.97","32.32","17.87","0.02","0.48175182481751844","287","287","766","0.32","As Three Tree City enters, choose a creature type.
+{T}: Add {C}.
+{2}, {T}: Choose a color. Add an amount of mana of that color equal to the number of creatures you control of the chosen type."
+"","0","Reliquary Tower","uncommon","Land","5.49","4","5.02","0.71","0.03","0.19536423841059605","250","250","766","-0.11","You have no maximum hand size.
+{T}: Add {C}."
+"W,U","0","Restless Anchorage","rare","Land","1.99","1.23","1.79","0.96","0.02","0.1147540983606557","237","237","766","0.28","This land enters tapped.
+{T}: Add {W} or {U}.
+{1}{W}{U}: Until end of turn, this land becomes a 2/3 white and blue Bird creature with flying. It's still a land.
+Whenever this land attacks, create a Map token."
+"W,U","0","Seaside Haven","uncommon","Land","0.79","0.71","0.71","0.33","0.04","0.13592233009708746","209","209","766","0.25","{T}: Add {C}.
+{W}{U}, {T}, Sacrifice a Bird: Draw a card."
+"W","0","Lupinflower Village","uncommon","Land","0.39","0.3","0.35","0.14","0.03","0.15957446808510645","153","153","766","0.18","{T}: Add {C}.
+{T}: Add {W}. Spend this mana only to cast a creature spell.
+{1}{W}, {T}, Sacrifice this land: Look at the top six cards of your library. You may reveal a Bat, Bird, Mouse, or Rabbit card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+"","0","Rogue's Passage","uncommon","Land","0.79","0.42","0.71","0.24","0.03","0.34899328859060413","140","140","766","0.04","{T}: Add {C}.
+{4}, {T}: Target creature can't be blocked this turn."
+"","0","Animal Sanctuary","rare","Land","3.49","2.88","3.23","0.83","0.02","0.05982905982905985","140","140","766","0.16","{T}: Add {C}.
+{2}, {T}: Put a +1/+1 counter on target Bird, Cat, Dog, Goat, Ox, or Snake."
+"U","0","Lilypad Village","uncommon","Land","0.39","0.28","0.35","0.16","0.03","0.07659574468085105","130","130","766","0.15","{T}: Add {C}.
+{T}: Add {U}. Spend this mana only to cast a creature spell.
+{U}, {T}: Surveil 2. Activate only if a Bird, Frog, Otter, or Rat entered the battlefield under your control this turn."
+"G","0","Boseiju, Who Endures","rare","Land","64.99","55.2","61.05","30.3","8.98","0.8823529411764703","127","127","766","-0.02","{T}: Add {G}.
+Channel — {1}{G}, Discard this card: Destroy target artifact, enchantment, or nonbasic land an opponent controls. That player may search their library for a land card with a basic land type, put it onto the battlefield, then shuffle. This ability costs {1} less to activate for each legendary creature you control."
+"","0","Yavimaya, Cradle of Growth","rare","Land","17.99","15.71","18.67","8.88","0.06","0.2896551724137933","105","105","766","-0.02","Each land is a Forest in addition to its other land types."
+"U","0","Otawara, Soaring City","rare","Land","44.99","28.48","39.5","19.11","1.75","0.6319218241042346","95","95","766","-0.02","{T}: Add {U}.
+Channel — {3}{U}, Discard this card: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control."
+"G,W","0","Gavony Township","rare","Land","7.49","5","6.46","3.25","0.02","0.13284132841328414","87","87","766","0.04","{T}: Add {C}.
+{2}{G}{W}, {T}: Put a +1/+1 counter on each creature you control."
+"G","0","Zanarkand, Ancient Metropolis","rare","Land","0.49","0.55","0.54","0.4","0.02","0.24867724867724883","84","84","766","0.08","This land enters tapped.
+{T}: Add {G}.
+Create a 1/1 colorless Hero creature token. Put a +1/+1 counter on it for each land you control. (Then exile this card. You may play the land later from exile.)"
+"","0","Temple of the False God","uncommon","Land","0.35","0.25","0.35","0.13","0.04","0.16788321167883208","69","69","766","0","{T}: Add {C}{C}. Activate only if you control five or more lands."
+"W","0","Abandoned Air Temple","rare","Land","7.99","5.74","7.18","4.96","0.31","0","37","37","441","0","This land enters tapped unless you control a basic land.
+{T}: Add {W}.
+{3}{W}, {T}: Put a +1/+1 counter on each creature you control."
+"G,U","0","Balamb Garden, SeeD Academy","rare","Land","0.49","0.36","0.54","0.22","0.02","0.10047846889952153","63","63","756","0.07","This land enters tapped.
+{T}: Add {G} or {U}.
+{5}{G}{U}, {T}: Transform this land. This ability costs {1} less to activate for each other Town you control.
+Flying
+Whenever Balamb Garden attacks, draw a card.
+Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)"
+"","0","Adventurer's Inn","common","Land","0.35","0.25","0.35","0.15","0.03","0.13725490196078435","63","63","766","0.07","When this land enters, you gain 2 life.
+{T}: Add {C}."
+"W","0","Windbrisk Heights","rare","Land","0.49","0.31","0.54","0.15","0.02","0.11063829787234046","56","56","766","0.05","Hideaway 4 (When this land enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)
+This land enters tapped.
+{T}: Add {W}.
+{W}, {T}: You may play the exiled card without paying its mana cost if you attacked with three or more creatures this turn."
+"W","0","Ishgard, the Holy See","rare","Land","2.29","1.46","2.15","0.92","0.02","0.1728045325779037","51","51","766","0.05","This land enters tapped.
+{T}: Add {W}.
+Return up to two target artifact and/or enchantment cards from your graveyard to your hand. (Then exile this card. You may play the land later from exile.)"
+"U","0","Mistrise Village","rare","Land","9.99","7.73","10.05","5.84","0.17","0.5090909090909088","50","50","766","0","This land enters tapped unless you control a Mountain or a Forest.
+{T}: Add {U}.
+{U}, {T}: The next spell you cast this turn can't be countered."
+"","0","Secret Tunnel","rare","Land","3.99","2.97","4.3","1.54","0.02","0","23","23","453","0.01","This land can't be blocked.
+{T}: Add {C}.
+{4}, {T}: Two target creatures you control that share a creature type can't be blocked this turn."
+"undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined",""
+"","1","Sol Ring","uncommon","Artifact","2.29","1.56","93.38","0.62","0.04","1.46268656716418","581","581","766","-0.05","{T}: Add {C}{C}."
+"","2","Arcane Signet","uncommon","Artifact","0.79","0.55","0.54","0.36","0.04","0.23529411764705882","500","500","766","-0.06","{T}: Add one mana of any color in your commander's color identity."
+"","3","Patchwork Banner","uncommon","Artifact","6.99","3","6.46","4.09","0.03","0.5","246","246","766","0.27","As this artifact enters, choose a creature type.
+Creatures you control of the chosen type get +1/+1.
+{T}: Add one mana of any color."
+"","2","Thought Vessel","common","Artifact","3.49","2.49","3.58","1.11","0.27","0.26666666666666666","56","56","766","-0.13","You have no maximum hand size.
+{T}: Add {C}."
+"G","2","Herd Heirloom","rare","Artifact","6.49","3.58","5.74","2.51","0.02","0.17647058823529413","45","45","766","0.04","{T}: Add one mana of any color. Spend this mana only to cast a creature spell.
+{T}: Until end of turn, target creature you control with power 4 or greater gains trample and ""Whenever this creature deals combat damage to a player, draw a card."""
+"","3","Commander's Sphere","common","Artifact","0.39","0.25","0.35","0.07","0.04","0.16666666666666666","44","44","766","-0.01","{T}: Add one mana of any color in your commander's color identity.
+Sacrifice this artifact: Draw a card."
+"","2","Fellwar Stone","uncommon","Artifact","1.99","1.37","1.79","0.71","0.04","0.18181818181818182","40","40","766","-0.09","{T}: Add one mana of any color that a land an opponent controls could produce."
+"undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined","undefined",""
+"W","0","Plains","common","Land","0.35","0.15","4.3","0.02","0.01","0.31460674157303375","760","760","766","0.06","({T}: Add {W}.)"
+"U","0","Island","common","Land","0.35","0.05","2.51","0.02","0.01","0.9223300970873787","756","756","766","0.05","({T}: Add {U}.)"
+"G","0","Forest","common","Land","0.35","0.15","10.05","0.02","0.01","0.6969696969696971","756","756","766","0.05","({T}: Add {G}.)"
+"","0","Command Tower","common","Land","0.69","0.33","2.87","0.08","0.04","0.376","681","681","766","-0.02","{T}: Add one mana of any color in your commander's color identity."
+"","0","Path of Ancestry","common","Land","0.35","0.25","0.35","0.13","0.02","0.13333333333333341","433","433","766","0.31","This land enters tapped.
+{T}: Add one mana of any color in your commander's color identity. When that mana is spent to cast a creature spell that shares a creature type with your commander, scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+"","0","Evolving Wilds","common","Land","0.35","0.2","0.21","0.05","0.02","0.13392857142857142","373","373","766","0.23","{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+"G,U","0","Breeding Pool","rare","Land","15.99","12.78","11.49","9.02","0.02","0.22641509433962265","367","367","766","0.03","({T}: Add {G} or {U}.)
+As this land enters, you may pay 2 life. If you don't, it enters tapped."
+"","0","Exotic Orchard","rare","Land","0.49","0.3","0.54","0.17","0.02","0.13636363636363635","362","362","766","-0.1","{T}: Add one mana of any color that a land an opponent controls could produce."
+"W,U","0","Hallowed Fountain","rare","Land","9.99","8.01","17.95","7.64","0.02","0.19148936170212766","352","352","766","0.02","({T}: Add {W} or {U}.)
+As this land enters, you may pay 2 life. If you don't, it enters tapped."
+"G,W","0","Temple Garden","rare","Land","9.49","7.71","15.08","6.59","0.02","0.05833333333333333","350","350","766","0.02","({T}: Add {G} or {W}.)
+As this land enters, you may pay 2 life. If you don't, it enters tapped."
+"G,W,U","0","Seaside Citadel","uncommon","Land","0.59","0.34","0.54","0.23","0.03","0.2248062015503876","348","348","766","-0.07","This land enters tapped.
+{T}: Add {G}, {W}, or {U}."
+"G,W,U","0","Spara's Headquarters","rare","Land","18.99","15.6","18.67","11.72","0.29","0.21100917431192662","343","343","766","0.05","({T}: Add {G}, {W}, or {U}.)
+This land enters tapped.
+Cycling {3} ({3}, Discard this card: Draw a card.)"
+"G,U","0","Hinterland Harbor","rare","Land","0.69","0.37","0.71","0.28","0.02","0.08247422680412371","341","341","766","-0.04","This land enters tapped unless you control a Forest or an Island.
+{T}: Add {G} or {U}."
+"W,U","0","Glacial Fortress","rare","Land","0.79","0.35","0.71","0.36","0.02","0.11320754716981132","333","333","766","-0.03","This land enters tapped unless you control a Plains or an Island.
+{T}: Add {W} or {U}."
+"W,U","0","Prairie Stream","rare","Land","0.49","0.3","0.54","0.19","0.02","0.13513513513513503","333","333","766","-0.02","({T}: Add {W} or {U}.)
+This land enters tapped unless you control two or more basic lands."
+"G,W","0","Sunpetal Grove","rare","Land","0.99","0.63","1.07","0.72","0.02","0.12499999999999989","314","314","766","-0.02","This land enters tapped unless you control a Forest or a Plains.
+{T}: Add {G} or {W}."
+"G,W","0","Canopy Vista","rare","Land","0.69","0.33","0.54","0.23","0.02","0.10204081632653061","314","314","766","-0.05","({T}: Add {G} or {W}.)
+This land enters tapped unless you control two or more basic lands."
+"","0","Windswept Heath","rare","Land","17.99","12.06","16.51","9.09","1.12","0.2093023255813954","306","306","766","0.07","{T}, Pay 1 life, Sacrifice this land: Search your library for a Forest or Plains card, put it onto the battlefield, then shuffle."
+"","0","Flooded Strand","rare","Land","22.99","16.4","22.26","12.79","3.29","0.25806451612903236","303","303","766","0.07","{T}, Pay 1 life, Sacrifice this land: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle."
+"","0","Terramorphic Expanse","common","Land","0.35","0.25","0.21","0.07","0.01","0.039999999999999994","276","276","766","0.19","{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+"","0","Misty Rainforest","rare","Land","39.99","33.95","39.5","21.94","2.17","0.4183673469387756","274","274","766","0.06","{T}, Pay 1 life, Sacrifice this land: Search your library for a Forest or Island card, put it onto the battlefield, then shuffle."
+"","0","Fabled Passage","rare","Land","3.49","2.68","4.3","2.21","0.02","0.102803738317757","268","268","766","0.24","{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Then if you control four or more lands, untap that land."
+"G,U","0","Rejuvenating Springs","rare","Land","9.49","7.4","8.61","6.69","4.23","0.13274336283185842","250","250","766","-0.02","This land enters tapped unless you have two or more opponents.
+{T}: Add {G} or {U}."
+"W,U","0","Sea of Clouds","rare","Land","29.99","19.03","28.73","11.27","2","0.09174311926605505","235","235","766","0.01","This land enters tapped unless you have two or more opponents.
+{T}: Add {W} or {U}."
+"G,U","0","Dreamroot Cascade","rare","Land","1.79","0.82","1.79","0.87","0.02","0.06363636363636369","229","229","766","0.04","This land enters tapped unless you control two or more other lands.
+{T}: Add {G} or {U}."
+"G,W,U","0","Tranquil Landscape","common","Land","0.49","0.25","0.35","0.15","0.03","0.1473684210526315","226","226","766","0.14","{T}: Add {C}.
+{T}, Sacrifice this land: Search your library for a basic Forest, Plains, or Island card, put it onto the battlefield tapped, then shuffle.
+Cycling {G}{W}{U} ({G}{W}{U}, Discard this card: Draw a card.)"
+"G,U","0","Simic Growth Chamber","uncommon","Land","0.59","0.26","0.54","0.17","0.03","0.21649484536082478","225","225","766","0.14","This land enters tapped.
+When this land enters, return a land you control to its owner's hand.
+{T}: Add {G}{U}."
+"G,W","0","Bountiful Promenade","rare","Land","21.99","19.08","22.26","11.05","1.9","0.1640625","222","222","766","-0.01","This land enters tapped unless you have two or more opponents.
+{T}: Add {G} or {W}."
+"G,W","0","Selesnya Sanctuary","common","Land","0.59","0.26","0.54","0.09","0.03","0.11320754716981131","219","219","766","0.15","This land enters tapped.
+When this land enters, return a land you control to its owner's hand.
+{T}: Add {G}{W}."
+"W,U","0","Azorius Chancery","uncommon","Land","0.35","0.25","0.35","0.15","0.03","0.07894736842105261","218","218","766","0.14","This land enters tapped.
+When this land enters, return a land you control to its owner's hand.
+{T}: Add {W}{U}."
+"G,W","0","Overgrown Farmland","rare","Land","4.49","2.53","4.3","1.97","0.02","0.08620689655172414","192","192","766","0.03","This land enters tapped unless you control two or more other lands.
+{T}: Add {G} or {W}."
+"G,U","0","Yavimaya Coast","rare","Land","0.59","0.39","0.54","0.39","0.02","0.09009009009009009","179","179","766","-0.07","{T}: Add {C}.
+{T}: Add {G} or {U}. This land deals 1 damage to you."
+"W,U","0","Adarkar Wastes","rare","Land","0.79","0.38","0.71","0.46","0.09","0.03418803418803419","179","179","766","-0.01","{T}: Add {C}.
+{T}: Add {W} or {U}. This land deals 1 damage to you."
+"W,U","0","Deserted Beach","rare","Land","6.99","5.32","6.46","3.3","0.09","0.009803921568627449","167","167","766","0.01","This land enters tapped unless you control two or more other lands.
+{T}: Add {W} or {U}."
+"G,W","0","Brushland","rare","Land","1.49","0.6","1.43","0.74","0.13","0.0983606557377049","165","165","766","-0.06","{T}: Add {C}.
+{T}: Add {G} or {W}. This land deals 1 damage to you."
+"","0","Brokers Hideout","common","Land","1.49","0.66","1.07","0.55","0.03","0.03418803418803419","141","141","766","0.1","When this land enters, sacrifice it. When you do, search your library for a basic Forest, Plains, or Island card, put it onto the battlefield tapped, then shuffle and you gain 1 life."
+"","0","Secluded Courtyard","uncommon","Land","0.69","0.35","0.54","0.31","0.03","0.0198019801980198","139","139","766","0.15","As this land enters, choose a creature type.
+{T}: Add {C}.
+{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type or activate an ability of a creature source of the chosen type."
+"","0","Cavern of Souls","mythic","Land","69.99","53.04","57.46","33.78","0.86","0.6694214876033058","135","135","766","0.13","As this land enters, choose a creature type.
+{T}: Add {C}.
+{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type, and that spell can't be countered."
+"","0","Myriad Landscape","uncommon","Land","0.49","0.29","0.35","0.09","0.04","0.010752688172043012","107","107","766","0.07","This land enters tapped.
+{T}: Add {C}.
+{2}, {T}, Sacrifice this land: Search your library for up to two basic land cards that share a land type, put them onto the battlefield tapped, then shuffle."
+"G,U","0","Flooded Grove","rare","Land","0.69","0.35","0.71","0.27","0.02","0.17391304347826086","107","107","766","-0.08","{T}: Add {C}.
+{G/U}, {T}: Add {G}{G}, {G}{U}, or {U}{U}."
+"G,W","0","Sungrass Prairie","rare","Land","0.49","0.26","0.35","0.16","0.39","0.05154639175257732","102","102","766","-0.06","{1}, {T}: Add {G}{W}."
+"W,U","0","Meticulous Archive","rare","Land","19.99","13.58","20.11","14.6","4.51","0.23232323232323232","101","101","766","0.04","({T}: Add {W} or {U}.)
+This land enters tapped.
+When this land enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)"
+"G,W","0","Lush Portico","rare","Land","9.99","6.93","10.77","6.34","0.38","0.18253968253968253","101","101","766","0.03","({T}: Add {G} or {W}.)
+This land enters tapped.
+When this land enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)"
+"G,W","0","Windurst, Federation Center","common","Land","0.35","0.25","0.35","0.07","0.02","0.1117021276595744","98","98","758","0.11","This land enters tapped.
+{T}: Add {G} or {W}."
+"G,U","0","Hedge Maze","rare","Land","19.99","12.79","16.51","10.9","2.48","0.09345794392523364","95","95","766","0.02","({T}: Add {G} or {U}.)
+This land enters tapped.
+When this land enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)"
+"W,U","0","Sharlayan, Nation of Scholars","common","Land","0.35","0.2","0.35","0.09","0.02","0.15263157894736842","94","94","758","0.11","This land enters tapped.
+{T}: Add {W} or {U}."
+"W,U","0","Floodfarm Verge","rare","Land","13.99","9.53","15.08","7.96","0.35","0.13253012048192772","92","92","766","0.03","{T}: Add {W}.
+{T}: Add {U}. Activate only if you control a Plains or an Island."
+"G,W","0","Hushwood Verge","rare","Land","9.99","6.87","10.05","4.73","0.02","0.15028901734104047","92","92","766","0.02","{T}: Add {G}.
+{T}: Add {W}. Activate only if you control a Forest or a Plains."
+"","0","Starting Town","rare","Land","15.99","12.36","17.23","10.39","15.44","0.16867469879518077","91","91","766","0.09","This land enters tapped unless it's your first, second, or third turn of the game.
+{T}: Add {C}.
+{T}, Pay 1 life: Add one mana of any color."
+"G,U","0","Temple of Mystery","rare","Land","0.49","0.25","0.35","0.11","0.02","0.1111111111111111","90","90","766","-0.1","This land enters tapped.
+When this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+{T}: Add {G} or {U}."
