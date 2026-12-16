@@ -1473,7 +1473,7 @@ def build_report(title, deck_path, commander, template, seed, runs, opening_hand
     lines.append(f"Deck list: [{deck_path.name}]({deck_path.name})")
     lines.append("")
     lines.append(
-        "Method: [Commander Solitaire Test](../../solidaite-test/Commander_Solitaire_Test_Analysis.md). "
+        "Method: Commander Solitaire Test. "
         "The commander started in the command zone and was not in the shuffled 99. "
         "A Sol Ring appears in a hand only when the shuffle dealt it."
     )
