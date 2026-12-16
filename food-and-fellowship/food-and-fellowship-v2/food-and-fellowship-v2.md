@@ -1,5 +1,7 @@
 # Food and Fellowship EDH Deck — v2
 
+> **Note:** links to earlier versions in this file point to files that were removed from the working tree. They exist in the repo history (commit `31b3077`).
+
 v2 applies **Tiers A, B, C, E, and F**, plus owned **Tier D** pieces (**Exquisite Blood**, Abzan shocks), from [food-and-fellowship-v1-swaps.md](../food-and-fellowship-v1/food-and-fellowship-v1-swaps.md) to the stock precon in [food-and-fellowship-v1.md](../food-and-fellowship-v1/food-and-fellowship-v1.md).
 
 **Framework:** [deck-analysis-abzan-food-lifegain-midrange.md](../../deck-analysis/deck-analysis-abzan-food-lifegain-midrange.md)  
@@ -246,7 +248,7 @@ Copy into [Archidekt](https://archidekt.com) or [Moxfield](https://moxfield.com)
 1 Rosie Cotton of South Lane
 1 Samwise Gamgee
 1 Sandsteppe Citadel
-1 Sanguine Bond34
+1 Sanguine Bond
 1 Savvy Hunter
 1 Scattered Groves
 1 Scavenging Ooze

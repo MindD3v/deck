@@ -1,5 +1,7 @@
 # Aang, Master of Elements v3 — Deck Analysis
 
+> **Note:** links to earlier versions in this file point to files that were removed from the working tree. They exist in the repo history (commit `31b3077`).
+
 Full analysis per [deck-analysis.md](../../deck-analysis/deck-analysis.md). Deck list: [aang-master-of-elements-v3.md](aang-master-of-elements-v3.md). Transform probability: [aang-master-of-elements-v3-transform-probability.md](aang-master-of-elements-v3-transform-probability.md). Purchased-card rationale: [aang-master-of-elements-v2-purchased-cards-swap-analysis.md](../aang-master-of-elements-v2/aang-master-of-elements-v2-purchased-cards-swap-analysis.md). Prior version: [v2-analysis](../aang-master-of-elements-v2/aang-master-of-elements-v2-analysis.md).
 
 ---

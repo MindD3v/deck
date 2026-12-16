@@ -1,5 +1,7 @@
 # Food and Fellowship — v2 Analysis
 
+> **Note:** links to earlier versions in this file point to files that were removed from the working tree. They exist in the repo history (commit `31b3077`).
+
 Source list: [`food-and-fellowship-v2.md`](food-and-fellowship-v2.md)  
 Baseline: [`food-and-fellowship-v1.md`](../food-and-fellowship-v1/food-and-fellowship-v1.md)  
 Framework: [`deck-analysis-abzan-food-lifegain-midrange.md`](../../deck-analysis/deck-analysis-abzan-food-lifegain-midrange.md)

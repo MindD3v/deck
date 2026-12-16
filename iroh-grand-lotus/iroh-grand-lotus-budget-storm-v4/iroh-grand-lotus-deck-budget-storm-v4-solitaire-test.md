@@ -1,6 +1,8 @@
-# Solitaire Test Results — Iroh, Grand Lotus EDH Deck — Budget Lessons V5
+# Solitaire Test Results — Iroh, Grand Lotus EDH Deck — Budget Storm V4
 
-Deck list: [iroh-grand-lotus-deck-budget-lessons-v5.md](iroh-grand-lotus-deck-budget-lessons-v5.md)
+> **Note:** the Solitaire Test method doc linked below was removed from the working tree. It exists in the repo history (commit `31b3077`).
+
+Deck list: [iroh-grand-lotus-deck-budget-storm-v4.md](iroh-grand-lotus-deck-budget-storm-v4.md)
 
 Method: [Commander Solitaire Test](../../solidaite-test/Commander_Solitaire_Test_Analysis.md). The commander started in the command zone and was not in the shuffled 99. A Sol Ring appears in a hand only when the shuffle dealt it.
 

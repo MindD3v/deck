@@ -1,5 +1,7 @@
 # Food and Fellowship — v2 External Review (EDHREC + Upgrade Guides)
 
+> **Note:** links to earlier versions in this file point to files that were removed from the working tree. They exist in the repo history (commit `31b3077`).
+
 Reviewed list: [`food-and-fellowship-v2.md`](food-and-fellowship-v2.md)
 Prior analysis: [`food-and-fellowship-v2-analysis.md`](food-and-fellowship-v2-analysis.md)
 Swap history: [`food-and-fellowship-v1-swaps.md`](../food-and-fellowship-v1/food-and-fellowship-v1-swaps.md)

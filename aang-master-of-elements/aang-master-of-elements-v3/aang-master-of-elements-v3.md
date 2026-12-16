@@ -1,5 +1,7 @@
 # Aang, Master of Elements EDH Deck — v3
 
+> **Note:** links to earlier versions in this file point to files that were removed from the working tree. They exist in the repo history (commit `31b3077`).
+
 ## Deck Intent and Summary
 
 The deck's **first priority** is to **transform Avatar Aang into Aang, Master of Elements** by performing all four bending types in a single turn — drawing up to four cards along the way. **Avatar Aang's** front face draws a card each time you **waterbend**, **earthbend**, **firebend**, or **airbend**, so a single turn where you attack with a firebender (triggering **firebend**), tap **Katara, Water Tribe's Hope** with your team (triggering **waterbend**), drop an **Earthbending Lesson** (triggering **earthbend**), and flash in **Airbending Lesson**, **Aang, Swift Savior**, or **Appa, Steadfast Guardian** at instant speed (triggering **airbend**) draws **four cards** and flips Aang into his Avatar State. From there, **Aang, Master of Elements** makes your spells cost **{W}{U}{B}{R}{G} less** — effectively eliminating all generic costs — and at the beginning of each upkeep you may flip back to gain **4 life**, **draw 4 cards**, put **4 +1/+1 counters** on Aang, and deal **4 damage** to each opponent. Repeating this loop two or three times closes out games.

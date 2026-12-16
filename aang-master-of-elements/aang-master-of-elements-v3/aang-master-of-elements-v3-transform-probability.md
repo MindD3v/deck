@@ -1,5 +1,7 @@
 # Aang, Master of Elements v3 — Transform Probability Analysis
 
+> **Note:** links to earlier versions in this file point to files that were removed from the working tree. They exist in the repo history (commit `31b3077`).
+
 Deck list: [aang-master-of-elements-v3.md](aang-master-of-elements-v3.md). Prior versions: [v2 transform analysis](../aang-master-of-elements-v2/aang-master-of-elements-v2-transform-probability.md), [v2 purchased-cards swap analysis](../aang-master-of-elements-v2/aang-master-of-elements-v2-purchased-cards-swap-analysis.md).
 
 **v3 build:** **Octopus Form** cut; **Spirit Water Revival** in deck (not cut for **Generous Gift**). Waterbend K=**7**; **11 Lessons** (down from 12). See [Section 10](#section-10--octopus-form--spirit-water-revival-swap) and [Section 11](#section-11--lesson-count-impact-12--11).

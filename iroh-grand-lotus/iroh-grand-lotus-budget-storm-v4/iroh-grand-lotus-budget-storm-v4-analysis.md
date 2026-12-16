@@ -1,7 +1,7 @@
-# Budget Lessons V5 — Lesson-Value Analysis
+# Budget Storm V4 — Lesson-Value Analysis
 
 **Date:** 2026-09-10  
-**List:** [iroh-grand-lotus-deck-budget-lessons-v5.md](iroh-grand-lotus-deck-budget-lessons-v5.md)  
+**List:** [iroh-grand-lotus-deck-budget-storm-v4.md](iroh-grand-lotus-deck-budget-storm-v4.md)  
 **Rubric:** [deck-analysis-temur-iroh-lesson-value.md](../../deck-analysis/deck-analysis-temur-iroh-lesson-value.md)  
 **Not used as pass/fail:** Storm column in [deck-analysis-spell-slinger.md](../../deck-analysis/deck-analysis-spell-slinger.md)
 
@@ -55,7 +55,7 @@ It still **plays like a slinger** around the edges: **45 instants+sorceries** vs
 
 Counts are the **99** (Iroh in the command zone). Targets from the Lesson-value rubric.
 
-| Criterion | Lessons V5 | Target | Notes |
+| Criterion | Storm V4 | Target | Notes |
 | --- | --- | --- | --- |
 | Lands | **35** | 35–37 | Floor. Acceptable for a 5-drop. Do not cut to Storm’s 31–34. |
 | Creatures | **10** | 10–16 | Payoff-dense. No Lesson dorks (Hermitic Herbalist). |
@@ -99,7 +99,7 @@ Firebending 2 on attack is extra instant mana on *your* turn — relevant for Oc
 
 Storm’s four pieces as a **close**, not a requirement:
 
-| Component | Lessons V5 | Note |
+| Component | Storm V4 | Note |
 | --- | --- | --- |
 | Mana | Rituals (5), Kiln Artist Treasures, reducers, firebending | More than Lesson-value needs; fine for a storm turn |
 | Draw during a chain | Emeritus, Chakra, Secrets, Frantic Search | Present |

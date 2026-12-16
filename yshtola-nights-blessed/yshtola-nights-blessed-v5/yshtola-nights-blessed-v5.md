@@ -1,5 +1,7 @@
 # Y'shtola, Night's Blessed EDH Deck — v5
 
+> **Note:** links to earlier versions in this file point to files that were removed from the working tree. They exist in the repo history (commit `31b3077`).
+
 v5 is the **sleeved 99**, reconciled against the paper pile on 2026-09-10, plus **Dancer's Chakrams → Exquisite Blood**. It replaces [yshtola-nights-blessed-v4.md](../yshtola-nights-blessed-v4/yshtola-nights-blessed-v4.md) as the source of truth. The v4 markdown was a Plan 1 paper list that was never fully sleeved.
 
 **Lands:** 36, including Esper shocks (**Hallowed Fountain**, **Watery Grave**, **Godless Shrine**). Same manabase as documented v4.

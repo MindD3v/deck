@@ -28,7 +28,7 @@ python3 scripts/rank_collection_commanders.py    # owned legends ranked by EDHRE
 
 ## Deck folders
 
-Each commander has a folder (`yshtola-nights-blessed/`, `iroh-grand-lotus/`, `aang-master-of-elements/`, `food-and-fellowship/`, `chocobo/`, `hobbit-edh/`) with one subfolder per version (`<deck>-v1`, `-v2`, ...). The highest version is the current list unless its intro says otherwise; old versions are kept for history, sometimes under an `archive/` subfolder. A version folder holds the deck file `<deck>-vN.md` plus companion files (`-analysis.md`, swap/upgrade plans, `-solitaire-test.md`, sometimes a plain `decklist.txt`).
+Each commander has a folder (`yshtola-nights-blessed/`, `iroh-grand-lotus/`, `aang-master-of-elements/`, `food-and-fellowship/`, `chocobo/`, `hobbit-edh/`) with one subfolder per version (`<deck>-v1`, `-v2`, ...). Only the current version of each deck is kept in the working tree; older versions live in git history (commit `31b3077`), and some current files still link to them. The `manabox/` folder holds ManaBox exports of the sleeved decks, which should match the current deck files. A version folder holds the deck file `<deck>-vN.md` plus companion files (`-analysis.md`, swap/upgrade plans, `-solitaire-test.md`, sometimes a plain `decklist.txt`).
 
 The deck markdown format is parsed by the scripts, so keep its structure:
 
@@ -40,5 +40,3 @@ The deck markdown format is parsed by the scripts, so keep its structure:
 ## Analysis frameworks
 
 `deck-analysis/deck-analysis.md` is the base instruction set for analyzing a deck: Phase 0 card familiarization (look up any unknown card on Scryfall), scored criteria, and a fixed output format (Executive Summary, Detailed Breakdown, Recommendations, Power Level & Bracket with a one-line pregame bracket statement, Red Flags). The other files in `deck-analysis/` adapt it per archetype (Esper control, spell-slinger, Orzhov aristocrats, Abzan food, Boros equipment, Bant landfall, Temur Iroh lessons). Deck files link the framework they were analyzed with; use that one when re-analyzing. Bracket statements count Game Changers and disclose two-card combos.
-
-`solidaite-test/Commander_Solitaire_Test_Analysis.md` describes the solitaire-test method that `solitaire_test.py` automates.
