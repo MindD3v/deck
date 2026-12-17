@@ -1,6 +1,6 @@
 # Goldfish: Y'shtola, Night's Blessed EDH Deck — v5
 
-Generated 2026-12-16 by `scripts/goldfish.py` from [yshtola-nights-blessed-v5.md](yshtola-nights-blessed-v5.md) with plan [yshtola-nights-blessed-v5-plan.json](yshtola-nights-blessed-v5-plan.json).
+Generated 2026-12-17 by `scripts/goldfish.py` from [yshtola-nights-blessed-v5.md](yshtola-nights-blessed-v5.md) with plan [yshtola-nights-blessed-v5-plan.json](yshtola-nights-blessed-v5-plan.json).
 Seed 20261216: 2,000 normal games, 500 per stress mode, 5,000 opening hands. On the play, three opponents who do nothing, up to turn 12.
 
 Interaction: one held interaction spell per turn cycle, cast with leftover mana as if a target showed up (its triggers fire; its effect on opponents is ignored).
@@ -62,8 +62,8 @@ Cards still in hand at the end of turn 6 that the available mana could not cast.
 
 - **Held** (interaction, cast only in one-per-turn mode; other X spells never): Anguished Unmaking, Counterspell, Cyclonic Rift, Damn, Dismember, Feed the Swarm, Negate, Observed Stasis, Prismatic Ending, Rewind, Snuff Out, Sublime Epiphany, Suspended Sentence, Swords to Plowshares, Toxic Deluge, Unwind, Vindicate, Void Rend.
 - **Generic effects from oracle text:** lands and what they tap for, enters-tapped conditions, mana rocks and creatures, fetch lands, land ramp, one-shot draw, discard, tutors, Partner with, delve, rituals, cost reducers, X drain spells.
-- **From the plan file:** goals, repeated triggers (drain, draw, tokens) and effect overrides.
-- **Not modeled:** life totals for you, scry and surveil (they draw nothing), untap effects, graveyard casting, opponents' turns.
+- **From the plan file:** goals; triggers on casting, entering, landfall, attacking, combat damage, tokens, life gain, bending and end step; Food, Clue and Treasure tokens; token and life gain replacements; anthems; activations paid with leftover mana; graveyard casting; effect overrides. The plan's `_comment` lists what it leaves out.
+- **Not modeled:** scry and surveil (they draw nothing), untap effects, opponents' turns, and anything the plan doesn't describe.
 
 **Plan goals:**
 

@@ -4,10 +4,10 @@ Generated 2026-12-17 by `scripts/deck_scorecard.py` from [food-and-fellowship-v2
 
 ## Summary
 
-- **Rules bracket:** 1 (Exhibition), the lowest bracket these cards allow. Target is 3 or 4: the cards also fit Bracket 3, since Brackets 1 to 3 differ only by Game Changers and intent; the goldfish speed says whether it plays like a 3.
-- **Commander Spellbook's estimate:** Exhibition (its own letter scale, which predates the December 2026 brackets; a second opinion only).
-- **Game Changers:** 0 (fast mana: 0). **Two-card combos:** 0. **Combos in the deck:** 0.
-- **Lands:** 38. **Average mana value** (nonland): 2.50.
+- **Rules bracket:** 4 (High-Power), the lowest bracket these cards allow. Target is 3 or 4: in target.
+- **Commander Spellbook's estimate:** Spicy (its own letter scale, which predates the December 2026 brackets; a second opinion only).
+- **Game Changers:** 0 (fast mana: 0). **Two-card combos:** 1. **Combos in the deck:** 1.
+- **Lands:** 37. **Average mana value** (nonland): 2.54.
 - **Cut candidates** (EDHREC inclusion under 5% and synergy at or below 0, or not on EDHREC's page): 11.
 
 ## Rules bracket
@@ -16,9 +16,13 @@ Generated 2026-12-17 by `scripts/deck_scorecard.py` from [food-and-fellowship-v2
 | --- | --- | --- | --- |
 | Game Changers | 0 | up to 3 | up to 6 |
 | Fast-mana Game Changers | 0 | 0 | up to 3 |
-| Two-card combos | 0 | none | allowed |
+| Two-card combos | 1 | none | allowed |
 | Extra-turn cards | 0 | at most 1 | allowed |
 | Mass land denial | 0 | none | none |
+
+**Two-card combos.** Spellbook calls some only *arguably* two-card (they need a common condition, such as a life gain source); the official rule has no exception, so they count.
+
+- Exquisite Blood + Sanguine Bond (arguably two-card): Infinite lifegain triggers, Infinite lifeloss, Infinite lifegain
 
 Tutors (context only, no bracket rule): 5: Bilbo, Birthday Celebrant, Cultivate, Diabolic Intent, Farseek, Rampant Growth.
 
@@ -28,7 +32,7 @@ Counts come from `Functional_Tags` rules (curated, then `manual_tags.json`, then
 
 | Role | This deck | Template | EDHREC avg (upgraded) | EDHREC avg (optimized) |
 | --- | --- | --- | --- | --- |
-| Lands | 38 | 36 to 38 | 36 | 35 |
+| Lands | 37 | 36 to 38 | 36 | 35 |
 | Ramp | 15 | 10 to 12 | 21 | 20 |
 | Card draw | 9 | 10 to 12 | 10 | 9 |
 | Targeted removal | 7 | 8 to 10 | 6 | 5 |
@@ -46,15 +50,15 @@ Counts come from `Functional_Tags` rules (curated, then `manual_tags.json`, then
 - **Tutors:** Bilbo, Birthday Celebrant, Cultivate, Diabolic Intent, Farseek, Rampant Growth
 - **Recursion:** Cauldron Familiar, Samwise Gamgee, Witch of the Moors
 
-**No role tag** (19 nonland cards). Engines and payoffs belong in the plan file; real misses (removal, draw, ramp) should be added to `manual_tags.json`: Al Bhed Salvagers, Assemble the Entmoot, Banquet Guests, Blossoming Bogbeast, Essence Warden, Farmer Cotton, Feasting Hobbit, Field-Tested Frying Pan, Meriadoc Brandybuck, Merry, Warden of Isengard, Mirkwood Bats, Nadier's Nightblade, Pippin, Warden of Isengard, Rosie Cotton of South Lane, Sanguine Bond, Scavenging Ooze, Trail of Crumbs, Treebeard, Gracious Host, Witch's Oven.
+**No role tag** (20 nonland cards). Engines and payoffs belong in the plan file; real misses (removal, draw, ramp) should be added to `manual_tags.json`: Al Bhed Salvagers, Assemble the Entmoot, Banquet Guests, Blossoming Bogbeast, Essence Warden, Exquisite Blood, Farmer Cotton, Feasting Hobbit, Field-Tested Frying Pan, Meriadoc Brandybuck, Merry, Warden of Isengard, Mirkwood Bats, Nadier's Nightblade, Pippin, Warden of Isengard, Rosie Cotton of South Lane, Sanguine Bond, Scavenging Ooze, Trail of Crumbs, Treebeard, Gracious Host, Witch's Oven.
 
 ## Mana curve
 
-60 nonland cards, average mana value 2.50.
+61 nonland cards, average mana value 2.54.
 
 | MV | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7+ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cards | 0 | 12 | 19 | 20 | 5 | 4 | 0 | 0 |
+| Cards | 0 | 12 | 19 | 20 | 5 | 5 | 0 | 0 |
 
 ## Colors
 
@@ -63,14 +67,14 @@ Pip share is this color's share of all colored pips in nonland cards. Land share
 | Color | Cards needing it | Pips | Pip share | Land sources | Land share | Ramp sources |
 | --- | --- | --- | --- | --- | --- | --- |
 | W | 19 | 20 | 30% | 18 | 32% | 9 |
-| B | 16 | 18 | 27% | 16 | 28% | 8 |
-| G | 28 | 28 | 42% | 23 | 40% | 8 |
+| B | 17 | 19 | 28% | 16 | 29% | 8 |
+| G | 28 | 28 | 42% | 22 | 39% | 8 |
 
 ## Combos
 
 **In the deck:**
 
-- none
+- Exquisite Blood + Sanguine Bond: Infinite lifegain triggers, Infinite lifeloss, Infinite lifegain
 
 **One card away** (owned binder copies shown; a two-card combo would require Bracket 4):
 
@@ -80,13 +84,24 @@ Pip share is this color's share of all colored pips in nonland cards. Land share
 | June, Bounty Hunter | June, Bounty Hunter + Cauldron Familiar + Academy Manufactor | Infinite artifact ETB, Infinite artifact LTB | 3 | no bracket change |
 | Bartolomé del Presidio | Samwise Gamgee + Cauldron Familiar + Bartolomé del Presidio | Infinite creature LTB, Infinite creature ETB | 1 | no bracket change |
 | Jumbo Cactuar | Swords to Plowshares + Jumbo Cactuar | Near-infinite lifegain | 1 | two-card combo: Bracket 4 |
+| Aetherflux Reservoir | Aetherflux Reservoir + Exquisite Blood | Infinite damage, Infinite lifegain triggers | 0 | two-card combo: Bracket 4 |
 | Beacon of Immortality | Beacon of Immortality + Sanguine Bond | Target opponent loses the game | 0 | two-card combo: Bracket 4 |
 | Bloodthirsty Conqueror | Bloodthirsty Conqueror + Sanguine Bond | Infinite lifegain triggers, Infinite lifeloss | 0 | two-card combo: Bracket 4 |
 | Clock of Omens | Cauldron Familiar + Witch's Oven + Clock of Omens + Academy Manufactor | Infinite artifact ETB, Infinite artifact LTB | 0 | no bracket change |
 | Clock of Omens | Cauldron Familiar + Witch's Oven + Clock of Omens + Peregrin Took | Infinite death triggers, Infinite creature ETB | 0 | no bracket change |
 | Crackdown Construct | Crackdown Construct + Lightning Greaves | Infinitely large creature until end of turn | 0 | two-card combo: Bracket 4 |
 | Enduring Angel // Angelic Enforcer | Enduring Angel // Angelic Enforcer + Sanguine Bond | Near-infinite lifegain, Near-infinite lifeloss for target opponent | 0 | two-card combo: Bracket 4 |
-| Exquisite Blood | Exquisite Blood + Sanguine Bond | Infinite lifegain triggers, Infinite lifeloss | 0 | two-card combo: Bracket 4 |
+| Cliffhaven Vampire | Exquisite Blood + Cliffhaven Vampire | Infinite lifegain triggers, Infinite lifeloss | 0 | two-card combo: Bracket 4 |
+| Defiant Bloodlord | Exquisite Blood + Defiant Bloodlord | Infinite lifegain triggers, Infinite lifeloss | 0 | two-card combo: Bracket 4 |
+| Dina, Soul Steeper | Exquisite Blood + Dina, Soul Steeper | Infinite lifegain triggers, Infinite lifeloss | 0 | two-card combo: Bracket 4 |
+| Enduring Tenacity | Exquisite Blood + Enduring Tenacity | Infinite lifegain triggers, Infinite lifeloss | 0 | two-card combo: Bracket 4 |
+| Epicure of Blood | Exquisite Blood + Epicure of Blood | Infinite lifegain triggers, Infinite lifeloss | 0 | two-card combo: Bracket 4 |
+| Marauding Blight-Priest | Exquisite Blood + Marauding Blight-Priest | Infinite lifegain triggers, Infinite lifeloss | 0 | two-card combo: Bracket 4 |
+| Professor Dellian Fel | Exquisite Blood + Professor Dellian Fel | Infinite lifegain, Infinite lifegain triggers | 0 | two-card combo: Bracket 4 |
+| South Wind Avatar | Exquisite Blood + South Wind Avatar | Infinite lifegain, Infinite lifegain triggers | 0 | two-card combo: Bracket 4 |
+| Starscape Cleric | Exquisite Blood + Starscape Cleric | Infinite lifegain triggers, Infinite lifeloss | 0 | two-card combo: Bracket 4 |
+| Vito, Thorn of the Dusk Rose | Exquisite Blood + Vito, Thorn of the Dusk Rose | Infinite lifegain triggers, Infinite lifeloss | 0 | two-card combo: Bracket 4 |
+| Vizkopa Guildmage | Exquisite Blood + Vizkopa Guildmage | Infinite lifegain triggers, Infinite lifeloss | 0 | two-card combo: Bracket 4 |
 | Ashnod's Altar | Farmer Cotton + Samwise Gamgee + Academy Manufactor + Ashnod's Altar | Infinite artifact ETB, Infinite artifact LTB | 0 | no bracket change |
 | Phyrexian Altar | Farmer Cotton + Samwise Gamgee + Academy Manufactor + Phyrexian Altar | Infinite artifact ETB, Infinite artifact LTB | 0 | no bracket change |
 | Plague of Vermin | Mirkwood Bats + Plague of Vermin | Each opponent loses the game, Near-infinite creature tokens | 0 | two-card combo: Bracket 4 |
@@ -95,19 +110,8 @@ Pip share is this color's share of all colored pips in nonland cards. Land share
 | Nuka-Cola Vending Machine | Peregrin Took + Nuka-Cola Vending Machine | Infinite card draw, Infinite draw triggers | 0 | two-card combo: Bracket 4 |
 | Summoning Station | Peregrin Took + Summoning Station | Infinite card draw, Infinite draw triggers | 0 | two-card combo: Bracket 4 |
 | Hazel's Brewmaster | Pippin, Warden of Isengard + Hazel's Brewmaster + Academy Manufactor | Infinite artifact tokens, Infinite tapped Food tokens | 0 | no bracket change |
-| Basking Broodscale | Rosie Cotton of South Lane + Basking Broodscale | Infinite colorless mana, Infinite creature tokens | 0 | two-card combo: Bracket 4 |
-| Herd Baloth | Rosie Cotton of South Lane + Herd Baloth | Infinite creature tokens, Infinite creature ETB | 0 | two-card combo: Bracket 4 |
-| Scurry Oak | Rosie Cotton of South Lane + Scurry Oak | Infinite creature tokens, Infinite creature ETB | 0 | two-card combo: Bracket 4 |
-| Camellia, the Seedmiser | Sam, Loyal Attendant + Peregrin Took + Camellia, the Seedmiser + Academy Manufactor | Infinite artifact ETB, Infinite artifact LTB | 0 | no bracket change |
-| Hazel's Brewmaster | Sam, Loyal Attendant + Pippin, Warden of Isengard + Hazel's Brewmaster | Infinite tapped Food tokens | 0 | no bracket change |
-| Altar of Dementia | Samwise Gamgee + Cauldron Familiar + Altar of Dementia | Infinite death triggers, Infinite creature ETB | 0 | no bracket change |
-| Ashnod's Altar | Samwise Gamgee + Cauldron Familiar + Ashnod's Altar | Infinite colorless mana, Infinite death triggers | 0 | no bracket change |
-| Blasting Station | Samwise Gamgee + Cauldron Familiar + Blasting Station | Infinite damage, Infinite death triggers | 0 | no bracket change |
-| Bloodflow Connoisseur | Samwise Gamgee + Cauldron Familiar + Bloodflow Connoisseur | Infinite creature LTB, Infinite creature ETB | 0 | no bracket change |
-| Bloodthrone Vampire | Samwise Gamgee + Cauldron Familiar + Bloodthrone Vampire | Infinite creature ETB, Infinite creature LTB | 0 | no bracket change |
-| Carrion Feeder | Samwise Gamgee + Cauldron Familiar + Carrion Feeder | Infinite +1/+1 counters on a creature, Infinite death triggers | 0 | no bracket change |
 
-19 more not shown.
+30 more not shown.
 
 ## EDHREC comparison
 
@@ -131,7 +135,6 @@ Inclusion is the share of 5,017 upgraded/optimized decks that run the card. Syne
 
 | Card | Inclusion | Synergy | Lift | Binder copies |
 | --- | --- | --- | --- | --- |
-| The Shire | 74% | +0.63 | 5.3 | 0 |
 | Rapacious Guest | 69% | +0.59 | 6.2 | 1 |
 | The Battle of Bywater | 66% | +0.55 | 4.7 | 0 |
 | Bilbo, Fellow Conspirator | 60% | +0.51 | 4.8 | 0 |
@@ -151,6 +154,7 @@ Inclusion is the share of 5,017 upgraded/optimized decks that run the card. Syne
 | Night of the Sweets' Revenge | 38% | +0.33 | 5.7 | 0 |
 | Access Tunnel | 37% | +0.21 | 2.6 | 1 |
 | Vito, Thorn of the Dusk Rose | 37% | +0.26 | 2.7 | 0 |
+| Go for the Throat | 36% | +0.29 | 5.4 | 1 |
 
 **Every card in the deck**, lowest inclusion first:
 
@@ -176,6 +180,7 @@ Inclusion is the share of 5,017 upgraded/optimized decks that run the card. Syne
 | Dawn of Hope | 14% | +0.10 | 4.6 |
 | Trail of Crumbs | 20% | +0.17 | 6.2 |
 | Assemble the Entmoot | 23% | +0.18 | 5.5 |
+| Exquisite Blood | 23% | +0.18 | 2.9 |
 | Shire Terrace | 25% | +0.20 | 5.4 |
 | Gyome, Master Chef | 26% | +0.23 | 5.5 |
 | Fumigate | 27% | +0.19 | 3.8 |
@@ -217,6 +222,7 @@ Inclusion is the share of 5,017 upgraded/optimized decks that run the card. Syne
 | Treebeard, Gracious Host | 71% | +0.57 | 5.0 |
 | Pippin, Warden of Isengard | 72% | +0.62 | 6.9 |
 | Rosie Cotton of South Lane | 73% | +0.59 | 4.7 |
+| The Shire | 74% | +0.63 | 5.3 |
 | Anguished Unmaking | 76% | +0.37 | 1.7 |
 | Tireless Provisioner | 76% | +0.58 | 3.2 |
 | Isolated Chapel | 76% | +0.30 | 1.6 |

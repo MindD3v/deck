@@ -43,12 +43,14 @@ Built from [`deck-evaluation-plan.md`](../deck-evaluation-plan.md).
 | Script | Role |
 | --- | --- |
 | [`deck_scorecard.py`](deck_scorecard.py) | Layer 1. Writes `<deck>-vN-scorecard.md` next to the deck: rules bracket, roles, curve, colors, combos, EDHREC comparison. Appends a line to `deck-metrics.jsonl`. |
-| [`goldfish.py`](goldfish.py) | Layer 2. Monte Carlo goldfish (2,000 games plus two stress modes). Writes `<deck>-vN-goldfish.md`, reads the optional `<deck>-vN-plan.json`, appends to `deck-metrics.jsonl`. |
+| [`goldfish.py`](goldfish.py) | Layer 2. Monte Carlo goldfish (2,000 games plus two stress modes). Writes `<deck>-vN-goldfish.md`, reads the optional `<deck>-vN-plan.json`, appends to `deck-metrics.jsonl`. Supports partner commanders. |
 | [`mana.py`](mana.py) | Library. Reads costs, mana abilities, enters-tapped rules, draw, tutors and reducers from oracle text. |
 | [`deck_io.py`](deck_io.py) | Library. Deck markdown parser, oracle lookup by name, per-name tags, binder ownership. |
 | [`edhrec_fetch.py`](edhrec_fetch.py) | Library. EDHREC commander pages and average decks, cached in `edhrec_cache.json` (30 days). |
 | [`spellbook_fetch.py`](spellbook_fetch.py) | Library. Commander Spellbook combos and bracket flags, cached in `spellbook_cache.json` (30 days). |
 | [`web.py`](web.py) | Library. JSON over HTTP with a generic User-Agent, and the dated cache. |
+
+**Plan files** (`<deck>-vN-plan.json`, next to the deck) describe what oracle-text parsing can't: `goals` (combo, engine, flag, damage), `triggers` (`on`: `noncreature_spell`, `instant_sorcery`, `creature_spell`, `second_spell`, `spell`, `creature_etb`, `token_created`, `token_leaves`, `artifact_enters`, `artifact_dies`, `creature_dies`, `lifegain`, `landfall`, `combat_start`, `attack`, `combat_damage`, `bend`, `graveyard_cast`, `upkeep`, `end_step`), `activations` (paid with leftover mana after combat), `replacements` (extra Food, Food becoming one of each, life gain plus one, trigger doubling), `anthems`, `transform`, `graveyard_casting`, `effects` (per-card overrides, including `etb` steps), `cast_freely`, `cast_last` and `interaction` (`hold` or `one_per_turn`). The five current plan files are the examples.
 
 Bracket limits and the fast-mana Game Changers live in `bracket_rules.json`; the Game Changer list comes from Scryfall (`gamechangers.json`, refreshed weekly).
 

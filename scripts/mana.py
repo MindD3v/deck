@@ -50,6 +50,8 @@ class CardInfo:
     second_spell_reduction: int = 0
     drain_x: bool = False
     held: bool = False
+    etb: list = field(default_factory=list)  # plan-style steps when it enters or resolves: [["food", 1]]
+    firebending: int = 0
 
     @property
     def is_spell(self):
@@ -204,8 +206,15 @@ def build_card(card, tags, identity):
                 info.fetch = ("basic",)
             info.fetch_tapped = "onto the battlefield tapped" in text
         return info
+    fire = re.search(r"[Ff]irebending (\d+|X)", text)
+    if fire:
+        info.firebending = int(fire.group(1)) if fire.group(1).isdigit() else max(info.power, 1)
     if info.is_permanent:
         info.enters_tapped, _ = _enters_tapped(text)
+        for sentence in _sentences(text):
+            made = re.match(r"When [^,]*enters[^,]*, create (a|an|one|two|three) (Food|Treasure|Clue) tokens?", sentence)
+            if made:
+                info.etb.append([made.group(2).lower(), WORDS[made.group(1)]])
 
     info.draws = _draws(info, text, identity)
     discard = re.search(r"then discard (a|one|two|three) cards?", text)
@@ -218,7 +227,7 @@ def build_card(card, tags, identity):
     partner = re.match(r"Partner with ([^(\n]+?)(?: \(|\n|$)", text)
     if partner:
         info.partner = partner.group(1).strip()
-    ramp = re.search(r"Search your library for (?:up to )?(a|one|two) basic land cards?", text)
+    ramp = re.search(r"[Ss]earch your library for (?:up to )?(a|one|two) basic land cards?", text)
     if ramp:
         to_field = WORDS[ramp.group(1)] if "onto the battlefield" in text else 0
         if "the other into your hand" in text:

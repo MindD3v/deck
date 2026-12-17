@@ -41,6 +41,7 @@ class Perm:
     token: bool = False
     power: int = 0
     on_commander: bool = False
+    lifelink: bool = False
 
 
 @dataclass
@@ -58,6 +59,18 @@ class Game:
     spells: int = 0
     pool: list = field(default_factory=list)
     turn: int = 0
+    food: int = 0
+    clues: int = 0
+    gained: int = 0  # life gained this turn
+    etb_nontoken: int = 0  # nontoken creatures that entered this turn
+    pump: int = 0  # +N/+0 for attackers this turn
+    commander_pump: int = 0  # +N/+0 for the commander this turn
+    fired: dict = field(default_factory=dict)  # trigger or activation index: uses this turn
+    attacking: set = field(default_factory=set)  # names of nontoken attackers this turn
+    bent: set = field(default_factory=set)  # bending types done this turn
+    transformed: bool = False
+    my_life: int = START_LIFE
+    flashback_all: bool = False  # Past in Flames this turn
     result: dict = field(default_factory=dict)
 
 
@@ -76,10 +89,21 @@ class Sim:
                 info.draws = override["draw"]
             if "discard" in override:
                 info.discards = override["discard"]
+            if "etb" in override:
+                info.etb = override["etb"]
             self.cards.extend(info for _ in range(qty))
         self.plan = plan
         self.goals = plan.get("goals", [])
         self.triggers = plan.get("triggers", [])
+        self.activations = plan.get("activations", [])
+        self.anthems = plan.get("anthems", {})
+        self.transform = plan.get("transform")
+        self.graveyard_casting = plan.get("graveyard_casting")
+        self.cast_last = set(plan.get("cast_last", []))
+        for card in self.cards:
+            if card.name in plan.get("cast_freely", []):
+                card.held = False
+        self.replacements = plan.get("replacements", [])
         self.keep_cards = set(plan.get("keep_cards", []))
         self.pieces = set()
         for goal in self.goals:
@@ -190,8 +214,11 @@ class Sim:
 
     # ---------- costs ----------
 
-    def cost(self, g, card, commander=False):
+    def cost(self, g, card, commander=False, from_graveyard=False):
         generic = card.generic
+        pips = card.pips
+        if from_graveyard and "Lesson" in card.type_line and not g.flashback_all:
+            generic, pips = self.graveyard_casting["lesson_cost"], []
         for p in g.battlefield:
             for reducer in p.card.reducers:
                 generic -= reduction(card, reducer, g.spells)
@@ -201,12 +228,12 @@ class Sim:
             generic -= min(len(g.graveyard), max(generic, 0))
         if commander:
             generic += 2 * g.commander_casts
-        return max(generic, 0), card.pips, card.phyrexian
+        return max(generic, 0), pips, card.phyrexian
 
-    def castable(self, g, card, pool, commander=False):
+    def castable(self, g, card, pool, commander=False, from_graveyard=False):
         if card.is_aura and not any(p.card.is_creature for p in g.battlefield) and not g.commander_out:
             return None
-        generic, pips, phyrexian = self.cost(g, card, commander)
+        generic, pips, phyrexian = self.cost(g, card, commander, from_graveyard)
         left = pay(pool, generic, pips, phyrexian)
         if left is None:
             return None
@@ -237,17 +264,20 @@ class Sim:
         g.hand.remove(land)
         if land.fetch:
             g.graveyard.append(land)
+            self.event(g, "landfall")
             target = self.fetch_land(g, land.fetch)
             if target:
                 untapped = not land.fetch_tapped
                 g.battlefield.append(Perm(target, g.turn if untapped else g.turn + 1))
                 if untapped:
                     g.pool.extend(target.units)
+                self.event(g, "landfall")
             return
         untapped = self.untapped_on_entry(g, land)
         g.battlefield.append(Perm(land, g.turn if untapped else g.turn + 1))
         if untapped:
             g.pool.extend(land.units)
+        self.event(g, "landfall")
 
     def fetch_land(self, g, types):
         have = self.colors_on_field(g)
@@ -263,6 +293,8 @@ class Sim:
         return best
 
     def priority(self, card, is_commander):
+        if card.name in self.cast_last:
+            return (9, -card.mv)
         if is_commander:
             tier = 1
         elif (card.units or card.land_ramp != (0, 0)) and self.turn_now <= 6:
@@ -295,16 +327,44 @@ class Sim:
                 left = self.castable(g, card, g.pool)
                 if left is not None:
                     options.append((self.priority(card, True), card, left, "partner"))
+            if self.can_flashback(g):
+                for card in g.graveyard:
+                    if not (card.is_instant or card.is_sorcery) or card.held or card.has_x:
+                        continue
+                    left = self.castable(g, card, g.pool, from_graveyard=True)
+                    if left is None:
+                        continue
+                    if card.ritual and len(left) + len(card.ritual) <= len(g.pool):
+                        continue
+                    useful = card.draws or card.etb or card.tutor or card.land_ramp != (0, 0) or card.name in self.cast_last
+                    if not card.ritual and not useful:
+                        if len(left) == len(g.pool):
+                            pass  # free: always worth a storm count
+                        elif not self.storm_payoff(g):
+                            continue
+                    tier, mv = self.priority(card, False)
+                    options.append(((tier, mv, 1), card, left, "graveyard"))
             if not options:
                 return
             _, card, left, is_commander = min(options, key=lambda o: o[0])
+            from_graveyard = is_commander == "graveyard"
             if is_commander == "partner":
                 g.command.remove(card)
+                is_commander = False
+            elif from_graveyard:
+                g.graveyard.remove(card)
                 is_commander = False
             elif not is_commander:
                 g.hand.remove(card)
             g.pool = left
-            self.cast(g, card, is_commander)
+            self.cast(g, card, is_commander, from_graveyard)
+
+    def can_flashback(self, g):
+        rule = self.graveyard_casting
+        return bool(rule) and (g.flashback_all or self.on_field(g, rule["requires"]))
+
+    def storm_payoff(self, g):
+        return any(self.on_field(g, n) for n in self.graveyard_casting.get("payoffs", []))
 
     def spend_on_interaction(self, g):
         """Cast one held interaction spell with leftover mana, as if a target showed up."""
@@ -321,8 +381,10 @@ class Sim:
             g.pool = left
             self.cast(g, card, False)
 
-    def cast(self, g, card, is_commander):
+    def cast(self, g, card, is_commander, from_graveyard=False):
         g.spells += 1
+        if from_graveyard:
+            self.event(g, "graveyard_cast")
         if card.delve:
             g.graveyard = g.graveyard[min(len(g.graveyard), card.generic):]
         self.cast_triggers(g, card)
@@ -336,6 +398,12 @@ class Sim:
             g.battlefield.append(Perm(card, ready, power=card.power, on_commander=card.is_aura and g.commander_out))
             if ready == g.turn:
                 g.pool.extend(card.units)
+        for step in card.etb:
+            self.apply(g, step if isinstance(step, dict) else dict([step]), source=card.name)
+        if card.is_permanent or is_commander:
+            if card.is_creature:
+                g.etb_nontoken += 1
+                self.event(g, "creature_etb", card=card)
         if card.ritual:
             g.pool.extend(card.ritual)
         if card.drain_x:
@@ -356,11 +424,12 @@ class Sim:
             target = self.fetch_land(g, ("basic",))
             if target:
                 g.battlefield.append(Perm(target, g.turn + 1))
+                self.event(g, "landfall")
         for _ in range(to_hand):
             target = self.fetch_land(g, ("basic",))
             if target:
                 g.hand.append(target)
-        if not card.is_permanent and not is_commander:
+        if not card.is_permanent and not is_commander and not from_graveyard:
             g.graveyard.append(card)
         self.check_goals(g)
 
@@ -382,14 +451,238 @@ class Sim:
         else:
             g.hand.append(pick)
 
-    def fire(self, g, trigger, times=1):
-        if "drain" in trigger:
+    def fire(self, g, trigger, times=1, amount=0):
+        for _ in range(times):
+            self.apply(g, trigger, amount)
+
+    def apply(self, g, fx, amount=0, depth=0, source=None):
+        """Plan effects, in a fixed order.
+
+        A value can be a number or "amount" (the event's amount: life gained, or the power of the creature
+        spell cast), "spells" (spells cast this turn), "creatures" (creatures you control) or "attackers".
+        """
+        if depth > 8:
+            return
+        counts = {
+            "amount": amount,
+            "spells": g.spells,
+            "creatures": len(self.creatures(g)) + g.commander_out,
+            "attackers": len(g.attacking),
+        }
+
+        def value(key):
+            v = fx.get(key, 0)
+            return counts[v] if isinstance(v, str) else v
+
+        if "choose" in fx:
+            first, second = fx["choose"]
+            pick = first if counts["creatures"] >= fx.get("choose_min_creatures", 0) else second
+            self.apply(g, pick, amount, depth, source)
+
+        if "pay" in fx:
+            left = pay(g.pool, value("pay"), [], [])
+            if left is None:
+                return
+            g.pool = left
+        if fx.get("pay_x_draw"):
+            x = min(amount, len(g.pool))
+            g.pool = g.pool[x:]
+            self.draw(g, x)
+        for _ in range(value("sac_food")):
+            if g.food:
+                g.food -= 1
+                self.event(g, "token_leaves", depth=depth)
+                self.event(g, "artifact_dies", depth=depth)
+        for _ in range(value("sac_clue")):
+            if g.clues:
+                g.clues -= 1
+                self.event(g, "token_leaves", depth=depth)
+                self.event(g, "artifact_dies", depth=depth)
+        for _ in range(value("creature_dies")):
+            self.event(g, "creature_dies", depth=depth)
+        for _ in range(value("etb_creature")):
+            g.etb_nontoken += 1
+            self.event(g, "creature_etb", depth=depth)
+        if value("drain"):
+            self.drain(g, value("drain"))
+        if value("drain_one"):
+            self.drain_one(g, value("drain_one"))
+        if value("storm_damage"):
+            for _ in range(value("storm_damage") * g.spells):
+                self.drain_one(g, 1)
+        if value("lose_life"):
+            g.my_life -= value("lose_life")
+        if fx.get("flashback_all"):
+            g.flashback_all = True
+        if value("draw"):
+            self.draw(g, value("draw"))
+        if value("dig"):
+            self.dig(g, value("dig"), depth)
+        if "bend" in fx:
+            self.bend(g, fx["bend"], depth)
+        if value("regrow_creature"):
+            creature = next((c for c in g.graveyard if c.is_creature), None)
+            if creature:
+                g.graveyard.remove(creature)
+                g.hand.append(creature)
+        batch = {k: value(k) for k in ("food", "clue", "treasure") if value(k)}
+        if fx.get("food_per_etb") and g.etb_nontoken:
+            batch["food"] = batch.get("food", 0) + g.etb_nontoken
+        if value("tokens"):
+            batch["creature"] = value("tokens")
+        if batch:
+            self.create(g, batch, value("power") or 1, fx.get("lifelink", False), depth)
+        if value("counter_each"):
+            for p in self.creatures(g):
+                p.power += value("counter_each")
+        if value("counter_self"):
+            me = next((p for p in g.battlefield if p.card.name == source and not p.token), None)
+            if me:
+                me.power += value("counter_self")
+        if value("pump_commander"):
+            g.commander_pump += value("pump_commander")
+        if value("counter_one"):
+            best = max(self.creatures(g), key=lambda p: p.power, default=None)
+            if best:
+                best.power += value("counter_one")
+        if value("pump_all"):
+            g.pump += value("pump_all")
+        if fx.get("pump_by_gain"):
+            g.pump += g.gained
+        if value("gain"):
+            self.gain(g, value("gain"), depth)
+
+    def dig(self, g, n, depth):
+        """Look at the top n: lands onto the battlefield tapped, the best spell to hand, the rest to the graveyard."""
+        seen = [g.library.pop() for _ in range(min(n, len(g.library)))]
+        spells = [c for c in seen if not c.is_land]
+        if spells:
+            best = max(spells, key=lambda c: (c.name in self.pieces, c.mv))
+            g.hand.append(best)
+            spells.remove(best)
+        g.graveyard.extend(spells)
+        for land in (c for c in seen if c.is_land):
+            g.battlefield.append(Perm(land, g.turn + 1))
+            self.event(g, "landfall", depth=depth + 1)
+
+    def bend(self, g, kind, depth=0):
+        g.bent.add(kind)
+        self.event(g, "bend", depth=depth + 1)
+        rule = self.transform
+        if rule and not g.transformed and g.commander_out and set(rule["needs"]) <= g.bent:
+            g.transformed = True
+            g.result.setdefault("goals", {}).setdefault(rule["goal"], g.turn)
+
+    def upkeep(self, g):
+        self.event(g, "upkeep")
+        if self.transform and g.transformed and g.commander_out:
+            g.transformed = False
+            self.apply(g, self.transform["upkeep"])
+
+    def multiplier(self, g, name, card_name):
+        times = 1
+        for rule in self.replacements:
+            if not self.sources(g, rule["card"]):
+                continue
+            if name in rule.get("double_on", []) or card_name in rule.get("double_sources", []):
+                times *= 2
+        return times
+
+    def creatures(self, g):
+        return [p for p in g.battlefield if p.card.is_creature or p.token]
+
+    def drain_one(self, g, n):
+        alive = [i for i in range(OPPONENTS) if g.life[i] > 0]
+        if alive:
+            i = min(alive, key=lambda i: g.life[i])
+            g.life[i] -= n
+            g.lost[i] += n
+            self.check_deaths(g)
+
+    def gain(self, g, n, depth=0):
+        for rule in self.replacements:
+            n += rule.get("lifegain_plus", 0) * self.sources(g, rule["card"])
+        g.gained += n
+        g.my_life += n
+        self.event(g, "lifegain", amount=n, depth=depth + 1)
+
+    def create(self, g, batch, power=1, lifelink=False, depth=0):
+        """Tokens, after replacement effects (extra Food, Food becoming Food, Clue and Treasure)."""
+        batch = dict(batch)
+        for rule in self.replacements:
+            extra = rule.get("extra_food", 0) * self.sources(g, rule["card"])
+            if extra:
+                batch["food"] = batch.get("food", 0) + extra
+        for rule in self.replacements:
+            if rule.get("one_of_each") and self.sources(g, rule["card"]):
+                total = sum(batch.pop(k, 0) for k in ("food", "clue", "treasure"))
+                for k in ("food", "clue", "treasure"):
+                    batch[k] = total
+        g.food += batch.get("food", 0)
+        g.clues += batch.get("clue", 0)
+        g.pool.extend(frozenset(self.identity) for _ in range(batch.get("treasure", 0)))
+        for _ in range(batch.get("creature", 0)):
+            g.battlefield.append(Perm(self.commander, g.turn + 1, token=True, power=power, lifelink=lifelink))
+        for _ in range(sum(batch.values())):
+            self.event(g, "token_created", depth=depth + 1)
+        if batch.get("food") or batch.get("clue") or batch.get("treasure"):
+            self.event(g, "artifact_enters", depth=depth + 1)
+        for _ in range(batch.get("creature", 0)):
+            self.event(g, "creature_etb", token=True, depth=depth + 1)
+
+    def event(self, g, name, card=None, amount=0, token=False, depth=0):
+        """Fire the plan triggers listening for this event."""
+        for index, trigger in enumerate(self.triggers):
+            if trigger["on"] != name:
+                continue
+            if trigger.get("nontoken") and token:
+                continue
+            if trigger.get("another") and card is not None and card.name == trigger["card"]:
+                continue
+            if "requires" in trigger and not self.on_field(g, trigger["requires"]):
+                continue
+            if trigger.get("self_attacks") and trigger["card"] not in g.attacking:
+                continue
+            times = self.sources(g, trigger["card"]) * self.multiplier(g, name, trigger["card"])
             for _ in range(times):
-                self.drain(g, trigger["drain"])
-        if "draw" in trigger:
-            self.draw(g, trigger["draw"] * times)
-        for _ in range(trigger.get("tokens", 0) * times):
-            g.battlefield.append(Perm(self.commander, g.turn + 1, token=True, power=trigger.get("power", 1)))
+                uses = g.fired.get(index, 0)
+                if uses >= trigger.get("max_per_turn", 99):
+                    break
+                g.fired[index] = uses + 1
+                if "sequence" in trigger:
+                    if uses < len(trigger["sequence"]):
+                        self.apply(g, trigger["sequence"][uses], amount, depth, trigger["card"])
+                else:
+                    self.apply(g, trigger, amount, depth, trigger["card"])
+
+    def activate(self, g):
+        """Plan activations with leftover mana, in plan order, each as often as allowed."""
+        for index, act in enumerate(self.activations):
+            key = f"act{index}"
+            while g.fired.get(key, 0) < act.get("per_turn", 99):
+                if not all(self.on_field(g, n) for n in act.get("requires", [])):
+                    break
+                if "only_with" in act and not any(self.on_field(g, n) for n in act["only_with"]):
+                    break
+                if act.get("missing_bend") and act["missing_bend"] in g.bent:
+                    break
+                if g.my_life < act.get("min_life", 0):
+                    break
+                steps = [step if isinstance(step, dict) else dict([step]) for step in act["steps"]]
+                food = sum(step.get("sac_food", 0) for step in steps)
+                clues = sum(step.get("sac_clue", 0) for step in steps)
+                if food > g.food or clues > g.clues:
+                    break
+                cost = act.get("cost", 0) - sum(
+                    n * self.sources(g, name) for name, n in act.get("cheaper", {}).items()
+                )
+                left = pay(g.pool, max(cost, 0), [], [])
+                if left is None:
+                    break
+                g.pool = left
+                g.fired[key] = g.fired.get(key, 0) + 1
+                for step in steps:
+                    self.apply(g, step)
 
     def sources(self, g, name):
         count = sum(1 for p in g.battlefield if p.card.name == name and not p.token)
@@ -400,7 +693,11 @@ class Sim:
     def cast_triggers(self, g, card):
         for trigger in self.triggers:
             event = trigger["on"]
-            if event == "end_step":
+            if event not in ("noncreature_spell", "instant_sorcery", "second_spell", "spell", "creature_spell"):
+                continue
+            if event == "creature_spell" and not card.is_creature:
+                continue
+            if "types" in trigger and not any(t in card.type_line for t in trigger["types"]):
                 continue
             if event == "noncreature_spell" and card.is_creature:
                 continue
@@ -412,25 +709,50 @@ class Sim:
                 continue
             if "requires" in trigger and not self.on_field(g, trigger["requires"]):
                 continue
-            times = self.sources(g, trigger["card"])
+            times = self.sources(g, trigger["card"]) * self.multiplier(g, event, trigger["card"])
             if times:
-                self.fire(g, trigger, times)
+                self.fire(g, trigger, times, amount=card.power)
 
     def end_step(self, g):
         for trigger in self.triggers:
             if trigger["on"] != "end_step" or not self.sources(g, trigger["card"]):
                 continue
+            if g.gained < trigger.get("min_gain", 0):
+                continue
             hit = sum(1 for lost in g.lost if lost >= trigger.get("min_drain", 0))
             if hit:
-                self.fire(g, trigger, hit if trigger.get("per_opponent") else 1)
+                self.fire(g, trigger, hit if trigger.get("per_opponent") else self.sources(g, trigger["card"]))
 
     def combat(self, g):
-        for p in g.battlefield:
-            if p.card.is_creature or p.token:
-                if p.ready <= g.turn and p.power > 0:
-                    self.hit(g, p.power, commander=False)
-        if g.commander_out and g.result.get("commander_resolved", g.turn) < g.turn and self.commander.power:
-            self.hit(g, self.commander.power, commander=True)
+        self.event(g, "combat_start")
+        attackers = [p for p in self.creatures(g) if p.ready <= g.turn]
+        commander_attacks = g.commander_out and g.result.get("commander_resolved", g.turn) < g.turn
+        g.attacking = {p.card.name for p in attackers if not p.token}
+        if commander_attacks:
+            g.attacking.add(self.commander.name)
+        if g.attacking or attackers:
+            self.event(g, "attack")
+        firebenders = [p.card.firebending for p in attackers if not p.token and p.card.firebending]
+        if commander_attacks and self.commander.firebending and not g.transformed:
+            firebenders.append(self.commander.firebending)
+        for amount in firebenders:
+            g.pool.extend(frozenset("R") for _ in range(amount))
+            self.bend(g, "fire")
+        anthem = sum(n * self.sources(g, name) for name, n in self.anthems.items())
+        dealt = 0
+        for p in attackers:
+            damage = p.power + g.pump + anthem
+            if damage > 0:
+                self.hit(g, damage, commander=False)
+                dealt += damage
+                if p.lifelink:
+                    self.gain(g, damage)
+        damage = self.commander.power + g.pump + anthem + g.commander_pump
+        if commander_attacks and damage > 0:
+            self.hit(g, damage, commander=True)
+            dealt += damage
+        if dealt:
+            self.event(g, "combat_damage")
         self.check_deaths(g)
 
     def hit(self, g, amount, commander):
@@ -449,12 +771,25 @@ class Sim:
                 continue
             reached = False
             if goal["type"] == "combo":
-                reached = any(all(self.on_field(g, n) for n in group) for group in goal["any_of"])
+                if goal.get("from_hand"):
+                    have = {c.name for c in g.hand} | {p.card.name for p in g.battlefield}
+                    mana = len(g.pool) + sum(len(p.card.units) for p in g.battlefield if p.ready <= g.turn)
+                    reached = mana >= goal.get("mana", 0) and any(
+                        all(n in have for n in group) for group in goal["any_of"]
+                    )
+                else:
+                    reached = any(all(self.on_field(g, n) for n in group) for group in goal["any_of"])
+                if goal.get("requires_transformed") and not g.transformed:
+                    reached = False
                 if reached and goal.get("wins"):
                     g.result.setdefault("combo_win", g.turn)
             elif goal["type"] == "engine":
                 count = sum(1 for n in goal.get("cards", []) if self.on_field(g, n))
-                reached = (not goal.get("commander") or g.commander_out) and count >= goal.get("count", 0)
+                reached = (
+                    (not goal.get("commander") or g.commander_out)
+                    and all(self.on_field(g, n) for n in goal.get("all", []))
+                    and count >= goal.get("count", 0)
+                )
             if reached:
                 g.result.setdefault("goals", {})[name] = g.turn
 
@@ -485,6 +820,11 @@ class Sim:
             g.turn = self.turn_now = turn
             g.spells = 0
             g.lost = [0] * OPPONENTS
+            g.gained = g.etb_nontoken = g.pump = g.commander_pump = 0
+            g.fired = {}
+            g.bent = set()
+            g.flashback_all = False
+            self.upkeep(g)
             if turn > 1:
                 self.draw(g, 1)
             g.pool = [u for p in g.battlefield if p.ready <= turn for u in p.card.units]
@@ -496,6 +836,7 @@ class Sim:
             if self.interaction == "one_per_turn":
                 self.spend_on_interaction(g)
             self.combat(g)
+            self.activate(g)
             self.end_step(g)
             self.check_goals(g)
             if turn == DEAD_TURN:
@@ -691,9 +1032,12 @@ def main(argv):
         "- **Generic effects from oracle text:** lands and what they tap for, enters-tapped conditions, mana rocks "
         "and creatures, fetch lands, land ramp, one-shot draw, discard, tutors, Partner with, delve, rituals, "
         "cost reducers, X drain spells.",
-        "- **From the plan file:** goals, repeated triggers (drain, draw, tokens) and effect overrides.",
-        "- **Not modeled:** life totals for you, scry and surveil (they draw nothing), untap effects, "
-        "graveyard casting, opponents' turns.",
+        "- **From the plan file:** goals; triggers on casting, entering, landfall, attacking, combat damage, "
+        "tokens, life gain, bending and end step; Food, Clue and Treasure tokens; token and life gain "
+        "replacements; anthems; activations paid with leftover mana; graveyard casting; effect overrides. "
+        "The plan's `_comment` lists what it leaves out.",
+        "- **Not modeled:** scry and surveil (they draw nothing), untap effects, opponents' turns, "
+        "and anything the plan doesn't describe.",
     ]
     if sim.partners:
         lines.append(

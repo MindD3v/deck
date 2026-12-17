@@ -1,6 +1,6 @@
 # Deck Evaluation Plan
 
-A plan to replace the prompt-based deck analyses with measured, repeatable deck evaluation that ends in a concrete list of swaps. Status: design agreed (2026-12-15). Layers 1 and 2 built and run on Y'shtola v5 (2026-12-16); see [Progress](#progress).
+A plan to replace the prompt-based deck analyses with measured, repeatable deck evaluation that ends in a concrete list of swaps. Status: design agreed (2026-12-15). Layers 1 and 2 built (2026-12-16) and run on all five tracked decks (2026-12-17); see [Progress](#progress).
 
 ## Goals
 
@@ -266,7 +266,54 @@ Output: [`yshtola-nights-blessed-v5-goldfish.md`](yshtola-nights-blessed/yshtola
 - ~~Confirm the interaction mode for Y'shtola~~ Confirmed 2026-12-17: `one_per_turn` for Y'shtola and other decks whose engine triggers on casting spells; `hold` for the rest. Swap tests compare a deck against itself in the same mode.
 - Review the plan file's goals and triggers.
 - Model the missing triggers above if the user wants a closer clock.
-- Next: Layers 1 and 2 on the other tracked decks (Iroh is the hard case), then Layer 3 swap proposals.
+- ~~Next: Layers 1 and 2 on the other tracked decks~~ Done 2026-12-17, see below.
+
+### 2026-12-17: Layers 1 and 2 on the other tracked decks
+
+**Changed**
+
+| File | Change |
+| --- | --- |
+| `scripts/deck_io.py`, `scripts/deck_scorecard.py`, `scripts/edhrec_fetch.py` | Partner commanders (Frodo and Sam): both colors, both sent to Spellbook, EDHREC's page for the pair |
+| `scripts/deck_scorecard.py` | A deck whose cards allow Bracket 1 or 2 now reads "the cards also fit Bracket 3", since Brackets 1 to 3 differ only by Game Changers and intent |
+| `scripts/goldfish.py`, `scripts/mana.py` | Partner in the command zone; a general event system for plan files (see `scripts/README.md`): tokens, life gain, landfall, attack and combat damage triggers, activations, anthems, trigger doubling, bending and transform, graveyard casting, storm damage, your own life total. Y'shtola's results are unchanged. |
+| `chocobo-budget-v2.md` | Added the missing `## Import list`, built from its card table (matches the ManaBox export) |
+| `food-and-fellowship-v2.md` | Matched to the sleeved deck (ManaBox export): two Forests → The Shire and Exquisite Blood, then Motivated Pony → Witch's Oven at the user's request. Pregame statement now Bracket 4 (Exquisite Blood + Sanguine Bond). Plan file: combo goal, The Shire, Oven loop. |
+| Four plan files | Drafts for Food, Chocobo, Aang and Iroh; each `_comment` lists what it leaves out |
+
+**Results** (goldfish, median turn and share of games by turn 12)
+
+| Deck | Rules bracket | Commander | Engine online | One opponent dead | Win | Wipe after turn 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Y'shtola v5 | 4 (combo) | 4 | Drain 7 (87%) | 10 | 11 (77%) | under 50% |
+| Food and Fellowship v2 | 4 (combo) | 4 | Food 7 (76%), drain 8 (75%), Exquisite Blood combo 8% | 9 | 12 (70%) | 10% |
+| Chocobo v2 | 4 (4 Game Changers) | 4 | Landfall 7 (86%), team pump 6 (92%) | 8 | 10 (93%) | 72% |
+| Aang v3 | 4 (combo) | 5 | Transform by turn 12 in 44%, Appa combo 20% | 9 | over 12 (49%) | 9% |
+| Iroh v4 | 4 (combo) | 6 | Storm engine 8 (83%), Dualcaster combo 14% | 10 | over 12 (45%) | 28% |
+
+Food's row is after the Witch's Oven swap. Every deck's goldfish win is slower than Bracket 3 speed (about 7 turns). Real games are slower still, so these numbers compare decks and versions; they don't place a deck in a bracket.
+
+**Scorecard notes**
+
+- Chocobo is Bracket 4 only by Game Changer count (Crop Rotation, Cyclonic Rift, Seedborn Muse, Worldly Tutor); cutting one makes it Bracket 3. Card draw 5 (EDHREC average 7).
+- Iroh's blue and red are 88% of its colored pips but 66% of its colored land sources; green has a third of the sources for 12% of the pips.
+- Aang has 7 card draw sources (EDHREC average 8 to 9). Missing a color on turn 3 in 49% of games is expected for five colors; black is only 2 cards.
+- Cards with no role tag: Iroh 11, Aang 15, Chocobo 29, Food 19. Most are engine pieces now in the plan files; a few are tag misses (Sleight of Hand, Accumulate Wisdom).
+
+**Decisions made while building**
+
+- The sleeved deck is the source of truth when a deck file and its ManaBox export disagree (Food and Fellowship, 2026-12-17).
+- Food and Fellowship, after aligning: Motivated Pony → Witch's Oven at the user's request. Goldfish win moved from turn 11 (75%) to turn 12 (70%); the Pony's team pump is worth more against a goldfish with no blockers than the Oven loop's 1 drain a turn.
+- Iroh uses `interaction: one_per_turn`, like Y'shtola: its Lessons and counterspells are also storm fuel. Food, Chocobo and Aang use `hold`.
+- Food's partner Sam starts in the command zone and is cast like any card; commander tax, commander damage and the stress modes apply to Frodo only.
+- Aang's waterbend activations are paid with mana only (real waterbend can also tap creatures and artifacts), and Iroh's Lesson flashback isn't modeled in the Aang deck, so Aang's transform rate is a floor.
+
+**Follow-ups**
+
+- Review the four draft plan files.
+- Fix the tag misses in `manual_tags.json` (rollout step 1).
+- Calibrate (rollout step 3): compare these speeds with how the decks feel in real games, then tune the cut and add cutoffs.
+- Then Layer 3, starting with `decks.json`.
 
 ## Sources
 
