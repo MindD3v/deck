@@ -112,3 +112,101 @@ The deck is organized around five core packages:
 | Flurry of Wings | 1 | 3 | Instant | Create X 1/1 white Bird Soldier creature tokens with flying, where X is the number of attacking creatures. | $0.20 |
 | Murmuration | 1 | 5 | Enchantment | Birds you control get +1/+1 and have vigilance. At the beginning of your end step, for each spell you've cast this turn, create a 1/2 blue Bird creature token with flying named Storm Crow. | $0.30 |
 | Worldly Tutor | 1 | 1 | Instant | Search your library for a creature card, reveal it, then shuffle and put that card on top. | $5.00 |
+
+## Import list
+
+Copy into [Archidekt](https://archidekt.com) or [Moxfield](https://moxfield.com). Generated from the card table above.
+
+```
+1 Choco, Seeker of Paradise
+1 Empyrean Eagle
+1 Favorable Winds
+1 Gwaihir the Windlord
+1 Kangee, Sky Warden
+1 Soulcatchers' Aerie
+1 Chocobo Racetrack
+1 Mockingbird
+1 Tawnos, the Toymaker
+1 Plumecreed Mentor
+1 Ambrosia Whiteheart
+1 Bartz and Boko
+1 Hermes, Overseer of Elpis
+1 Sazh Katzroy
+1 Summon: Choco/Mog
+1 Summon: Fat Chocobo
+1 Traveling Chocobo
+1 Airborne Aid
+1 Kastral, the Windcrested
+1 Tatyova, Benthic Druid
+1 Winged Portent
+1 Ride the Shoopuf
+1 Sidequest: Raise a Chocobo // Black Chocobo
+1 Adarkar Wastes
+1 Azorius Chancery
+1 Canopy Vista
+1 Command Tower
+1 Crossroads Village
+1 Evolving Wilds
+1 Exotic Orchard
+1 Flooded Grove
+5 Forest
+1 Gavony Township
+1 Glacial Fortress
+1 Guadosalam, Farplane Gateway
+1 Hinterland Harbor
+3 Island
+1 Myriad Landscape
+1 Path of Ancestry
+4 Plains
+1 Prairie Stream
+1 Reliquary Tower
+1 Restless Anchorage
+1 Seaside Citadel
+1 Skycloud Expanse
+1 Sunpetal Grove
+1 Terramorphic Expanse
+1 Thornwood Falls
+1 Temple Garden
+1 Zanarkand, Ancient Metropolis // Lasting Fayth
+1 Emeria Angel
+1 Sazh's Chocobo
+1 Healer's Hawk
+1 Esior, Wardwing Familiar
+1 Heroic Intervention
+1 Perch Protection
+1 Plumecreed Escort
+1 Swiftfoot Boots
+1 Arcane Signet
+1 Birds of Paradise
+1 Crop Rotation
+1 Cultivate
+1 Farseek
+1 Gilded Goose
+1 Herald's Horn
+1 Kodama's Reach
+1 Mirari's Wake
+1 Patchwork Banner
+1 Rampant Growth
+1 Seedborn Muse
+1 Sol Ring
+1 Spelunking
+1 Thought Vessel
+1 Warden of Evos Isle
+1 Watcher of the Spheres
+1 Jackdaw Savior
+1 Austere Command
+1 Beast Within
+1 Counterspell
+1 Cyclonic Rift
+1 Dazzling Denial
+1 Judge's Familiar
+1 Path to Exile
+1 Swords to Plowshares
+1 Chocobo Kick
+1 Gysahl Greens
+1 Aven Mindcensor
+1 Felidar Retreat
+1 Flurry of Wings
+1 Murmuration
+1 Worldly Tutor
+```

@@ -36,6 +36,29 @@ python3 scripts/calibrate_tags.py removal       # misses and false hits for one 
 The first enrich run copies `ManaBox_Collection.csv.bak`. Each successful run
 writes `enrichment-diff.md` at the repo root.
 
+## Deck evaluation
+
+Built from [`deck-evaluation-plan.md`](../deck-evaluation-plan.md).
+
+| Script | Role |
+| --- | --- |
+| [`deck_scorecard.py`](deck_scorecard.py) | Layer 1. Writes `<deck>-vN-scorecard.md` next to the deck: rules bracket, roles, curve, colors, combos, EDHREC comparison. Appends a line to `deck-metrics.jsonl`. |
+| [`goldfish.py`](goldfish.py) | Layer 2. Monte Carlo goldfish (2,000 games plus two stress modes). Writes `<deck>-vN-goldfish.md`, reads the optional `<deck>-vN-plan.json`, appends to `deck-metrics.jsonl`. |
+| [`mana.py`](mana.py) | Library. Reads costs, mana abilities, enters-tapped rules, draw, tutors and reducers from oracle text. |
+| [`deck_io.py`](deck_io.py) | Library. Deck markdown parser, oracle lookup by name, per-name tags, binder ownership. |
+| [`edhrec_fetch.py`](edhrec_fetch.py) | Library. EDHREC commander pages and average decks, cached in `edhrec_cache.json` (30 days). |
+| [`spellbook_fetch.py`](spellbook_fetch.py) | Library. Commander Spellbook combos and bracket flags, cached in `spellbook_cache.json` (30 days). |
+| [`web.py`](web.py) | Library. JSON over HTTP with a generic User-Agent, and the dated cache. |
+
+Bracket limits and the fast-mana Game Changers live in `bracket_rules.json`; the Game Changer list comes from Scryfall (`gamechangers.json`, refreshed weekly).
+
+```bash
+python3 scripts/deck_scorecard.py yshtola-nights-blessed/yshtola-nights-blessed-v5/yshtola-nights-blessed-v5.md
+python3 scripts/deck_scorecard.py path/to/deck.md --refresh   # refetch network data
+python3 scripts/goldfish.py yshtola-nights-blessed/yshtola-nights-blessed-v5/yshtola-nights-blessed-v5.md
+python3 scripts/goldfish.py path/to/deck.md --interaction hold   # override the plan's interaction mode
+```
+
 ## Other tools
 
 | Script | Role |

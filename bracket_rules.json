@@ -1,0 +1,27 @@
+{
+  "_comment": "Commander Brackets beta limits, hand-kept. Edit when Wizards updates the brackets (next check-in March 8, 2027). null means no limit. The Game Changer list itself comes from Scryfall (is:gamechanger), cached in gamechangers.json.",
+  "source": "https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026",
+  "date": "2026-12-14",
+  "brackets": [
+    {"bracket": 1, "name": "Exhibition", "max_game_changers": 0, "max_fast_mana": 0, "two_card_combos": false, "multiple_extra_turns": false, "mass_land_denial": false, "setup_turns": 9},
+    {"bracket": 2, "name": "Battlecruiser", "max_game_changers": 0, "max_fast_mana": 0, "two_card_combos": false, "multiple_extra_turns": false, "mass_land_denial": false, "setup_turns": 8},
+    {"bracket": 3, "name": "Clash", "max_game_changers": 3, "max_fast_mana": 0, "two_card_combos": false, "multiple_extra_turns": false, "mass_land_denial": false, "setup_turns": 7},
+    {"bracket": 4, "name": "High-Power", "max_game_changers": 6, "max_fast_mana": 3, "two_card_combos": true, "multiple_extra_turns": true, "mass_land_denial": false, "setup_turns": 5},
+    {"bracket": 5, "name": "Unlimited", "max_game_changers": null, "max_fast_mana": null, "two_card_combos": true, "multiple_extra_turns": true, "mass_land_denial": true, "setup_turns": null}
+  ],
+  "target_brackets": [3, 4],
+  "fast_mana_game_changers": [
+    "Ancient Tomb",
+    "Chrome Mox",
+    "Gaea's Cradle",
+    "Gemstone Caverns",
+    "Grim Monolith",
+    "Lion's Eye Diamond",
+    "Mana Vault",
+    "Mishra's Workshop",
+    "Mox Amber",
+    "Mox Diamond",
+    "Mox Opal",
+    "Serra's Sanctum"
+  ]
+}
