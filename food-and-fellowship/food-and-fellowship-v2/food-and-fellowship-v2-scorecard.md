@@ -1,13 +1,13 @@
 # Scorecard: Food and Fellowship EDH Deck — v2
 
-Generated 2026-12-17 by `scripts/deck_scorecard.py` from [food-and-fellowship-v2.md](food-and-fellowship-v2.md). Brackets: Commander Brackets beta, 2026-12-14 update. EDHREC data: upgraded, optimized pages (5,017 decks). Combo data from [Commander Spellbook](https://commanderspellbook.com).
+Generated 2026-12-20 by `scripts/deck_scorecard.py` from [food-and-fellowship-v2.md](food-and-fellowship-v2.md). Brackets: Commander Brackets beta, 2026-12-14 update. EDHREC data: upgraded, optimized pages (5,017 decks). Combo data from [Commander Spellbook](https://commanderspellbook.com).
 
 ## Summary
 
 - **Rules bracket:** 4 (High-Power), the lowest bracket these cards allow. Target is 3 or 4: in target.
 - **Commander Spellbook's estimate:** Spicy (its own letter scale, which predates the December 2026 brackets; a second opinion only).
 - **Game Changers:** 0 (fast mana: 0). **Two-card combos:** 1. **Combos in the deck:** 1.
-- **Lands:** 37. **Average mana value** (nonland): 2.54.
+- **Lands:** 38. **Average mana value** (nonland): 2.52.
 - **Cut candidates** (EDHREC inclusion under 5% and synergy at or below 0, or not on EDHREC's page): 11.
 
 ## Rules bracket
@@ -32,7 +32,7 @@ Counts come from `Functional_Tags` rules (curated, then `manual_tags.json`, then
 
 | Role | This deck | Template | EDHREC avg (upgraded) | EDHREC avg (optimized) |
 | --- | --- | --- | --- | --- |
-| Lands | 37 | 36 to 38 | 36 | 35 |
+| Lands | 38 | 36 to 38 | 36 | 35 |
 | Ramp | 15 | 10 to 12 | 21 | 20 |
 | Card draw | 9 | 10 to 12 | 10 | 9 |
 | Targeted removal | 7 | 8 to 10 | 6 | 5 |
@@ -50,15 +50,15 @@ Counts come from `Functional_Tags` rules (curated, then `manual_tags.json`, then
 - **Tutors:** Bilbo, Birthday Celebrant, Cultivate, Diabolic Intent, Farseek, Rampant Growth
 - **Recursion:** Cauldron Familiar, Samwise Gamgee, Witch of the Moors
 
-**No role tag** (20 nonland cards). Engines and payoffs belong in the plan file; real misses (removal, draw, ramp) should be added to `manual_tags.json`: Al Bhed Salvagers, Assemble the Entmoot, Banquet Guests, Blossoming Bogbeast, Essence Warden, Exquisite Blood, Farmer Cotton, Feasting Hobbit, Field-Tested Frying Pan, Meriadoc Brandybuck, Merry, Warden of Isengard, Mirkwood Bats, Nadier's Nightblade, Pippin, Warden of Isengard, Rosie Cotton of South Lane, Sanguine Bond, Scavenging Ooze, Trail of Crumbs, Treebeard, Gracious Host, Witch's Oven.
+**No role tag** (19 nonland cards). Engines and payoffs belong in the plan file; real misses (removal, draw, ramp) should be added to `manual_tags.json`: Al Bhed Salvagers, Banquet Guests, Blossoming Bogbeast, Essence Warden, Exquisite Blood, Farmer Cotton, Feasting Hobbit, Field-Tested Frying Pan, Meriadoc Brandybuck, Merry, Warden of Isengard, Mirkwood Bats, Nadier's Nightblade, Pippin, Warden of Isengard, Rosie Cotton of South Lane, Sanguine Bond, Scavenging Ooze, Trail of Crumbs, Treebeard, Gracious Host, Witch's Oven.
 
 ## Mana curve
 
-61 nonland cards, average mana value 2.54.
+60 nonland cards, average mana value 2.52.
 
 | MV | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7+ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cards | 0 | 12 | 19 | 20 | 5 | 5 | 0 | 0 |
+| Cards | 0 | 12 | 19 | 20 | 4 | 5 | 0 | 0 |
 
 ## Colors
 
@@ -67,8 +67,8 @@ Pip share is this color's share of all colored pips in nonland cards. Land share
 | Color | Cards needing it | Pips | Pip share | Land sources | Land share | Ramp sources |
 | --- | --- | --- | --- | --- | --- | --- |
 | W | 19 | 20 | 30% | 18 | 32% | 9 |
-| B | 17 | 19 | 28% | 16 | 29% | 8 |
-| G | 28 | 28 | 42% | 22 | 39% | 8 |
+| B | 17 | 19 | 29% | 16 | 28% | 8 |
+| G | 27 | 27 | 41% | 23 | 40% | 8 |
 
 ## Combos
 
@@ -179,7 +179,6 @@ Inclusion is the share of 5,017 upgraded/optimized decks that run the card. Syne
 | Rampant Growth | 12% | -0.14 | 0.6 |
 | Dawn of Hope | 14% | +0.10 | 4.6 |
 | Trail of Crumbs | 20% | +0.17 | 6.2 |
-| Assemble the Entmoot | 23% | +0.18 | 5.5 |
 | Exquisite Blood | 23% | +0.18 | 2.9 |
 | Shire Terrace | 25% | +0.20 | 5.4 |
 | Gyome, Master Chef | 26% | +0.23 | 5.5 |

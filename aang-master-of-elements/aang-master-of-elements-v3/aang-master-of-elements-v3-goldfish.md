@@ -16,11 +16,11 @@ Interaction: held, never cast (no targets in a goldfish).
 | Mana available, turn 4 / turn 6 (average) | 4.3 / 6.2 |
 | Commander cast turn (median, worst 10%) | 5, 9 (cast by turn 12 in 97%) |
 | Dead cards in hand at turn 6 (average) | 0.58 |
-| Aang transformed online (median, worst 10%) | >12, >12 (reached in 44%) |
-| Appa combo online (median, worst 10%) | >12, >12 (reached in 20%) |
-| Ally engine online (median, worst 10%) | 12, >12 (reached in 53%) |
+| Aang transformed online (median, worst 10%) | >12, >12 (reached in 41%) |
+| Appa combo online (median, worst 10%) | >12, >12 (reached in 18%) |
+| Ally engine online (median, worst 10%) | 12, >12 (reached in 52%) |
 | One opponent dead (median, worst 10%) | 9, 12 (reached in 95%) |
-| Win: table dead or winning combo (median, worst 10%) | >12, >12 (reached in 49%) |
+| Win: table dead or winning combo (median, worst 10%) | >12, >12 (reached in 46%) |
 
 ## Speed against the brackets
 
@@ -35,9 +35,9 @@ Wizards expects about 7 turns of setup before losing in Bracket 3 and about 5 in
 
 | Mode | Commander cast (median) | Aang transformed (median) | Appa combo (median) | Ally engine (median) | Win (median, reached) |
 | --- | --- | --- | --- | --- | --- |
-| normal | 5 | >12 | >12 | 12 | >12, 49% |
-| commander removed | 5 | >12 | >12 | >12 | >12, 30% |
-| wipe | 5 | >12 | >12 | >12 | >12, 9% |
+| normal | 5 | >12 | >12 | 12 | >12, 46% |
+| commander removed | 5 | >12 | >12 | >12 | >12, 28% |
+| wipe | 5 | >12 | >12 | >12 | >12, 7% |
 
 ## Dead cards at turn 6
 
@@ -48,12 +48,12 @@ Cards still in hand at the end of turn 6 that the available mana could not cast.
 | Appa, Steadfast Guardian | 5% |
 | Katara, Water Tribe's Hope | 4% |
 | Iroh, Grand Lotus | 4% |
-| The Legend of Roku // Avatar Roku | 3% |
 | Fire Lord Zuko | 3% |
+| The Legend of Roku // Avatar Roku | 3% |
 | Crashing Wave | 3% |
 | Spirit Water Revival | 3% |
-| Toph, the First Metalbender | 2% |
 | Aang, at the Crossroads // Aang, Destined Savior | 2% |
+| Toph, the First Metalbender | 2% |
 | Sokka, Tenacious Tactician | 2% |
 | Katara, the Fearless | 2% |
 | Sun Warriors | 1% |

@@ -35,8 +35,8 @@ DIFF_REPORT = ROOT / "enrichment-diff.md"
 BASE_COLUMNS = [
     "Binder Name", "Binder Type", "Name", "Set code", "Set name",
     "Collector number", "Foil", "Rarity", "Quantity", "ManaBox ID",
-    "Scryfall ID", "Purchase price", "Misprint", "Altered", "Condition",
-    "Language", "Purchase price currency", "Added",
+    "Scryfall ID", "Purchase price", "Misprint", "Altered", "Signed",
+    "Condition", "Language", "Proxy", "Purchase price currency", "Added",
 ]
 ENRICHED_COLUMNS = [
     "Effect", "Type_Line", "Card_Type", "Card_Subtypes", "Functional_Tags",

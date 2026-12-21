@@ -141,6 +141,19 @@ def rules_bracket(rules, gc, fast, two_card, extra_turns, mld):
     return rules["brackets"][-1]
 
 
+def bracket_checks(rules, gc_list, deck_names, spell):
+    """Game Changers, combos and other bracket checks for a card list, plus the rules bracket."""
+    gc = sorted(n for n in deck_names if n in gc_list or front_name(n) in gc_list)
+    fast = [n for n in gc if n in set(rules["fast_mana_game_changers"])]
+    relevant = [c for c in spell["combos"] if c["relevant"]]
+    # The official rule is "No two-card combos" with no qualifier, so arguable ones count.
+    two_card = [c for c in relevant if c["arguably_two_card"] or c["definitely_two_card"]]
+    extra_turns = [c["name"] for c in spell["cards"] if c["extra_turn"]]
+    mld = [c["name"] for c in spell["cards"] if c["mass_land_denial"]]
+    bracket = rules_bracket(rules, gc, fast, two_card, extra_turns, mld)
+    return {"gc": gc, "fast": fast, "two_card": two_card, "extra_turns": extra_turns, "mld": mld, "bracket": bracket}
+
+
 def combo_label(combo):
     parts = combo["cards"] + [f"({t})" for t in combo["templates"]]
     return " + ".join(parts)
@@ -192,15 +205,9 @@ def main(argv):
     colors = color_table(deck.main, oracle, tagger, identity)
 
     # Bracket
-    fast_list = set(rules["fast_mana_game_changers"])
-    gc = sorted(n for n in deck_names if n in gc_list or front_name(n) in gc_list)
-    fast = [n for n in gc if n in fast_list]
-    relevant = [c for c in spell["combos"] if c["relevant"]]
-    # The official rule is "No two-card combos" with no qualifier, so arguable ones count.
-    two_card = [c for c in relevant if c["arguably_two_card"] or c["definitely_two_card"]]
-    extra_turns = [c["name"] for c in spell["cards"] if c["extra_turn"]]
-    mld = [c["name"] for c in spell["cards"] if c["mass_land_denial"]]
-    bracket = rules_bracket(rules, gc, fast, two_card, extra_turns, mld)
+    checks = bracket_checks(rules, gc_list, deck_names, spell)
+    gc, fast, two_card = checks["gc"], checks["fast"], checks["two_card"]
+    extra_turns, mld, bracket = checks["extra_turns"], checks["mld"], checks["bracket"]
     in_target = bracket["bracket"] in rules["target_brackets"]
     tutors = roles["Tutors"][1]
 

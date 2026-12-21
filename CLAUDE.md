@@ -21,7 +21,7 @@ python3 scripts/rank_collection_commanders.py    # owned legends ranked by EDHRE
 
 ## Data model
 
-- **`ManaBox_Collection.csv`** is the source of truth for owned cards. It is a ManaBox app export plus enriched columns (`Effect`, `Type_Line`, `Card_Type`, `Card_Subtypes`, `Functional_Tags`, `CMC`, `Mana_Cost`, `Color_Identity`, `Keywords`). Dated copies (`08-20-2026 - ...csv`, `... - 09-10-2026.csv`) are older snapshots.
+- **`ManaBox_Collection.csv`** is the source of truth for owned cards. It is a ManaBox app export plus enriched columns (`Effect`, `Type_Line`, `Card_Type`, `Card_Subtypes`, `Functional_Tags`, `CMC`, `Mana_Cost`, `Color_Identity`, `Keywords`). Older exports live in git history; replace this file with each new export and rerun `enrich_collection.py`.
 - **`Binder Type`** matters: `binder` rows are free to use; `deck` rows are cards already sleeved in another deck (`Binder Name` names the deck, e.g. "Scions and spellcraft v5" is the Y'shtola deck). "Owned" for swap suggestions usually means binder-only, as `verify_deck.py` enforces.
 - **`Functional_Tags`** come from, in order (first match wins): curated tags in `archive/Collection-enriched.csv`, hand overrides in `manual_tags.json` (keyed by exact card name), then regex rules in `scripts/tagging_rules.py`. Tag names must be in `VOCABULARY` in `tagging_rules.py`. When a rule mistags a card, add it to `manual_tags.json` rather than bending the regex for one card.
 - **`scryfall_cache.json`** caches Scryfall card JSON by name (`scryfall_fetch.py`). `solitaire_test.py` reads oracle data only from this cache and fails on names missing from it, so run an enrich (or fetch) first when a deck adds new cards.

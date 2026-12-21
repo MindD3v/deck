@@ -35,6 +35,7 @@ class CardInfo:
     is_sorcery: bool = False
     is_aura: bool = False
     units: list = field(default_factory=list)  # mana when tapped
+    min_lands: int = 0  # Temple of the False God: makes mana only with this many lands
     enters_tapped: str = "no"  # "no", "yes", or a condition key
     reveal_types: tuple = ()
     fetch: tuple = ()  # land types a sacrifice-fetch land finds; ("basic",) for any basic
@@ -47,6 +48,7 @@ class CardInfo:
     delve: bool = False
     ritual: list = field(default_factory=list)
     reducers: list = field(default_factory=list)  # [(kind, amount)]
+    reducer_min_lessons: int = 0  # reducers work only with this many Lessons in the graveyard
     second_spell_reduction: int = 0
     drain_x: bool = False
     held: bool = False
@@ -150,6 +152,8 @@ def _draws(info, text, identity):
     for sentence in _sentences(text):
         if re.match(r"(Whenever|At the beginning)", sentence):
             continue
+        if re.search(r"draws? \w+ cards? instead", sentence, re.I):  # conditional upgrade: keep the base amount
+            continue
         if info.is_permanent and not re.match(r"When ", sentence):
             continue
         match = re.search(r"draws? (a|an|one|two|three|four|five|x) cards?(?! for each)", sentence, re.I)
@@ -198,6 +202,9 @@ def build_card(card, tags, identity):
             types = [t for t in BASIC_TYPES if t in type_line]
             info.units = [frozenset(BASIC_TYPES[t] for t in types)] if types else []
         info.enters_tapped, info.reveal_types = _enters_tapped(text)
+        match = re.search(r"activate only if you control (\w+) or more lands", text, re.I)
+        if match:
+            info.min_lands = WORDS.get(match.group(1).lower(), 0)
         if "Sacrifice" in text and "Search your library for" in text:
             pair = re.search(r"Search your library for an? (\w+) or (\w+) card", text)
             if pair:
@@ -241,11 +248,14 @@ def build_card(card, tags, identity):
         if clause:
             info.ritual = [frozenset({s}) for s in re.findall(r"\{([WUBRGC])\}", clause.group(1))]
     for kind, amount in re.findall(
-        r"(Noncreature|Instant and sorcery|Instant or sorcery|Artifact|Creature|White|Blue|Black|Red|Green|"
+        r"(Noncreature|Instant and sorcery|Instant or sorcery|Artifact|Creature|Lesson|White|Blue|Black|Red|Green|"
         r"White spells and black|Blue spells and black|White spells and blue)? ?spells you cast cost \{(\d)\} less",
         text,
     ):
         info.reducers.append((kind.lower() or "all", int(amount)))
+    condition = re.search(r"cost \{\d\} less to cast as long as there are (\w+) or more Lesson cards in your graveyard", text)
+    if condition:
+        info.reducer_min_lessons = WORDS[condition.group(1)]
     second = re.search(r"The second spell you cast each turn costs \{(\d)\} less", text)
     if second:
         info.second_spell_reduction = int(second.group(1))
@@ -268,7 +278,7 @@ def reduction(card, reducer, spells_this_turn):
         return amount if not card.is_creature else 0
     if kind in ("instant and sorcery", "instant or sorcery"):
         return amount if (card.is_instant or card.is_sorcery) else 0
-    if kind in ("artifact", "creature"):
+    if kind in ("artifact", "creature", "lesson"):
         return amount if kind.capitalize() in card.type_line else 0
     names = {"white": "W", "blue": "U", "black": "B", "red": "R", "green": "G"}
     wanted = {names[w] for w in re.findall(r"white|blue|black|red|green", kind)}

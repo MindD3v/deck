@@ -6,7 +6,6 @@
 1 Al Bhed Salvagers (FIN) 88
 1 Anguished Unmaking (LTC) 265
 1 Arcane Signet (LTC) 273
-1 Assemble the Entmoot (LTC) 36
 1 Banquet Guests (LTC) 47
 1 Belladonna Took (HOB) 214
 1 Bilbo, Birthday Celebrant (LTC) 48
@@ -31,7 +30,7 @@
 1 Feasting Hobbit (LTC) 37
 1 Fellwar Stone (SLD) 2557 *F*
 1 Field-Tested Frying Pan (LTC) 11
-7 Forest (SOS) 280
+8 Forest (SOS) 280
 1 Fortified Village (LTC) 311
 1 Fumigate (LTC) 170
 1 Ghost Quarter (LTC) 314
@@ -45,7 +44,6 @@
 1 Merry, Warden of Isengard (LTC) 61
 1 Mirkwood Bats (SLD) 2565 *F*
 1 Mortify (LTC) 269
-1 Motivated Pony (LTC) 42
 1 Murmuring Bosk (LTC) 320
 1 Nadier's Nightblade (BLC) 184
 1 Nature's Claim (SLD) 2297 *F*
@@ -86,4 +84,5 @@
 1 Treebeard, Gracious Host (LTC) 73
 1 Well of Lost Dreams (LTC) 291
 1 Witch of the Moors (SOC) 230
+1 Witch's Oven (ELD) 237
 1 Woodland Cemetery (LTC) 346

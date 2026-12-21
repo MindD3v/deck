@@ -91,6 +91,8 @@ class Sim:
                 info.discards = override["discard"]
             if "etb" in override:
                 info.etb = override["etb"]
+            if "land_ramp" in override:
+                info.land_ramp = tuple(override["land_ramp"])
             self.cards.extend(info for _ in range(qty))
         self.plan = plan
         self.goals = plan.get("goals", [])
@@ -161,6 +163,10 @@ class Sim:
             return True
         return any(p.card.name == name and not p.token for p in g.battlefield)
 
+    def units(self, g, card):
+        """Mana the card makes when tapped now."""
+        return card.units if len(self.lands(g)) >= card.min_lands else []
+
     def lands(self, g):
         return [p for p in g.battlefield if p.card.is_land]
 
@@ -214,12 +220,19 @@ class Sim:
 
     # ---------- costs ----------
 
+    @staticmethod
+    def graveyard_lessons(g):
+        return sum(1 for c in g.graveyard if "Lesson" in c.type_line)
+
     def cost(self, g, card, commander=False, from_graveyard=False):
         generic = card.generic
         pips = card.pips
         if from_graveyard and "Lesson" in card.type_line and not g.flashback_all:
             generic, pips = self.graveyard_casting["lesson_cost"], []
+        lessons = self.graveyard_lessons(g)
         for p in g.battlefield:
+            if lessons < p.card.reducer_min_lessons:
+                continue
             for reducer in p.card.reducers:
                 generic -= reduction(card, reducer, g.spells)
             if g.spells == 1:
@@ -270,13 +283,13 @@ class Sim:
                 untapped = not land.fetch_tapped
                 g.battlefield.append(Perm(target, g.turn if untapped else g.turn + 1))
                 if untapped:
-                    g.pool.extend(target.units)
+                    g.pool.extend(self.units(g, target))
                 self.event(g, "landfall")
             return
         untapped = self.untapped_on_entry(g, land)
         g.battlefield.append(Perm(land, g.turn if untapped else g.turn + 1))
         if untapped:
-            g.pool.extend(land.units)
+            g.pool.extend(self.units(g, land))
         self.event(g, "landfall")
 
     def fetch_land(self, g, types):
@@ -329,7 +342,8 @@ class Sim:
                     options.append((self.priority(card, True), card, left, "partner"))
             if self.can_flashback(g):
                 for card in g.graveyard:
-                    if not (card.is_instant or card.is_sorcery) or card.held or card.has_x:
+                    # Held removal is recast as if a target exists; counterspells have nothing to counter on your turn
+                    if not (card.is_instant or card.is_sorcery) or card.has_x or (card.held and "counterspell" in card.tags):
                         continue
                     left = self.castable(g, card, g.pool, from_graveyard=True)
                     if left is None:
@@ -397,7 +411,7 @@ class Sim:
             ready = g.turn + 1 if card.is_creature or not self.untapped_on_entry(g, card) else g.turn
             g.battlefield.append(Perm(card, ready, power=card.power, on_commander=card.is_aura and g.commander_out))
             if ready == g.turn:
-                g.pool.extend(card.units)
+                g.pool.extend(self.units(g, card))
         for step in card.etb:
             self.apply(g, step if isinstance(step, dict) else dict([step]), source=card.name)
         if card.is_permanent or is_commander:
@@ -773,7 +787,7 @@ class Sim:
             if goal["type"] == "combo":
                 if goal.get("from_hand"):
                     have = {c.name for c in g.hand} | {p.card.name for p in g.battlefield}
-                    mana = len(g.pool) + sum(len(p.card.units) for p in g.battlefield if p.ready <= g.turn)
+                    mana = len(g.pool) + sum(len(self.units(g, p.card)) for p in g.battlefield if p.ready <= g.turn)
                     reached = mana >= goal.get("mana", 0) and any(
                         all(n in have for n in group) for group in goal["any_of"]
                     )
@@ -789,6 +803,7 @@ class Sim:
                     (not goal.get("commander") or g.commander_out)
                     and all(self.on_field(g, n) for n in goal.get("all", []))
                     and count >= goal.get("count", 0)
+                    and self.graveyard_lessons(g) >= goal.get("graveyard_lessons", 0)
                 )
             if reached:
                 g.result.setdefault("goals", {})[name] = g.turn
@@ -827,7 +842,7 @@ class Sim:
             self.upkeep(g)
             if turn > 1:
                 self.draw(g, 1)
-            g.pool = [u for p in g.battlefield if p.ready <= turn for u in p.card.units]
+            g.pool = [u for p in g.battlefield if p.ready <= turn for u in self.units(g, p.card)]
             self.play_land(g)
             g.result["mana"][turn] = len(g.pool)
             g.result["missing"][turn] = bool(set(self.identity) - self.colors_on_field(g))
@@ -884,6 +899,63 @@ def pct(value):
     return f"{value * 100:.0f}%"
 
 
+def goal_values(games, name):
+    return [g.get("goals", {}).get(name) for g in games]
+
+
+def mode_stats(games, goal_names):
+    n = len(games)
+    return {
+        "commander": turn_stats([g.get("commander_turn") for g in games], n),
+        "win": turn_stats([g.get("win") for g in games], n),
+        "goals": {name: turn_stats(goal_values(games, name), n) for name in goal_names},
+    }
+
+
+def measure(sim, seed, runs, stress_runs, hands, verbose=False):
+    """Play every mode with fixed seeds and return the statistics the report and swap tester use."""
+    hand_rng = random.Random(seed - 1)
+    keeps = 0
+    for _ in range(hands):
+        hand = hand_rng.sample(sim.cards, 7)
+        keeps += sim.keepable(hand)
+
+    results = {}
+    for mode in MODES:
+        count = runs if mode == "normal" else stress_runs
+        if verbose:
+            print(f"{mode}: {count} games")
+        results[mode] = [sim.play(seed + i, mode) for i in range(count)]
+
+    normal = results["normal"]
+    n = len(normal)
+    goal_names = [goal["name"] for goal in sim.goals if goal["type"] != "damage"]
+    dead_counts = {}
+    for g in normal:
+        for name in g["dead"]:
+            dead_counts[name] = dead_counts.get(name, 0) + 1
+    modes = {mode: mode_stats(games, goal_names) for mode, games in results.items()}
+    return {
+        "results": results,
+        "games": n,
+        "goal_names": goal_names,
+        "keep_rate": keeps / hands,
+        "mulligans": {k: sum(1 for g in normal if g["mulligans"] == k) / n for k in range(4)},
+        "land_drops": {t: sum(1 for g in normal if g["lands"].get(t, 0) >= t) / n for t in range(1, 5)},
+        "missing_color": {t: sum(1 for g in normal if g["missing"].get(t)) / n for t in (3, 5)},
+        "mana": {t: statistics.mean(g["mana"].get(t, 0) for g in normal) for t in (4, 6)},
+        "commander": modes["normal"]["commander"],
+        "win": modes["normal"]["win"],
+        # Average win turn, with games that never win counted as MAX_TURN + 1: one number to compare decks.
+        "win_mean": statistics.mean(g.get("win") or MAX_TURN + 1 for g in normal),
+        "one_dead": turn_stats([g.get("one_dead") for g in normal], n),
+        "goals": modes["normal"]["goals"],
+        "modes": modes,
+        "dead_counts": dead_counts,
+        "dead_avg": statistics.mean(len(g["dead"]) for g in normal),
+    }
+
+
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("deck", type=Path)
@@ -905,36 +977,12 @@ def main(argv):
     if args.interaction:
         sim.interaction = args.interaction
 
-    hand_rng = random.Random(args.seed - 1)
-    keeps = 0
-    for _ in range(args.hands):
-        hand = hand_rng.sample(sim.cards, 7)
-        keeps += sim.keepable(hand)
-
-    results = {}
-    for mode in MODES:
-        runs = args.runs if mode == "normal" else args.stress_runs
-        print(f"{mode}: {runs} games")
-        results[mode] = [sim.play(args.seed + i, mode) for i in range(runs)]
-
-    normal = results["normal"]
-    n = len(normal)
-    goal_names = [goal["name"] for goal in sim.goals if goal["type"] != "damage"]
-
-    def goal_values(games, name):
-        return [g.get("goals", {}).get(name) for g in games]
-
-    land_rate = {t: sum(1 for g in normal if g["lands"].get(t, 0) >= t) / n for t in range(1, 5)}
-    missing = {t: sum(1 for g in normal if g["missing"].get(t)) / n for t in (3, 5)}
-    mana = {t: statistics.mean(g["mana"].get(t, 0) for g in normal) for t in (4, 6)}
-    commander = turn_stats([g.get("commander_turn") for g in normal], n)
-    win = turn_stats([g.get("win") for g in normal], n)
-    mulligans = {k: sum(1 for g in normal if g["mulligans"] == k) / n for k in range(4)}
-    dead_counts = {}
-    for g in normal:
-        for name in g["dead"]:
-            dead_counts[name] = dead_counts.get(name, 0) + 1
-    dead_avg = statistics.mean(len(g["dead"]) for g in normal)
+    m = measure(sim, args.seed, args.runs, args.stress_runs, args.hands, verbose=True)
+    n, goal_names = m["games"], m["goal_names"]
+    keeps = m["keep_rate"] * args.hands
+    land_rate, missing, mana = m["land_drops"], m["missing_color"], m["mana"]
+    commander, win, mulligans = m["commander"], m["win"], m["mulligans"]
+    dead_counts, dead_avg = m["dead_counts"], m["dead_avg"]
 
     today = date.today().isoformat()
     version = re.search(r"-v(\d+)$", folder.name)
@@ -967,10 +1015,9 @@ def main(argv):
         f"| Dead cards in hand at turn {DEAD_TURN} (average) | {dead_avg:.2f} |",
     ]
     for name in goal_names:
-        rate, median, worst = turn_stats(goal_values(normal, name), n)
+        rate, median, worst = m["goals"][name]
         lines.append(f"| {name} online (median, worst 10%) | {fmt_turn(median)}, {fmt_turn(worst)} (reached in {pct(rate)}) |")
-    one = turn_stats([g.get("one_dead") for g in normal], n)
-    table = turn_stats([g.get("table_dead") for g in normal], n)
+    one = m["one_dead"]
     lines += [
         f"| One opponent dead (median, worst 10%) | {fmt_turn(one[1])}, {fmt_turn(one[2])} (reached in {pct(one[0])}) |",
         f"| Win: table dead or winning combo (median, worst 10%) | {fmt_turn(win[1])}, {fmt_turn(win[2])} "
@@ -1003,10 +1050,9 @@ def main(argv):
         "| --- | --- | " + " | ".join("---" for _ in goal_names) + " | --- |",
     ]
     for mode in MODES:
-        games = results[mode]
-        cells = [fmt_turn(turn_stats(goal_values(games, name), len(games))[1]) for name in goal_names]
-        mode_win = turn_stats([g.get("win") for g in games], len(games))
-        mode_cmd = turn_stats([g.get("commander_turn") for g in games], len(games))
+        stats = m["modes"][mode]
+        cells = [fmt_turn(stats["goals"][name][1]) for name in goal_names]
+        mode_win, mode_cmd = stats["win"], stats["commander"]
         lines.append(
             f"| {mode.replace('_', ' ')} | {fmt_turn(mode_cmd[1])} | " + " | ".join(cells)
             + f" | {fmt_turn(mode_win[1])}, {pct(mode_win[0])} |"
@@ -1067,7 +1113,7 @@ def main(argv):
         "mana": {t: round(v, 2) for t, v in mana.items()},
         "commander_turn": {"median": commander[1], "worst10": commander[2]},
         "goals": {
-            name: dict(zip(("rate", "median", "worst10"), turn_stats(goal_values(normal, name), n)))
+            name: dict(zip(("rate", "median", "worst10"), m["goals"][name]))
             for name in goal_names
         },
         "win": {"rate": round(win[0], 3), "median": win[1], "worst10": win[2]},

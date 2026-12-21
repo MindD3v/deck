@@ -1,6 +1,6 @@
 # Deck Evaluation Plan
 
-A plan to replace the prompt-based deck analyses with measured, repeatable deck evaluation that ends in a concrete list of swaps. Status: design agreed (2026-12-15). Layers 1 and 2 built (2026-12-16) and run on all five tracked decks (2026-12-17); see [Progress](#progress).
+A plan to replace the prompt-based deck analyses with measured, repeatable deck evaluation that ends in a concrete list of swaps. Status: design agreed (2026-12-15). Layers 1 and 2 built (2026-12-16) and run on all five tracked decks (2026-12-17); Layer 3 built and run on Y'shtola v5 (2026-12-17); see [Progress](#progress).
 
 ## Goals
 
@@ -118,7 +118,7 @@ The plan file also holds card effect overrides, keep-hand cards, and protected c
 
 **Where cards come from** (`--source`, default `binder`)
 
-1. **Binder cards** (all `binder` rows, including the "Food and fellowship deck" binder).
+1. **Binder cards** (all `binder` rows).
 2. **Tracked decks** (`binder+decks`): only when the card is clearly better than the best binder option for that role, isn't in the donor's plan file, the donor gets its own best binder replacement in the same proposal, and the gain outweighs the donor's measured metric loss (shown).
 3. **Buying singles** (`any`, and also shown under `binder+decks`): Scryfall USD price from the cache, `--max-price` per card (default $10), with the total cost.
 4. **Precons**: only with `--allow-precons`, only when no binder or tracked-deck card fills the role and the single is expensive. Every precon suggestion sits next to its buy-single option. The goal is to keep precons intact.
@@ -315,7 +315,244 @@ Food's row is after the Witch's Oven swap. Every deck's goldfish win is slower t
 - Calibrate (rollout step 3): compare these speeds with how the decks feel in real games, then tune the cut and add cutoffs.
 - Then Layer 3, starting with `decks.json`.
 
+### 2026-12-17: Layer 3 on Y'shtola v5
+
+Built before the plan file review, tag fixes and calibration, at the user's request. The cut cutoffs (5%, synergy 0) are still first guesses.
+
+**Built**
+
+| File | What it does |
+| --- | --- |
+| `decks.json` | All 26 ManaBox binder names: 5 tracked decks with their deck files, 8 precons, 13 binders |
+| `scripts/propose_swaps.py` | Layer 3. `python3 scripts/propose_swaps.py <deck.md> [--source binder\|any --max-price 10 --max-swaps 5]`. About 90 seconds for Y'shtola (25 swaps tested). |
+| `scripts/goldfish.py` (changed) | `measure()` returns the statistics; the report is unchanged on all five decks |
+| `scripts/deck_scorecard.py` (changed) | `bracket_checks()` shared with the proposal; the scorecard is unchanged |
+| `scripts/mana.py` (changed) | Temple of the False God makes mana only with five or more lands (it was read as {C}{C} from turn 1). No current deck plays it. |
+
+Output: [`yshtola-nights-blessed-v5-proposal.md`](yshtola-nights-blessed/yshtola-nights-blessed-v5/yshtola-nights-blessed-v5-proposal.md).
+
+**Results**
+
+| Out | In | Source | Why |
+| --- | --- | --- | --- |
+| Prismatic Ending | Tataru Taru | FIC (Box) | Removal (14, EDHREC 11) to ramp (9, EDHREC 14) |
+| Mind Stone | Bender's Waterskin | TLA (Box) | Ramp for ramp |
+| Feed the Swarm | Archaeomancer's Map | FIC (Box) | Removal to ramp |
+| Suspended Sentence | Stroke of Midnight | FCA (Box) | Removal for removal |
+| Plains | Idyllic Beachfront | FIC (Box) | Dual land for a basic |
+
+- Package: average win turn 10.79 → 10.72 (faster, 4 standard errors), win by turn 12 in 77% → 80%. Ramp 9 → 11, removal 14 → 12. Bracket 4 unchanged.
+- Ponder, Preordain and Painful Truths are cut candidates, but every swap for them made the goldfish slower: cheap draw feeds the drain engine. They stay.
+- The goldfish gains are small. Tataru's Treasure (opponents drawing on other turns) and the Map's Plains search are not modeled, so most of the case is EDHREC's.
+
+**Decisions made while building**
+
+- A swap is kept when the goldfish win turn is not slower and EDHREC favors the incoming card (user, 2026-12-17). "Not slower" is a paired test on the same shuffles: the average change in win turn within two standard errors. The goldfish holds removal and protection, so those swaps rest on EDHREC.
+- Sources: `binder` and `any` only. Donor decks (`binder+decks`) and `--allow-precons` come later (user, 2026-12-17).
+- A swapped card takes the old card's place in the list, so the same seed gives the same shuffle with only that card changed.
+- Short and crowded roles are measured against the EDHREC average decks. A cut whose roles are all crowded, or that has no role, may go to a short role. An incoming land replaces a cut land or the most common basic of its colors.
+- Adds that would push the rules bracket outside the target are skipped. Each "why" says whether the bracket changes, and the package's bracket is rechecked with Spellbook.
+- Every string in the plan file counts as a plan card, so it is never cut.
+
+**Follow-ups**
+
+- Decide which swaps to take into Y'shtola v6.
+- Donor decks and precons as sources.
+- Model Archaeomancer's Map (basic Plains to hand) and Tataru's Treasure if their swaps matter.
+
+### 2026-12-17: Layer 3 on Aang v3
+
+No code changes. Binder only, 7 cut candidates, 26 swaps tested, about 100 seconds. Output: [`aang-master-of-elements-v3-proposal.md`](aang-master-of-elements/aang-master-of-elements-v3/aang-master-of-elements-v3-proposal.md).
+
+**Results**
+
+| Out | In | Source | Why |
+| --- | --- | --- | --- |
+| Boiling Rock Prison | Jasmine Dragon Tea Shop | TLA (Box) | Land for land; EDHREC 65% |
+| Barrels of Blasting Jelly | Bender's Waterskin | TLA (Box) | Ramp for ramp; EDHREC 50% |
+| Forest | Rumble Arena | TLA (Box) | Utility land for a basic; EDHREC 32% |
+| Gran-Gran | Abandon Attachments | TLA (Box) | Card draw for card draw (Lesson for Lesson-payoff); EDHREC 15% |
+| Return to Nature | Katara, Bending Prodigy | TLA (Box) | Removal (9, EDHREC 8) to card draw (7, EDHREC 8); EDHREC 47% |
+
+- Package: average win turn 12.17 → 12.01 (faster, 8 standard errors), win by turn 12 in 49% → 57%. Missing a color on turn 3: 49% → 39%. Bracket 4 unchanged.
+- The Lion-Turtle, Momo and Wayfarer's Bauble are cut candidates, but every swap for them was slower or no change. They stay.
+
+**Caveats for the decision**
+
+- Gran-Gran's looting is not modeled, and the deck text calls her a core cost reducer for the Lesson package.
+- Katara, Bending Prodigy and Return to Nature reverse two v3 choices (Katara was cut in v3; Return to Nature was added to cover artifacts and enchantments).
+- Jasmine Dragon Tea Shop's colored mana only casts Allies, so it doesn't help Lessons.
+
+**Follow-ups**
+
+- Decide which swaps to take into Aang v4.
+
+### 2026-12-17: Layer 3 with `--source any` on Y'shtola v5 and Aang v3
+
+**Changed:** `scripts/propose_swaps.py`. The first `--source any` run ranked incoming cards by EDHREC inclusion only, so cards to buy pushed free binder cards out of the test. Now:
+
+- Each cut tests its top 3 binder cards and its top 3 cards to buy (lands: top 5 of each).
+- `--source any` builds two packages from the same tests: binder only (the default recommendation, same as `--source binder`) and with buying. They are compared on the same shuffles, with the cost, and each bought card is compared with the best binder card for its slot that the package doesn't already use. The user asked for both so they can see whether buying is a lot better or only a little (2026-12-17).
+- Both import lists are in the report; `deck-metrics.jsonl` adds a `with_buying` entry.
+
+**Results** (about 50 swaps per deck, about 3 minutes)
+
+| Deck | Binder only | With buying | Buying vs binder only |
+| --- | --- | --- | --- |
+| Y'shtola v5 | 10.79 → 10.72, win by turn 12 77% → 80% | 10.69, 80%; two Plains → City of Brass ($9.23) and Adarkar Wastes ($0.42) instead of Suspended Sentence → Stroke of Midnight and Plains → Idyllic Beachfront | -0.03 turns (faster, barely), $9.65 |
+| Aang v3 | 12.17 → 12.01, 49% → 57% | 12.03, 55%; two Forests → Ally Encampment ($0.55) and White Lotus Hideout ($0.28) instead of Gran-Gran → Abandon Attachments and Return to Nature → Katara | +0.02 turns (no change), $0.83 |
+
+- Buying buys almost nothing on the goldfish for either deck: about 0.03 turns for Y'shtola, nothing for Aang. Both packages with buying replace basics with dual lands; Aang's cuts missing a color on turn 3 from 39% to 31%.
+- The binder-only packages match the earlier binder-only runs exactly.
+
+### 2026-12-17: Layer 3 on Iroh v4
+
+`--source any`, 22 swaps tested. Output: [`iroh-grand-lotus-budget-storm-v4-proposal.md`](iroh-grand-lotus/iroh-grand-lotus-budget-storm-v4/iroh-grand-lotus-budget-storm-v4-proposal.md).
+
+**Changed:** `scripts/mana.py`. A "draw N cards instead" sentence was added to the base draw, so Teachings of the Archaics read as 5 cards for 3 mana (its first run showed -0.24 turns and won the slot). Such sentences are now skipped, keeping the base amount. No card in the five tracked decks has this text, so their goldfish results are unchanged.
+
+**Results**
+
+| Out | In | Source | Why |
+| --- | --- | --- | --- |
+| Sleight of Hand | Waterbending Lesson | TLA (Box) | No role to card draw (20, EDHREC 22); win turn -0.11; EDHREC 72% |
+| Nature's Claim | Zuko's Exile | TLA (Box) | Removal for removal; EDHREC 65% |
+| Forest | Meditation Pools | TLA (Box) | Dual land for a basic |
+| Mountain | Stormcarved Coast | Cactuar Binder | Dual land for a basic |
+| Mountain | Lindblum, Industrial Regency | Final Fantasy (FIN) Binder | Utility land for a basic |
+
+- Binder only: average win turn 11.61 → 11.44 (faster), win by turn 12 in 45% → 50%, storm engine 83% → 86%. Bracket 4 unchanged.
+- With buying (White Lotus Hideout and Sulfur Falls for the two Mountains, $0.64): 11.43, no change against binder only.
+- Only two nonland cut candidates (Sleight of Hand, Nature's Claim); the plan file protects 17 cards. Sleight of Hand has no role tag, a known tag miss.
+
+**Follow-ups**
+
+- ~~Decide which swaps to take into Iroh v5.~~ Superseded by the Lesson-focused run below.
+
+### 2026-12-17: Iroh v4, Lesson-focused plan
+
+Online research ([EDHREC deck tech](https://edhrec.com/articles/learning-lessons-with-iroh-grand-lotus-in-commander), EDHREC Upgraded and Optimized pages, a [Playgroup storm list](https://playgroup.gg/profiles/217660-david-schenk/decks/996932-iroh/cards)) shows Iroh decks run about 20 Lessons, since Iroh flashes each back for {1}. The v4 list has 12 and leans on rituals, which flash back at full cost. The user chose a Lesson-focused plan (2026-12-17).
+
+**Changed**
+
+| File | Change |
+| --- | --- |
+| `scripts/mana.py` | "Lesson spells you cast cost {1} less" (Uncle Iroh) reduces Lessons only; it was read as every spell. A reducer "as long as there are three or more Lesson cards in your graveyard" (Gran-Gran) works only then. |
+| `scripts/goldfish.py` | Plan effects can set `land_ramp`; an engine goal can require `graveyard_lessons`. |
+| `scripts/propose_swaps.py` | Only the plan's `protected` list and goal pieces block a cut (cards named only for modeling can be cut). Plan files can set `cut_inclusion` and `cut_synergy`. |
+| Iroh plan file | Goals "Lesson engine" (Iroh plus 3 Lessons in the graveyard) and "Free Lessons" (Iroh plus Uncle Iroh, Baral, Goblin Electromancer or Stormcatch Mentor) replace the storm engine goal. Protected: Dualcaster Mage, Twinflame, Aetherflux Reservoir. Cut line: inclusion under 15%, synergy at or below +0.10. True Ancestry's Clue and Elemental Teachings' land ramp are modeled. |
+
+The reducer fixes also change Aang v3 (Uncle Iroh, Gran-Gran): win by turn 12 49% → 46%, transform 44% → 41%. Its proposal above predates the fix.
+
+**Results** (`--source any --max-swaps 10`, 136 swaps tested, about 13 minutes)
+
+| | Current | Binder only | With buying ($0.91) |
+| --- | --- | --- | --- |
+| Average win turn | 11.60 | 10.86 | 10.71 |
+| Win by turn 12 | 45% | 63% | 67% |
+| Lesson engine (median, reached) | >12 (46%) | 10 (72%) | 9 (75%) |
+| Win, commander removed / wipe | 34% / 28% | 54% / 44% | 57% / 50% |
+
+Binder-only swaps: Swan Song → Waterbending Lesson, Past in Flames → True Ancestry, Lightning Greaves → Cycle of Renewal, Nature's Claim → Zuko's Exile, Underworld Breach → Regrowth, Mizzix's Mastery → Price of Freedom, Alchemist's Refuge → Stormcarved Coast, two Forests and a Mountain → Meditation Pools, Ba Sing Se, Lindblum. Game Changers 3 → 2 (Underworld Breach out); Bracket 4 unchanged (Dualcaster combo).
+
+- The largest gain of any proposal so far, and the first where buying clearly helps: Teachings of the Archaics ($0.33) for Lightning Greaves is -0.17 turns alone.
+- The rituals stay: every ramp swap for them was slower or no change.
+- Uncle Iroh tested slower alone (+0.07 to +0.10) against the 12-Lesson list. Each swap is tested against the current deck, so it was never tested on top of the Lesson package.
+- Caveats: Underworld Breach's escape is not modeled, so its cut is undervalued. Lightning Greaves is protection the goldfish never needs. Teachings is assumed to draw 2 every time.
+
+**Rerun after the flashback fix** (same day)
+
+The goldfish held removal and bounce, and never flashed them back, so 8 of the 12 Lessons (and Zuko's Exile and Price of Freedom) were cast at most once. `scripts/goldfish.py` now lets Iroh flash back held spells as if an opponent always has a target; counterspells still can't be (nothing to counter on your turn). Grapeshot is in the plan's `cast_freely`. Only Iroh's plan uses graveyard casting, so the other decks' goldfish reports are unchanged (checked).
+
+| | Current | Binder only | With buying ($2.00) |
+| --- | --- | --- | --- |
+| Average win turn | 11.49 | 10.69 | 10.52 |
+| Win by turn 12 | 49% | 68% | 71% |
+| Win, commander removed / wipe | 36% / 26% | 58% / 49% | 62% / 56% |
+
+Binder-only swaps: Past in Flames → True Ancestry, Swan Song → Waterbending Lesson, Lightning Greaves → Cycle of Renewal, Mizzix's Mastery → Zuko's Exile, Nature's Claim → Price of Freedom, Underworld Breach → Regrowth, Alchemist's Refuge → Stormcarved Coast, Talisman of Curiosity → Hermitic Herbalist, two Forests → Meditation Pools and Ba Sing Se. Buying adds Teachings of the Archaics, Introduction to Annihilation, White Lotus Hideout and Dreamroot Cascade (-0.17 turns against binder only).
+
+- The removal Lessons gained the most: Zuko's Exile -0.04 → -0.07, Price of Freedom -0.03 → -0.06.
+- The "Lesson engine" goal (3 Lessons in the graveyard) now reads lower (current 46% → 30%) because flashed-back Lessons are exiled; compare wins, not this goal.
+- Uncle Iroh still tests slower alone (+0.08 to +0.11).
+
+**Uncle Iroh on top of the binder package** (one-off script, same seed): slower in every slot tested, from +0.05 turns (for Izzet Signet, within noise of 2 standard errors) to +0.16 (for Manamorphose); win by turn 12 stays 66% to 68%. "Free Lessons" rises from 85% to about 89%, but the {1} it saves per Lesson doesn't pay back a 3-mana creature over a cantrip, ritual or rock. Baral, Goblin Electromancer and Stormcatch Mentor already make Lesson flashback free. Uncle Iroh stays out.
+
+**Follow-ups**
+
+- Decide which swaps to take into Iroh v5.
+
+### 2026-12-17: Layer 3 on Chocobo v2
+
+`--source any`, 43 swaps tested. Output: [`chocobo-budget-v2-proposal.md`](chocobo/chocobo-budget-v2/chocobo-budget-v2-proposal.md).
+
+**Results**
+
+| Package | Swaps | Average win turn | Win by turn 12 | Bracket | Cost |
+| --- | --- | --- | --- | --- | --- |
+| Current | | 10.05 | 93% | 4 | |
+| Binder only | Crossroads Village → Breeding Pool, Myriad Landscape → Rejuvenating Springs, Plains → Hallowed Fountain, Forest → Balamb Garden | 9.87 | 95% | 4 | $0 |
+| With buying | Crossroads Village → Bountiful Promenade ($4.86), Myriad Landscape → Breeding Pool, Forest → Simic Growth Chamber ($0.35), Thornwood Falls → Rejuvenating Springs, Seedborn Muse → Ledger Shredder ($9.79) | 9.78 | 96% | 3 | $15.00 |
+
+- Buying is faster than binder only by 0.09 turns (faster, about 6 standard errors), mostly from the two lands ($5.21). Ledger Shredder alone is only -0.01.
+- Seedborn Muse → Ledger Shredder drops a Game Changer, so that package is Bracket 3 (no two-card combos). Seedborn only works on opponents' turns, which the goldfish doesn't model, so its cut rests on EDHREC (not on the page).
+- Every nonland cut candidate except Seedborn Muse is protected by the plan file (20 cards); the binder package is all lands. Breeding Pool and Hallowed Fountain come from the "Food and fellowship deck" binder (free cards, not the sleeved deck).
+
+**Follow-ups**
+
+- Decide which swaps to take into Chocobo v3.
+
+### 2026-12-17: Layer 3 on Food and Fellowship v2
+
+`--source any`, 52 swaps tested. Output: [`food-and-fellowship-v2-proposal.md`](food-and-fellowship/food-and-fellowship-v2/food-and-fellowship-v2-proposal.md). Layer 3 has now run on all five tracked decks.
+
+**Results**
+
+| Out | In | Source | Why |
+| --- | --- | --- | --- |
+| Sidequest: Catch a Fish | Avacyn's Pilgrim | Cactuar Binder | Ramp for ramp; win turn -0.09 |
+| Scavenging Ooze | Night's Whisper | Food and fellowship deck (binder) | No role to card draw (9, EDHREC 10); EDHREC 36% |
+| Prismatic Ending | Prize Pig | Food and fellowship deck (binder) | Removal (7, EDHREC 6) to ramp (15, EDHREC 20); EDHREC 54% |
+| Defile | Go for the Throat | Food and fellowship deck (binder) | Removal for removal; EDHREC 36% |
+
+- Binder only: average win turn 11.39 → 11.25 (faster), win by turn 12 in 70% → 74%. Bracket 4 unchanged. Forest → Graypelt Refuge was dropped in the package test.
+- With buying (Llanowar Wastes $0.98 and Undergrowth Stadium $5.08 for two Forests): 11.23, 0.02 turns faster than binder only, for $6.06.
+- Both nonland cuts were v2 additions. The goldfish doesn't model Sidequest's Food token, transform and artifact sacrifice, or Scavenging Ooze's life gain (a drain trigger with Sanguine Bond and Exquisite Blood), so those two cuts understate what the cards do.
+
+**Follow-ups**
+
+- Decide which swaps to take into Food and Fellowship v3.
+
+### 2026-12-20: Food and Fellowship v2 aligned to a new sleeved export
+
+A new ManaBox export of the sleeved deck replaced `manabox/Food and fellowship v2.txt` (the old one still listed Motivated Pony). Against the deck file, one change: **Assemble the Entmoot** → **Forest**, so 38 lands. Scorecard, goldfish, Layer 3 (`--source any --max-price 10`, 68 swaps tested) and the dashboard were rerun.
+
+**Results**
+
+| Metric | 2026-12-17 | 2026-12-20 |
+| --- | --- | --- |
+| Opening 7 is a keep | 77% | 79% |
+| Land drop hit on turn 4 | 72% | 75% |
+| Win (median, reached by turn 12) | 12 (70%) | 11 (72%) |
+| Average win turn | 11.39 | 11.32 |
+
+Binder-only swaps now: Sidequest: Catch a Fish → Avacyn's Pilgrim, Nature's Claim → Prize Pig, Scavenging Ooze → Night's Whisper, Witch of the Moors → Samwise the Stouthearted, Swamp → Scoured Barrens. Average win turn 11.32 → 11.16, win by turn 12 in 72% → 76%. Buying adds Prismatic Ending → Bilbo, Fellow Conspirator ($6.66), which is no faster than binder only. Defile → Go for the Throat and the two bought lands dropped out.
+
+**Follow-ups**
+
+- Done the same day: `ManaBox_Collection.csv` replaced with the 2026-12-20 export (see below).
+
+### 2026-12-20: New collection export
+
+`ManaBox_Collection.csv` is now the 2026-12-20 ManaBox export, enriched (2,914 rows). The dated snapshots from 2026-08-20 and 2026-09-10 were removed; older versions live in git history.
+
+- ManaBox added `Signed` and `Proxy` columns; `enrich_collection.py` keeps them.
+- Binders reorganized: "The Hobbit Bulk (Avatar box)" and the "Food and fellowship deck" binder are gone, their cards now in "The Hobbit Bulk (Avatar white box)" and "Bulk (Avatar red box)". `decks.json` updated.
+- All five tracked deck files match their sleeved binders, apart from basics (ManaBox doesn't list them in deck binders) and a second Command Tower listed in the Food deck binder (the sleeved export has one).
+- Binder contents changed (for example Bilbo, Fellow Conspirator is now in Scenes (Binder), and Cactuar Binder gained shock lands), so the Layer 3 proposals from before this export are out of date.
+
 ## Sources
+
 
 - [Archidekt Commander deck template](https://archidekt.com/decks/1432712/commander_deck_template)
 - [ScrollVault: How to build a Commander deck](https://scrollvault.net/guides/commander-deck-building.html)

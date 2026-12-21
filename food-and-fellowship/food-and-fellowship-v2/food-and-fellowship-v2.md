@@ -77,6 +77,12 @@ This file now matches the sleeved deck (ManaBox export `manabox/Food and fellows
 
 - **Motivated Pony** → **Witch's Oven** (from the Bulk (Chocobo) binder), restoring the Cauldron Familiar loop
 
+### Sleeved-deck correction (2026-12-20)
+
+Matched to a new ManaBox export of the sleeved deck:
+
+- **Assemble the Entmoot** → **Forest** (38 lands)
+
 ## Deck Intent and Summary
 
 Same **Abzan lifegain + Food token midrange** identity as v1, with tighter synergy:
@@ -86,10 +92,10 @@ Same **Abzan lifegain + Food token midrange** identity as v1, with tighter syner
 - **Drain / sacrifice:** **Cauldron Familiar** + **Witch's Oven** loop; **Al Bhed Salvagers**, **Mirkwood Bats**, **Nadier's Nightblade**, and **Witch of the Moors** punish Food and lifegain.
 - **Interaction:** **Nature's Claim**, **Prismatic Ending**, and **Defile** cover artifacts, enchantments, and big creatures.
 - **Consistency:** **Diabolic Intent** tutors key pieces; **Lightning Greaves** + **Heroic Intervention** protect Sam / Manufactor.
-- **Ramp / lands:** **Fellwar Stone**, **Thought Vessel**, **Delighted Halfling**, **Fabled Passage**; Abzan shocks (**Temple Garden**, **Overgrown Tomb**, **Godless Shrine**); **37 lands**.
+- **Ramp / lands:** **Fellwar Stone**, **Thought Vessel**, **Delighted Halfling**, **Fabled Passage**; Abzan shocks (**Temple Garden**, **Overgrown Tomb**, **Godless Shrine**); **38 lands**.
 - **Finisher:** **Exquisite Blood** + **Sanguine Bond** turn any life gain or drain into a loop that kills the table; **Blossoming Bogbeast** turns lifegain into lethal trample swings.
 
-**Pregame bracket statement:** Bracket **4** (December 2026 rules) because of the two-card combo **Exquisite Blood + Sanguine Bond**; 0 Game Changers. Otherwise Food/lifegain midrange, ~$36 in purchased staples + Secret Lair + Abzan shocks, **37 lands**.
+**Pregame bracket statement:** Bracket **4** (December 2026 rules) because of the two-card combo **Exquisite Blood + Sanguine Bond**; 0 Game Changers. Otherwise Food/lifegain midrange, ~$36 in purchased staples + Secret Lair + Abzan shocks, **38 lands**.
 
 ---
 
@@ -145,7 +151,6 @@ Same **Abzan lifegain + Food token midrange** identity as v1, with tighter syner
 | Treebeard, Gracious Host                    | 1        | 4   | Legendary Creature — Treefolk         | Trample, ward {2} When Treebeard enters, create two Food tokens. Whenever you gain life, put that many +1/+1 counters on target Halfling or Treefolk.                                                                        | $0.34             |
 | Witch of the Moors                          | 1        | 5   | Creature — Human Warlock              | Deathtouch At the beginning of your end step, if you gained life this turn, each opponent sacrifices a creature of their choice and you return up to one target creature card from your graveyard to your hand.              | $0.42             |
 | Al Bhed Salvagers                           | 1        | 3   | Creature — Human Artificer Warrior    | Whenever this creature or another creature or artifact you control dies, target opponent loses 1 life and you gain 1 life.                                                                                                   | $0.08             |
-| Assemble the Entmoot                        | 1        | 4   | Enchantment                           | Creatures you control have reach. Sacrifice this enchantment: Create three tapped X/X green Treefolk creature tokens, where X is the amount of life you gained this turn. Put a reach counter on each of them.               | $0.21             |
 | Dawn of Hope                                | 1        | 2   | Enchantment                           | Whenever you gain life, you may pay {2}. If you do, draw a card. {3}{W}: Create a 1/1 white Soldier creature token with lifelink.                                                                                            | $0.22             |
 | Of Herbs and Stewed Rabbit                  | 1        | 3   | Enchantment — Saga                    | (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.) I — Put a +1/+1 counter on up to one target creature. Create a Food token. II — Draw a card. Create a Food token. III — Create a... | $0.56             |
 | Sanguine Bond                               | 1        | 5   | Enchantment                           | Whenever you gain life, target opponent loses that much life.                                                                                                                                                                | $2.45             |
@@ -172,7 +177,7 @@ Same **Abzan lifegain + Food token midrange** identity as v1, with tighter syner
 | Command Tower                               | 1        | 0   | Land                                  | {T}: Add one mana of any color in your commander's color identity.                                                                                                                                                           | $18.60            |
 | Exotic Orchard                              | 1        | 0   | Land                                  | {T}: Add one mana of any color that a land an opponent controls could produce.                                                                                                                                               | $0.19             |
 | Fabled Passage                              | 1        | 0   | Land                                  | {T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Then if you control four or more lands, untap that land.                                              | $1.09             |
-| Forest                                      | 7        | 0   | Basic Land — Forest                   | ({T}: Add {G}.)                                                                                                                                                                                                              | $0.25             |
+| Forest                                      | 8        | 0   | Basic Land — Forest                   | ({T}: Add {G}.)                                                                                                                                                                                                              | $0.25             |
 | Fortified Village                           | 1        | 0   | Land                                  | As this land enters, you may reveal a Forest or Plains card from your hand. If you don't, this land enters tapped. {T}: Add {G} or {W}.                                                                                      | $0.13             |
 | Ghost Quarter                               | 1        | 0   | Land                                  | {T}: Add {C}. {T}, Sacrifice this land: Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle.                                                       | $0.51             |
 | Godless Shrine                              | 1        | 0   | Land — Plains Swamp                   | ({T}: Add {W} or {B}.) As this land enters, you may pay 2 life. If you don't, it enters tapped.                                                                                                                              | $8.55             |
@@ -206,7 +211,6 @@ Copy into [Archidekt](https://archidekt.com) or [Moxfield](https://moxfield.com)
 1 Al Bhed Salvagers
 1 Anguished Unmaking
 1 Arcane Signet
-1 Assemble the Entmoot
 1 Banquet Guests
 1 Belladonna Took
 1 Bilbo, Birthday Celebrant
@@ -231,7 +235,7 @@ Copy into [Archidekt](https://archidekt.com) or [Moxfield](https://moxfield.com)
 1 Feasting Hobbit
 1 Fellwar Stone
 1 Field-Tested Frying Pan
-7 Forest
+8 Forest
 1 Fortified Village
 1 Fumigate
 1 Ghost Quarter

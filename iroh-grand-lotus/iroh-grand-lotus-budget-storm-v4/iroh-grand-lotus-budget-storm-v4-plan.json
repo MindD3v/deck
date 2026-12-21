@@ -1,55 +1,189 @@
 {
-  "_comment": "Goldfish plan for Iroh v4 (see deck-evaluation-plan.md). While Iroh is on the battlefield, instants and sorceries in the graveyard can be cast once more during the main phase: Lessons for {1}, others for their mana cost, with cost reducers applied; cast from the graveyard they are exiled. Past in Flames gives the same for one turn (Lessons at their own cost). Rituals are recast only when they make mana; other spells only when free or when a storm payoff is out. Storm payoffs are cast last. Not modeled: Underworld Breach's escape, Mizzix's Mastery, Brain Freeze milling, Solstice Revelations, Gamble, Expressive Iteration's exiled card, Gran-Gran's looting, Mana Geyser's extra mana, Arcane Denial's draws. interaction one_per_turn: its Lessons and counterspells are also storm fuel, as with Y'shtola.",
+  "_comment": "Goldfish plan for Iroh v4, Lesson focused (2026-12-17, see deck-evaluation-plan.md). Iroh's main engine is Lesson flashback: during your turn each Lesson in the graveyard can be cast again for {1}, and for free with Uncle Iroh or an instant-and-sorcery cost reducer. Non-Lessons flash back for their mana cost. Cast from the graveyard they are exiled. Held removal and bounce can be flashed back as if an opponent always has a target; counterspells cannot (nothing to counter on your turn). Past in Flames gives the same for one turn (Lessons at their own cost). Rituals are recast only when they make mana; other spells only when free or when a storm payoff is out. Storm payoffs are cast last; Grapeshot is cast freely, not held as removal. Gran-Gran's reduction needs three Lessons in the graveyard. The cut line is looser than the default (inclusion under 15%, synergy at or below +0.10) so the low-play ritual and cantrip slots can be tested against the Lesson staples. Not modeled: Hermitic Herbalist's two mana for Lessons (read as one mana of any color), Underworld Breach's escape, Mizzix's Mastery, Brain Freeze milling, Solstice Revelations, Gamble, Seismic Sense, Expressive Iteration's exiled card, Gran-Gran's looting, Mana Geyser's extra mana, Arcane Denial's draws. interaction one_per_turn: its Lessons and counterspells are also storm fuel, as with Y'shtola.",
   "goals": [
     {
       "name": "Dualcaster combo",
       "type": "combo",
       "from_hand": true,
       "mana": 5,
-      "any_of": [["Dualcaster Mage", "Twinflame"]],
+      "any_of": [
+        [
+          "Dualcaster Mage",
+          "Twinflame"
+        ]
+      ],
       "wins": true,
       "note": "Both pieces in hand with 5 mana available: infinite hasty Dualcaster copies."
     },
     {
-      "name": "Storm engine",
+      "name": "Lesson engine",
+      "type": "engine",
+      "commander": true,
+      "graveyard_lessons": 3,
+      "note": "Iroh on the battlefield with three or more Lessons in the graveyard to flash back."
+    },
+    {
+      "name": "Free Lessons",
       "type": "engine",
       "commander": true,
       "count": 1,
-      "cards": ["Baral, Chief of Compliance", "Goblin Electromancer", "Stormcatch Mentor", "Gran-Gran"],
-      "note": "Iroh on the battlefield with a cost reducer, so Lesson flashback is free."
+      "cards": [
+        "Uncle Iroh",
+        "Baral, Chief of Compliance",
+        "Goblin Electromancer",
+        "Stormcatch Mentor"
+      ],
+      "note": "Iroh on the battlefield with a cost reducer, so Lesson flashback costs nothing."
     },
-    {"name": "Damage", "type": "damage"}
+    {
+      "name": "Damage",
+      "type": "damage"
+    }
   ],
   "graveyard_casting": {
     "requires": "Iroh, Grand Lotus",
     "lesson_cost": 1,
-    "payoffs": ["Guttersnipe", "Coruscation Mage", "Aetherflux Reservoir", "Archmage Emeritus", "Storm-Kiln Artist", "Chakra Meditation", "Secrets of the Dead"]
+    "payoffs": [
+      "Guttersnipe",
+      "Coruscation Mage",
+      "Aetherflux Reservoir",
+      "Archmage Emeritus",
+      "Storm-Kiln Artist",
+      "Chakra Meditation",
+      "Secrets of the Dead"
+    ]
   },
   "replacements": [
-    {"card": "Veyran, Voice of Duality", "double_on": ["instant_sorcery"]}
+    {
+      "card": "Veyran, Voice of Duality",
+      "double_on": [
+        "instant_sorcery"
+      ]
+    }
   ],
   "triggers": [
-    {"card": "Guttersnipe", "on": "instant_sorcery", "drain": 2},
-    {"card": "Coruscation Mage", "on": "noncreature_spell", "drain": 1},
-    {"card": "Archmage Emeritus", "on": "instant_sorcery", "draw": 1},
-    {"card": "Storm-Kiln Artist", "on": "instant_sorcery", "treasure": 1},
-    {"card": "Chakra Meditation", "on": "instant_sorcery", "draw": 1},
-    {"card": "Secrets of the Dead", "on": "graveyard_cast", "draw": 1},
-    {"card": "Aetherflux Reservoir", "on": "spell", "gain": "spells"}
+    {
+      "card": "Guttersnipe",
+      "on": "instant_sorcery",
+      "drain": 2
+    },
+    {
+      "card": "Coruscation Mage",
+      "on": "noncreature_spell",
+      "drain": 1
+    },
+    {
+      "card": "Archmage Emeritus",
+      "on": "instant_sorcery",
+      "draw": 1
+    },
+    {
+      "card": "Storm-Kiln Artist",
+      "on": "instant_sorcery",
+      "treasure": 1
+    },
+    {
+      "card": "Chakra Meditation",
+      "on": "instant_sorcery",
+      "draw": 1
+    },
+    {
+      "card": "Secrets of the Dead",
+      "on": "graveyard_cast",
+      "draw": 1
+    },
+    {
+      "card": "Aetherflux Reservoir",
+      "on": "spell",
+      "gain": "spells"
+    }
   ],
   "activations": [
-    {"name": "Aetherflux Reservoir fires", "requires": ["Aetherflux Reservoir"], "min_life": 51, "steps": [{"lose_life": 50}, {"drain_one": 50}]}
+    {
+      "name": "Aetherflux Reservoir fires",
+      "requires": [
+        "Aetherflux Reservoir"
+      ],
+      "min_life": 51,
+      "steps": [
+        {
+          "lose_life": 50
+        },
+        {
+          "drain_one": 50
+        }
+      ]
+    },
+    {
+      "name": "Crack a Clue",
+      "cost": 2,
+      "steps": [
+        [
+          "sac_clue",
+          1
+        ],
+        [
+          "draw",
+          1
+        ]
+      ]
+    }
   ],
   "effects": {
-    "Grapeshot": {"etb": [{"storm_damage": 1}]},
-    "Past in Flames": {"etb": [{"flashback_all": true}]},
-    "Accumulate Wisdom": {"draw": 1},
-    "Sleight of Hand": {"draw": 1},
-    "Expressive Iteration": {"draw": 1},
-    "Abandon Attachments": {"draw": 2, "discard": 1}
+    "Grapeshot": {
+      "etb": [
+        {
+          "storm_damage": 1
+        }
+      ]
+    },
+    "Past in Flames": {
+      "etb": [
+        {
+          "flashback_all": true
+        }
+      ]
+    },
+    "Accumulate Wisdom": {
+      "draw": 1
+    },
+    "Sleight of Hand": {
+      "draw": 1
+    },
+    "Expressive Iteration": {
+      "draw": 1
+    },
+    "Abandon Attachments": {
+      "draw": 2,
+      "discard": 1
+    },
+    "True Ancestry": {
+      "etb": [
+        {
+          "clue": 1
+        }
+      ]
+    },
+    "Elemental Teachings": {
+      "land_ramp": [
+        2,
+        0
+      ]
+    }
   },
-  "cast_last": ["Grapeshot"],
+  "cast_last": [
+    "Grapeshot"
+  ],
   "interaction": "one_per_turn",
   "keep_cards": [],
-  "protected": ["Dualcaster Mage", "Twinflame", "Aetherflux Reservoir", "Grapeshot", "Past in Flames"]
+  "protected": [
+    "Dualcaster Mage",
+    "Twinflame",
+    "Aetherflux Reservoir"
+  ],
+  "cut_inclusion": 0.15,
+  "cut_synergy": 0.1,
+  "cast_freely": [
+    "Grapeshot"
+  ]
 }

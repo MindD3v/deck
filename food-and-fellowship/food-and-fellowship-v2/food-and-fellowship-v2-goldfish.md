@@ -1,6 +1,6 @@
 # Goldfish: Food and Fellowship EDH Deck — v2
 
-Generated 2026-12-17 by `scripts/goldfish.py` from [food-and-fellowship-v2.md](food-and-fellowship-v2.md) with plan [food-and-fellowship-v2-plan.json](food-and-fellowship-v2-plan.json).
+Generated 2026-12-20 by `scripts/goldfish.py` from [food-and-fellowship-v2.md](food-and-fellowship-v2.md) with plan [food-and-fellowship-v2-plan.json](food-and-fellowship-v2-plan.json).
 Seed 20261216: 2,000 normal games, 500 per stress mode, 5,000 opening hands. On the play, three opponents who do nothing, up to turn 12.
 
 Interaction: held, never cast (no targets in a goldfish).
@@ -9,24 +9,24 @@ Interaction: held, never cast (no targets in a goldfish).
 
 | Metric | Result |
 | --- | --- |
-| Opening 7 is a keep | 77% |
-| Mulligans taken (0 / 1 free / 2 / 3) | 77% / 18% / 4% / 1% |
-| Land drops hit, turns 1 / 2 / 3 / 4 | 100% / 100% / 88% / 72% |
-| Missing a color, turn 3 / turn 5 | 13% / 5% |
-| Mana available, turn 4 / turn 6 (average) | 4.2 / 5.7 |
+| Opening 7 is a keep | 79% |
+| Mulligans taken (0 / 1 free / 2 / 3) | 79% / 17% / 4% / 1% |
+| Land drops hit, turns 1 / 2 / 3 / 4 | 100% / 100% / 90% / 75% |
+| Missing a color, turn 3 / turn 5 | 14% / 5% |
+| Mana available, turn 4 / turn 6 (average) | 4.2 / 5.8 |
 | Commander cast turn (median, worst 10%) | 4, 5 (cast by turn 12 in 100%) |
-| Dead cards in hand at turn 6 (average) | 0.30 |
+| Dead cards in hand at turn 6 (average) | 0.27 |
 | Exquisite Blood combo online (median, worst 10%) | >12, >12 (reached in 8%) |
 | Food engine online (median, worst 10%) | 7, >12 (reached in 76%) |
 | Drain engine online (median, worst 10%) | 8, >12 (reached in 75%) |
-| One opponent dead (median, worst 10%) | 9, 10 (reached in 98%) |
-| Win: table dead or winning combo (median, worst 10%) | 12, >12 (reached in 70%) |
+| One opponent dead (median, worst 10%) | 9, 10 (reached in 99%) |
+| Win: table dead or winning combo (median, worst 10%) | 11, >12 (reached in 72%) |
 
 ## Speed against the brackets
 
 Wizards expects about 7 turns of setup before losing in Bracket 3 and about 5 in Bracket 4. A goldfish has no opponents interacting, so real games run longer; treat this as a rough guide.
 
-- Median goldfish win: turn 12.
+- Median goldfish win: turn 11.
 - That is slower than Bracket 3 speed.
 
 ## Stress modes
@@ -36,9 +36,9 @@ Wizards expects about 7 turns of setup before losing in Bracket 3 and about 5 in
 
 | Mode | Commander cast (median) | Exquisite Blood combo (median) | Food engine (median) | Drain engine (median) | Win (median, reached) |
 | --- | --- | --- | --- | --- | --- |
-| normal | 4 | >12 | 7 | 8 | 12, 70% |
-| commander removed | 4 | >12 | 8 | 9 | 12, 59% |
-| wipe | 4 | >12 | >12 | 10 | >12, 10% |
+| normal | 4 | >12 | 7 | 8 | 11, 72% |
+| commander removed | 4 | >12 | 8 | 9 | 12, 64% |
+| wipe | 4 | >12 | >12 | 10 | >12, 11% |
 
 ## Dead cards at turn 6
 
@@ -49,15 +49,15 @@ Cards still in hand at the end of turn 6 that the available mana could not cast.
 | Sanguine Bond | 4% |
 | Witch of the Moors | 4% |
 | Exquisite Blood | 3% |
-| Blossoming Bogbeast | 3% |
+| Blossoming Bogbeast | 2% |
+| Treebeard, Gracious Host | 2% |
 | Gyome, Master Chef | 1% |
-| Treebeard, Gracious Host | 1% |
 | Mirkwood Bats | 1% |
-| Assemble the Entmoot | 1% |
-| Merry, Warden of Isengard | 1% |
-| Well of Lost Dreams | 1% |
-| Savvy Hunter | 1% |
 | Bilbo, Birthday Celebrant | 1% |
+| Well of Lost Dreams | 1% |
+| Merry, Warden of Isengard | 1% |
+| Samwise Gamgee | 1% |
+| Nadier's Nightblade | 1% |
 
 ## How cards are modeled
 

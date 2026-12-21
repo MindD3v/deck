@@ -10,16 +10,17 @@ Interaction: one held interaction spell per turn cycle, cast with leftover mana 
 | Metric | Result |
 | --- | --- |
 | Opening 7 is a keep | 73% |
-| Mulligans taken (0 / 1 free / 2 / 3) | 75% / 19% / 5% / 2% |
+| Mulligans taken (0 / 1 free / 2 / 3) | 75% / 19% / 4% / 1% |
 | Land drops hit, turns 1 / 2 / 3 / 4 | 100% / 100% / 90% / 76% |
 | Missing a color, turn 3 / turn 5 | 20% / 10% |
-| Mana available, turn 4 / turn 6 (average) | 4.2 / 5.9 |
+| Mana available, turn 4 / turn 6 (average) | 4.2 / 5.8 |
 | Commander cast turn (median, worst 10%) | 6, 9 (cast by turn 12 in 98%) |
-| Dead cards in hand at turn 6 (average) | 0.24 |
-| Dualcaster combo online (median, worst 10%) | >12, >12 (reached in 14%) |
-| Storm engine online (median, worst 10%) | 8, >12 (reached in 83%) |
+| Dead cards in hand at turn 6 (average) | 0.25 |
+| Dualcaster combo online (median, worst 10%) | >12, >12 (reached in 16%) |
+| Lesson engine online (median, worst 10%) | >12, >12 (reached in 30%) |
+| Free Lessons online (median, worst 10%) | 9, >12 (reached in 76%) |
 | One opponent dead (median, worst 10%) | 10, 12 (reached in 93%) |
-| Win: table dead or winning combo (median, worst 10%) | >12, >12 (reached in 45%) |
+| Win: table dead or winning combo (median, worst 10%) | >12, >12 (reached in 49%) |
 
 ## Speed against the brackets
 
@@ -32,11 +33,11 @@ Wizards expects about 7 turns of setup before losing in Bracket 3 and about 5 in
 - **Commander removed:** the commander is removed at the end of the turn it first resolves.
 - **Board wipe:** all creatures, tokens and auras on creatures die after turn 5.
 
-| Mode | Commander cast (median) | Dualcaster combo (median) | Storm engine (median) | Win (median, reached) |
-| --- | --- | --- | --- | --- |
-| normal | 6 | >12 | 8 | >12, 45% |
-| commander removed | 6 | >12 | 9 | >12, 36% |
-| wipe | 6 | >12 | 10 | >12, 28% |
+| Mode | Commander cast (median) | Dualcaster combo (median) | Lesson engine (median) | Free Lessons (median) | Win (median, reached) |
+| --- | --- | --- | --- | --- | --- |
+| normal | 6 | >12 | >12 | 9 | >12, 49% |
+| commander removed | 6 | >12 | >12 | 10 | >12, 36% |
+| wipe | 6 | >12 | >12 | 11 | >12, 26% |
 
 ## Dead cards at turn 6
 
@@ -55,11 +56,11 @@ Cards still in hand at the end of turn 6 that the available mana could not cast.
 | Goblin Electromancer | 1% |
 | Mystical Tutor | 1% |
 | Faithless Looting | 1% |
-| Seething Song | 1% |
+| Frantic Search | 1% |
 
 ## How cards are modeled
 
-- **Held** (interaction, cast only in one-per-turn mode; other X spells never): Arcane Denial, Beast Within, Blasphemous Act, Boomerang Basics, Combustion Technique, Counterspell, Firebending Lesson, Grapeshot, Iroh's Demonstration, It'll Quench Ya!, Mizzix's Mastery, Nature's Claim, Octopus Form, Origin of Metalbending, Swan Song.
+- **Held** (interaction, cast only in one-per-turn mode; other X spells never): Arcane Denial, Beast Within, Blasphemous Act, Boomerang Basics, Combustion Technique, Counterspell, Firebending Lesson, Iroh's Demonstration, It'll Quench Ya!, Mizzix's Mastery, Nature's Claim, Octopus Form, Origin of Metalbending, Swan Song.
 - **Generic effects from oracle text:** lands and what they tap for, enters-tapped conditions, mana rocks and creatures, fetch lands, land ramp, one-shot draw, discard, tutors, Partner with, delve, rituals, cost reducers, X drain spells.
 - **From the plan file:** goals; triggers on casting, entering, landfall, attacking, combat damage, tokens, life gain, bending and end step; Food, Clue and Treasure tokens; token and life gain replacements; anthems; activations paid with leftover mana; graveyard casting; effect overrides. The plan's `_comment` lists what it leaves out.
 - **Not modeled:** scry and surveil (they draw nothing), untap effects, opponents' turns, and anything the plan doesn't describe.
@@ -67,5 +68,6 @@ Cards still in hand at the end of turn 6 that the available mana could not cast.
 **Plan goals:**
 
 - Dualcaster combo (combo): Both pieces in hand with 5 mana available: infinite hasty Dualcaster copies.
-- Storm engine (engine): Iroh on the battlefield with a cost reducer, so Lesson flashback is free.
+- Lesson engine (engine): Iroh on the battlefield with three or more Lessons in the graveyard to flash back.
+- Free Lessons (engine): Iroh on the battlefield with a cost reducer, so Lesson flashback costs nothing.
 - Damage (damage)

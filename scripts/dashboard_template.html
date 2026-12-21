@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commander Deck Dashboard</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f6f6f4; --surface: #ffffff; --surface-2: #f1f1ef; --empty: #e8e8e5;
+  --ink: #1a1a1a; --ink-2: #5f5f5f; --ink-3: #8a8a8a; --line: #e6e6e3; --border: rgba(0,0,0,0.08);
+  --now: #9a9a9a; --own: #257de0; --buy: #f47230;
+  --good: #0a7a28; --bad: #c93434; --accent: #257de0; --accent-bg: #eaf2fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0f0f0f; --surface: #191919; --surface-2: #222222; --empty: #2b2b2b;
+    --ink: #efefef; --ink-2: #a3a3a3; --ink-3: #7a7a7a; --line: #2c2c2c; --border: rgba(255,255,255,0.09);
+    --now: #7c7c7c; --own: #338ced; --buy: #e76624;
+    --good: #53c556; --bad: #eb6263; --accent: #338ced; --accent-bg: #16263a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0f0f0f; --surface: #191919; --surface-2: #222222; --empty: #2b2b2b;
+  --ink: #efefef; --ink-2: #a3a3a3; --ink-3: #7a7a7a; --line: #2c2c2c; --border: rgba(255,255,255,0.09);
+  --now: #7c7c7c; --own: #338ced; --buy: #e76624;
+  --good: #53c556; --bad: #eb6263; --accent: #338ced; --accent-bg: #16263a;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+b, strong { font-weight: 650; }
+
+/* shell */
+header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 20px; height: 52px; }
+.brand { font-weight: 700; white-space: nowrap; }
+nav { display: flex; gap: 2px; flex: 1; overflow-x: auto; scrollbar-width: none; height: 100%; }
+nav a { display: flex; align-items: center; padding: 0 12px; color: var(--ink-2); white-space: nowrap; border-bottom: 2px solid transparent; font-size: 14px; }
+nav a:hover { color: var(--ink); text-decoration: none; }
+nav a.active { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+button { font: inherit; font-size: 13px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); padding: 5px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+button:hover { color: var(--ink); background: var(--surface-2); }
+main { max-width: 1100px; margin: 0 auto; padding: 36px 24px 80px; }
+
+/* type */
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 19px; margin: 48px 0 4px; }
+h3 { font-size: 15px; margin: 0 0 4px; }
+.lede { color: var(--ink-2); margin: 0 0 24px; max-width: 70ch; }
+.sub { color: var(--ink-2); margin: 0 0 16px; font-size: 14px; max-width: 75ch; }
+.muted { color: var(--ink-2); } .faint { color: var(--ink-3); }
+.small { font-size: 13px; }
+
+/* surfaces */
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+.grid2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.hero-num { font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.hero-num .from { color: var(--ink-3); }
+.hero-num .arrow { color: var(--ink-3); font-weight: 400; font-size: 40px; }
+.hero-cap { color: var(--ink-2); margin-top: 10px; max-width: 46ch; }
+.facts { display: grid; gap: 16px; }
+.fact { display: grid; grid-template-columns: 12px 1fr; gap: 10px; align-items: baseline; }
+.fact .v { font-size: 20px; font-weight: 650; }
+.fact .l { color: var(--ink-2); font-size: 13px; }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.key.now { background: var(--surface); border: 2px solid var(--now); }
+.key.own { background: var(--own); } .key.buy { background: var(--buy); } .key.sq { border-radius: 2px; }
+
+/* dumbbell */
+.legend { display: flex; gap: 8px 18px; flex-wrap: wrap; color: var(--ink-2); font-size: 13px; margin: 0 0 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.db-row { display: grid; grid-template-columns: 200px minmax(0, 1fr) 130px; gap: 18px; align-items: center; padding: 10px 8px; margin: 0 -8px; border-radius: 10px; color: inherit; }
+a.db-row:hover { background: var(--surface-2); text-decoration: none; }
+.db-name b { display: block; }
+.db-name span { display: block; color: var(--ink-3); font-size: 12px; }
+.db-track { position: relative; height: 28px; }
+.db-track .gl { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.db-line { position: absolute; top: calc(50% - 2px); height: 4px; background: var(--own); opacity: .35; border-radius: 2px; }
+.dot { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface); }
+.dot.now { background: var(--surface); border: 3px solid var(--now); }
+.dot.own { background: var(--own); } .dot.buy { background: var(--buy); }
+.dot.both { background: linear-gradient(90deg, var(--own) 50%, var(--buy) 50%); }
+.db-axis { padding-top: 0; padding-bottom: 0; }
+.db-axis .db-track { height: 18px; }
+.db-axis span { position: absolute; transform: translateX(-50%); font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.db-val { text-align: right; font-size: 13px; color: var(--ink-2); }
+.db-val .big { font-size: 17px; color: var(--ink); font-weight: 650; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--ink-3); font-weight: 600; font-size: 12px; border-bottom-color: var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th.sortable { cursor: pointer; user-select: none; } th.sortable:hover { color: var(--ink); }
+.scroll { overflow-x: auto; }
+
+/* change markers: icon + sign + color, never color alone */
+.chg { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chg.good { color: var(--good); } .chg.bad { color: var(--bad); } .chg.flat { color: var(--ink-3); font-weight: 500; }
+.tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.tag .key { width: 8px; height: 8px; }
+.pill { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+.pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.reco { font-weight: 600; }
+.note { background: var(--surface-2); border-radius: 10px; padding: 10px 14px; font-size: 13px; color: var(--ink-2); margin-top: 14px; border-left: 3px solid var(--buy); }
+
+/* deck verdict */
+.verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: center; }
+.waffle { display: grid; grid-template-columns: repeat(10, 18px); gap: 4px; }
+.waffle i { width: 18px; height: 18px; border-radius: 4px; background: var(--empty); }
+.waffle i.now { background: var(--now); } .waffle i.own { background: var(--own); } .waffle i.buy { background: var(--buy); }
+.waffle-cap { font-size: 12px; color: var(--ink-3); margin-top: 8px; text-align: center; }
+.story { font-size: 18px; line-height: 1.6; margin: 0; max-width: 52ch; }
+.story .n { font-weight: 700; font-size: 22px; }
+.reco-box { margin-top: 16px; background: var(--accent-bg); border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+
+/* swaps */
+.pkg h3 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.pkg .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+ul.swaps { list-style: none; margin: 0; padding: 0; }
+.sw { padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.sw:last-child { border-bottom: 0; padding-bottom: 0; }
+.sw-names { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.sw-out { color: var(--ink-3); text-decoration: line-through; }
+.sw-arrow { color: var(--ink-3); }
+.sw-in { font-weight: 600; }
+.sw-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap; font-size: 13px; }
+.sw-why { display: none; font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+.sw.open .sw-why { display: block; }
+
+/* bars */
+.bar-row { display: grid; grid-template-columns: 170px minmax(0, 1fr) 90px; gap: 12px; align-items: center; margin: 8px 0; font-size: 13px; }
+.bar-track { height: 10px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 0 5px 5px 0; background: var(--own); }
+.bar-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.seg { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; }
+.tiles { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.tile { background: var(--surface); padding: 14px 16px; }
+.tile .l { font-size: 12px; color: var(--ink-3); }
+.tile .v { font-size: 22px; font-weight: 650; margin-top: 2px; }
+.tile .s { font-size: 12px; color: var(--ink-2); }
+
+/* disclosure */
+details.more { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-top: 12px; }
+details.more > summary { cursor: pointer; padding: 16px 24px; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 10px; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary .faint { font-weight: 400; font-size: 13px; }
+details.more > summary::after { content: "+"; color: var(--ink-3); font-size: 20px; font-weight: 400; margin-left: auto; }
+details.more[open] > summary::after { content: "−"; }
+details.more > .body { padding: 0 24px 24px; }
+pre { background: var(--surface-2); padding: 12px; border-radius: 8px; max-height: 320px; overflow: auto; font-size: 12px; }
+input[type=search] { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); min-width: 220px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.spread { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.mt { margin-top: 16px; } .mt-l { margin-top: 28px; }
+.hidden { display: none !important; }
+
+#tip { position: fixed; pointer-events: none; z-index: 50; background: var(--surface); color: var(--ink); border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,.14); border-radius: 8px; padding: 8px 10px; font-size: 13px; max-width: 320px; display: none; }
+
+@media (max-width: 760px) {
+  .top-inner { padding: 0 16px; gap: 12px; } .brand { display: none; }
+  main { padding: 24px 16px 60px; }
+  h1 { font-size: 24px; }
+  .panel { padding: 18px 16px; }
+  .hero, .verdict { grid-template-columns: 1fr; gap: 24px; }
+  .hero-num { font-size: 44px; }
+  .db-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .db-row .db-track { grid-column: 1 / -1; grid-row: 2; }
+  .db-axis > div:first-child, .db-axis > div:last-child { display: none; }
+  .db-axis .db-track { grid-row: 1; }
+  .bar-row { grid-template-columns: 110px minmax(0, 1fr) 64px; }
+  details.more > summary { padding: 14px 16px; } details.more > .body { padding: 0 16px 18px; }
+  .story { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <span class="brand">Commander decks</span>
+  <nav id="nav"></nav>
+  <button id="theme" title="Switch between light and dark">Theme: auto</button>
+</div></header>
+<main id="app"></main>
+<div id="tip"></div>
+<script>
+const DATA = /*__DATA__*/null;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtTurn = t => t >= 13 ? ">12" : String(t);
+const signed = (n, d = 0) => (n > 0 ? "+" : n < 0 ? "−" : "±") + Math.abs(n).toFixed(d);
+const money = n => "$" + n.toFixed(2);
+const shortName = d => d.title.split(" · ")[0].split(",")[0];
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const tip = html => `data-tip="${esc(html)}"`;
+const recommendBuy = d => d.proposal.buy_vs_binder.verdict === "faster";
+
+// [current, owned only, with buying] from a before/after row.
+function baNums(d, prefix) {
+  const r = d.proposal.before_after.rows.find(r => r[0].startsWith(prefix));
+  return r.slice(1, 4).map(c => { const p = c.match(/\((\d+)%\)/); return p ? +p[1] : parseFloat(c.replace(">12", "13")); });
+}
+const winRates = d => baNums(d, "Win (median");
+// The proposal reruns the current deck; a different number means one report is older.
+const stale = d => winRates(d)[0] !== d.goldfish.win.rate;
+
+// Change marker: icon + sign + color.
+function chg(n, higherIsBetter, digits = 0) {
+  if (Math.abs(n) < Math.pow(10, -digits) / 2) return `<span class="chg flat">no change</span>`;
+  const good = (n > 0) === higherIsBetter;
+  return `<span class="chg ${good ? "good" : "bad"}">${good ? "✓" : "✗"} ${signed(n, digits)}</span>`;
+}
+function result(s) {
+  if (s.win === null) return `<span class="chg flat">not tested</span>`;
+  const t = `Average win turn ${signed(s.win, 2)} turns when this swap is tested alone`;
+  if (s.verdict === "faster") return `<span class="chg good" title="${t}">✓ faster</span>`;
+  if (s.verdict === "slower") return `<span class="chg bad" title="${t}">✗ slower</span>`;
+  return `<span class="chg flat" title="${t}">no change</span>`;
+}
+function sourceTag(s) {
+  if (s.buy !== null) return `<span class="tag"><i class="key buy sq"></i>Buy ${money(s.buy)}</span>`;
+  const q = (DATA.binder_qty[s.in] || {})[s.source];
+  return `<span class="tag"><i class="key own sq"></i>Owned · ${esc(s.source)}${q ? ` (${q})` : ""}</span>`;
+}
+
+// ---------- overview ----------
+function dumbbell(ds) {
+  const gain = v => Math.max(v[1], v[2]) - v[0];
+  const rows = ds.map(d => ({ d, v: winRates(d) })).sort((a, b) => gain(b.v) - gain(a.v));
+  const all = rows.flatMap(r => r.v);
+  const lo = Math.max(0, Math.floor((Math.min(...all) - 4) / 10) * 10), hi = 100;
+  const x = v => (v - lo) / (hi - lo) * 100;
+  const ticks = []; for (let t = lo; t <= hi; t += 10) ticks.push(t);
+  const grid = ticks.map(t => `<i class="gl" style="left:${x(t)}%"></i>`).join("");
+  const axis = `<div class="db-row db-axis"><div></div><div class="db-track">${ticks.map(t => `<span style="left:${x(t)}%">${t}</span>`).join("")}</div><div></div></div>`;
+  return axis + rows.map(({ d, v: [c, b, y] }) => {
+    const top = Math.max(b, y), p = d.proposal;
+    const dots = b === y ? `<i class="dot both" style="left:${x(b)}%"></i>`
+      : `<i class="dot buy" style="left:${x(y)}%"></i><i class="dot own" style="left:${x(b)}%"></i>`;
+    const t = `<b>${esc(d.title)}</b><br>Now: ${c} of 100 games<br>Owned swaps (free): ${b} (${signed(b - c)})<br>With buying (${money(p.cost)}): ${y} (${signed(y - c)})`;
+    return `<a class="db-row" href="#${d.key}" ${tip(t)}>
+      <div class="db-name"><b>${esc(shortName(d))}</b><span>${esc(d.commander)}</span></div>
+      <div class="db-track">${grid}<i class="db-line" style="left:${x(c)}%;width:${x(top) - x(c)}%"></i><i class="dot now" style="left:${x(c)}%"></i>${dots}</div>
+      <div class="db-val"><span class="big">${c} → ${top}</span><br>${chg(top - c, true)} wins</div></a>`;
+  }).join("");
+}
+
+function overview() {
+  const ds = DATA.decks;
+  const avg = i => Math.round(ds.reduce((a, d) => a + winRates(d)[i], 0) / ds.length);
+  const [aNow, aOwn, aBuy] = [0, 1, 2].map(avg);
+  const ownedSwaps = ds.reduce((a, d) => a + d.proposal.binder.length, 0);
+  const buyCount = ds.reduce((a, d) => a + d.proposal.buy_count, 0);
+  const totalBuy = ds.reduce((a, d) => a + d.proposal.cost, 0);
+  const rec = ds.filter(recommendBuy), recCost = rec.reduce((a, d) => a + d.proposal.cost, 0);
+
+  const actions = ds.map(d => {
+    const p = d.proposal, [c, b, y] = winRates(d), buy = recommendBuy(d);
+    return `<tr><td><a href="#${d.key}"><b>${esc(shortName(d))}</b></a></td>
+      <td class="r">${c}</td>
+      <td class="r">${plural(p.binder.length, "swap")}</td><td class="r">${chg(b - c, true)}</td>
+      <td class="r">${plural(p.buy_count, "card")}, ${money(p.cost)}</td><td class="r">${chg(y - c, true)}</td>
+      <td>${buy ? `<span class="reco">Buy the ${plural(p.buy_count, "card")}</span><div class="small faint">wins ${Math.abs(p.buy_vs_binder.turns).toFixed(2)} turns sooner than owned swaps alone</div>`
+        : `<span class="reco">Owned swaps only</span><div class="small faint">buying does not make it faster</div>`}</td></tr>`;
+  }).join("");
+
+  const glance = ds.map(d => { const g = d.goldfish; return `<tr><td><a href="#${d.key}">${esc(shortName(d))}</a></td>
+    <td class="r">${g.keep}%</td><td class="r">${g.land_drops[3]}%</td><td class="r">${g.missing_color[0]}%</td><td class="r">${g.mana[0].toFixed(1)} / ${g.mana[1].toFixed(1)}</td>
+    <td class="r">turn ${fmtTurn(g.commander.median)}</td><td class="r">${g.dead_avg.toFixed(2)}</td><td class="r">turn ${fmtTurn(g.one_dead.median)}</td><td class="r">${g.win.rate}%</td><td class="r">turn ${fmtTurn(g.win.median)}</td></tr>`; }).join("");
+
+  return `<h1>How your decks are doing</h1>
+    <p class="lede">Each deck played ${esc((ds[0].goldfish.runs.match(/^[\d,]+/) || ["many"])[0])} games alone, against opponents who do nothing (a "goldfish" test), up to turn 12. The swaps use cards from your binders, or cheap singles. Built ${DATA.generated}.</p>
+
+    <div class="panel hero">
+      <div>
+        <div class="hero-num"><span class="from">${aNow}</span><span class="arrow">→</span><span>${aOwn}</span></div>
+        <div class="hero-cap">games out of 100 won by turn 12, averaged over your ${ds.length} decks: <b>now → after the free swaps</b>. With bought singles as well: ${aBuy}.</div>
+      </div>
+      <div class="facts">
+        <div class="fact"><i class="key own"></i><div><div class="v">${ownedSwaps} owned swaps</div><div class="l">Free. Every card is already in one of your binders.</div></div></div>
+        <div class="fact"><i class="key buy"></i><div><div class="v">${money(recCost)} to buy</div><div class="l">${rec.length ? `Recommended for ${rec.map(shortName).join(", ")}. Everything proposed: ${money(totalBuy)} for ${plural(buyCount, "card")}.` : "Buying does not help any deck."}</div></div></div>
+      </div>
+    </div>
+
+    <h2>Wins by turn 12, now and after swaps</h2>
+    <p class="sub">Out of 100 games, sorted by how much each deck gains. Click a deck for its swaps.</p>
+    <div class="panel">
+      <div class="legend"><span><i class="key now"></i>Now</span><span><i class="key own"></i>With owned swaps (free)</span><span><i class="key buy"></i>With buying</span><span class="faint">Half blue, half orange: both give the same result.</span></div>
+      ${dumbbell(ds)}
+    </div>
+
+    <h2>What to do</h2>
+    <p class="sub">Win change is in games out of 100 won by turn 12.</p>
+    <div class="panel scroll"><table>
+      <thead><tr><th>Deck</th><th class="r">Wins now</th><th class="r">Owned swaps</th><th class="r">Win change</th><th class="r">With buying</th><th class="r">Win change</th><th>Recommendation</th></tr></thead>
+      <tbody>${actions}</tbody></table></div>
+
+    <details class="more mt-l"><summary>Goldfish details for every deck <span class="faint">current decks, before any swap</span></summary><div class="body scroll">
+      <table><thead><tr><th>Deck</th><th class="r">Keepable opening 7</th><th class="r">Land on turn 4</th><th class="r">Missing a color, turn 3</th><th class="r">Mana turn 4 / 6</th><th class="r">Commander cast</th><th class="r">Dead cards, turn 6</th><th class="r">First opponent dead</th><th class="r">Win by turn 12</th><th class="r">Typical win</th></tr></thead>
+      <tbody>${glance}</tbody></table>
+      <p class="small faint">Commander cast, first opponent dead and typical win are medians: half the games are faster. "&gt;12" means most games did not get there by turn 12.</p></div></details>`;
+}
+
+// ---------- deck page ----------
+const METRICS = [
+  { label: "Games won by turn 12 (of 100)", prefix: "Win (median", higher: true, fmt: v => String(v), d: 0 },
+  { label: "Average win turn", hint: "no win by turn 12 counts as 13", prefix: "Average win turn", higher: false, fmt: v => v.toFixed(2), d: 2 },
+  { label: "Keepable opening 7", prefix: "Opening 7", higher: true, fmt: v => v + "%", d: 0 },
+  { label: "Missing a color on turn 3", prefix: "Missing a color", higher: false, fmt: v => v + "%", d: 0 },
+  { label: "Dead cards in hand on turn 6", prefix: "Dead cards", higher: false, fmt: v => v.toFixed(2), d: 2 },
+  { label: "Commander cast (typical turn)", prefix: "Commander cast", higher: false, fmt: v => "turn " + fmtTurn(v), d: 0 },
+];
+
+function waffle([c, b, y]) {
+  const top = Math.max(c, b);
+  const cls = i => i < c ? "now" : i < b ? "own" : i >= top && i < y ? "buy" : "";
+  return `<div><div class="waffle" role="img" aria-label="${c} of 100 games won now, ${b} with owned swaps, ${y} with buying">${Array.from({ length: 100 }, (_, i) => `<i class="${cls(i)}"></i>`).join("")}</div>
+    <div class="waffle-cap">each square is one game of 100</div></div>`;
+}
+
+function swapList(list, other) {
+  const shared = new Set(other.map(s => s.out + "→" + s.in));
+  return `<ul class="swaps">${list.map(s => `<li class="sw" title="Click for the reasoning">
+    <div class="sw-names"><span class="sw-out">${esc(s.out)}</span><span class="sw-arrow">→</span><span class="sw-in">${esc(s.in)}</span>${shared.has(s.out + "→" + s.in) ? `<span class="faint small">in both</span>` : ""}</div>
+    <div class="sw-meta">${sourceTag(s)}${result(s)}</div>
+    <div class="sw-why">${esc(s.why)}</div></li>`).join("")}</ul>`;
+}
+
+function barRows(items) {
+  return items.map(it => `<div class="bar-row" ${tip(it.tip)}><div>${esc(it.label)}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${Math.max(0, Math.min(100, it.value / it.max * 100))}%;${it.color ? `background:${it.color}` : ""}"></div></div>
+    <div class="bar-val">${it.text}</div></div>`).join("");
+}
+
+function deckPage(d) {
+  const g = d.goldfish, p = d.proposal, sc = d.scorecard || {};
+  const [c, b, y] = winRates(d), buy = recommendBuy(d), extra = y - b;
+
+  const story = `<p class="story">Today this deck wins by turn 12 in <span class="n">${c}</span> of 100 games.
+    Your ${plural(p.binder.length, "owned swap")} raise that to <span class="n">${b}</span>, for free.
+    ${p.buy_count ? `Buying ${plural(p.buy_count, "card")} for ${money(p.cost)} ${extra > 0 ? `adds ${extra} more, to <span class="n">${y}</span>` : extra < 0 ? `gives <span class="n">${y}</span>, ${-extra} fewer` : `gives the same <span class="n">${y}</span>`}.` : ""}</p>
+    <div class="reco-box"><b>Recommendation:</b> ${buy ? `buy the ${plural(p.buy_count, "card")} (${money(p.cost)}). The deck wins ${Math.abs(p.buy_vs_binder.turns).toFixed(2)} turns sooner on average than with owned swaps alone.`
+      : `use the owned swaps only. Buying does not make the deck faster.`}</div>
+    ${stale(d) ? `<div class="note">The swap test measured the current deck at ${c} wins, the newer goldfish report at ${g.win.rate}. Rerun <code>propose_swaps.py</code> for this deck.</div>` : ""}`;
+
+  const metrics = `<table><thead><tr><th></th><th class="r"><i class="key now"></i> Now</th><th class="r"><i class="key own"></i> Owned swaps</th><th class="r"><i class="key buy"></i> With buying</th></tr></thead><tbody>
+    ${METRICS.map(m => { const v = baNums(d, m.prefix);
+      return `<tr><td>${m.label}<div class="small faint">${m.higher ? "higher" : "lower"} is better${m.hint ? "; " + m.hint : ""}</div></td>
+        <td class="r"><b>${m.fmt(v[0])}</b></td>
+        <td class="r">${m.fmt(v[1])}<div class="small">${chg(v[1] - v[0], m.higher, m.d)}</div></td>
+        <td class="r">${m.fmt(v[2])}<div class="small">${chg(v[2] - v[0], m.higher, m.d)}</div></td></tr>`; }).join("")}
+    </tbody></table>`;
+
+  const goals = barRows(g.goals.map(x => ({ label: x.name, value: x.rate, max: 100, text: `${x.rate}% · t${fmtTurn(x.median)}`,
+      tip: `<b>${esc(x.name)}</b><br>${esc(x.text || "")}<br>Reached in ${x.rate}% of games; typical turn ${fmtTurn(x.median)}` }))
+    .concat([{ label: "First opponent dead", value: g.one_dead.rate, max: 100, text: `${g.one_dead.rate}% · t${fmtTurn(g.one_dead.median)}`, tip: esc(g.one_dead.text) },
+             { label: "Win", value: g.win.rate, max: 100, text: `${g.win.rate}% · t${fmtTurn(g.win.median)}`, tip: esc(g.win.text) }]));
+  const lands = barRows(g.land_drops.map((v, i) => ({ label: `Turn ${i + 1}`, value: v, max: 100, text: v + "%", color: "var(--now)", tip: `Land drop on turn ${i + 1} in ${v}% of games` })));
+  const mullNames = ["No mulligan", "One (free)", "Two", "Three"];
+  const mullCol = [100, 65, 40, 20].map(k => `color-mix(in srgb, var(--own) ${k}%, var(--surface))`);
+  const mull = `<div class="seg">${g.mulligans.map((v, i) => v ? `<div style="width:${v}%;background:${mullCol[i]}" ${tip(`${mullNames[i]}: ${v}%`)}></div>` : "").join("")}</div>
+    <div class="legend mt">${g.mulligans.map((v, i) => `<span><i class="key sq" style="background:${mullCol[i]}"></i>${mullNames[i]} ${v}%</span>`).join("")}</div>`;
+  const stress = `<table><thead><tr>${g.stress.head.map((h, i) => `<th${i ? ' class="r"' : ""}>${esc(h.replace(" (median)", ""))}</th>`).join("")}</tr></thead>
+    <tbody>${g.stress.rows.map(r => `<tr>${r.map((v, i) => `<td${i ? ' class="r"' : ""}>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const deadMax = Math.max(1, ...g.dead_cards.map(x => parseInt(x[1])));
+  const dead = g.dead_cards.length ? barRows(g.dead_cards.map(([n, v]) => ({ label: n, value: parseInt(v), max: deadMax * 1.15, text: v, color: "var(--now)", tip: `${esc(n)}: stuck in hand on turn 6 in ${v} of games` }))) : `<p class="muted">None.</p>`;
+
+  const roles = `<table><thead><tr>${p.roles.head.map((h, i) => `<th${i ? ' class="r"' : ""}>${esc(h)}</th>`).join("")}</tr></thead>
+    <tbody>${p.roles.rows.map(r => `<tr><td>${esc(r[0].replace(/\s*\(\d+\)/, ""))} <span class="faint small">EDHREC average ${(r[0].match(/\((\d+)\)/) || [])[1] ?? "?"}</span></td>${r.slice(1).map((v, i) => { const dl = +v - +r[1];
+      return `<td class="r">${esc(v)}${i && dl ? ` <span class="faint small">(${dl > 0 ? "+" : "−"}${Math.abs(dl)})</span>` : ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
+  const ba = p.before_after;
+  const baTable = `<table><thead><tr>${ba.head.map((h, i) => `<th${i ? ' class="r"' : ""}>${esc(h)}</th>`).join("")}</tr></thead>
+    <tbody>${ba.rows.map(r => `<tr>${r.map((v, i) => `<td${i ? ' class="r"' : ""}>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const t = p.tested;
+  const tested = `<div class="row" style="margin-bottom:10px"><input type="search" placeholder="Filter by card or binder" data-filter="${d.key}">
+      <label class="small"><input type="checkbox" data-chosen="${d.key}"> Chosen swaps only</label><span class="small faint">${t.rows.length} swaps. Click a header to sort.</span></div>
+    <div class="scroll"><table data-tested="${d.key}"><thead><tr>${t.head.map((h, i) => `<th class="sortable${i === 3 ? " r" : ""}" data-col="${i}">${esc(h)}</th>`).join("")}</tr></thead>
+    <tbody>${t.rows.map(r => `<tr data-chosen="${r[5] ? 1 : 0}">${r.map((v, i) => i === 4 ? `<td>${result({ win: 0, verdict: v })}</td>` : `<td${i === 3 ? ' class="r"' : ""}>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+
+  return `<h1>${esc(d.title)}</h1>
+    <p class="sub">Commander <b>${esc(d.commander)}</b>. Sleeved as “${esc(d.sleeves)}”.</p>
+    <div class="pills"><span class="pill">Bracket ${sc.rules_bracket ?? "?"}</span><span class="pill">${plural(sc.game_changers ?? 0, "Game Changer")}</span><span class="pill">${plural(sc.two_card_combos ?? 0, "two-card combo")}</span><span class="pill">Average mana value ${sc.average_mana_value ?? "?"}</span></div>
+
+    <div class="panel verdict mt-l">${waffle([c, b, y])}<div>${story}
+      <div class="legend mt"><span><i class="key sq" style="background:var(--now)"></i>Won now</span><span><i class="key own sq"></i>Added by owned swaps</span>${y > Math.max(c, b) ? `<span><i class="key buy sq"></i>Added by buying</span>` : ""}<span><i class="key sq" style="background:var(--empty)"></i>Not won by turn 12</span></div></div></div>
+
+    <h2>The swaps</h2>
+    <p class="sub">Each swap was tested alone against the current deck, on the same shuffles. Click a swap to see why it was chosen.</p>
+    <div class="grid2">
+      <div class="panel pkg"><div class="head"><h3><i class="key own"></i>Owned swaps</h3><span class="small muted">${plural(p.binder.length, "card")} · free · ${chg(b - c, true)} wins</span></div>${swapList(p.binder, p.buying)}</div>
+      <div class="panel pkg"><div class="head"><h3><i class="key buy"></i>With buying</h3><span class="small muted">${plural(p.buy_count, "card")} to buy · ${money(p.cost)} · ${chg(y - c, true)} wins</span></div>${swapList(p.buying, p.binder)}</div>
+    </div>
+
+    <h2>Before and after</h2>
+    <p class="sub">Key numbers for the current deck and each package, 2,000 games each.</p>
+    <div class="panel scroll">${metrics}</div>
+
+    <h2>More detail</h2>
+    <details class="more"><summary>How the current deck plays <span class="faint">goals, mana, mulligans</span></summary><div class="body">
+      <p class="small muted">${esc(g.runs)}. Interaction: ${esc(g.interaction)}</p>
+      <div class="tiles mt"><div class="tile"><div class="l">Keepable opening 7</div><div class="v">${g.keep}%</div></div>
+        <div class="tile"><div class="l">Commander cast</div><div class="v">turn ${fmtTurn(g.commander.median)}</div><div class="s">worst 10%: turn ${fmtTurn(g.commander.worst10)}</div></div>
+        <div class="tile"><div class="l">Mana on turn 4 / 6</div><div class="v">${g.mana[0].toFixed(1)} / ${g.mana[1].toFixed(1)}</div></div>
+        <div class="tile"><div class="l">Missing a color</div><div class="v">${g.missing_color[0]}%</div><div class="s">turn 3; ${g.missing_color[1]}% on turn 5</div></div></div>
+      <div class="grid2 mt-l">
+        <div><h3>Goals</h3><p class="small faint">Share of games that reach each goal by turn 12, and the typical turn.</p>${goals}</div>
+        <div><h3>Land drops</h3><p class="small faint">Share of games with a land on each turn.</p>${lands}<h3 class="mt-l">Mulligans</h3>${mull}</div>
+      </div></div></details>
+    <details class="more"><summary>Under pressure <span class="faint">commander removed, board wipe</span></summary><div class="body scroll">
+      <p class="small muted">Typical turns when the commander is removed the turn it lands, or every creature dies after turn 5.</p>${stress}</div></details>
+    <details class="more"><summary>Cards stuck in hand <span class="faint">dead cards on turn 6</span></summary><div class="body"><p class="small muted">Cards the available mana could not cast.</p>${dead}</div></details>
+    <details class="more"><summary>Card roles against EDHREC <span class="faint">ramp, draw, removal</span></summary><div class="body scroll">${roles}</div></details>
+    <details class="more"><summary>Full before and after table</summary><div class="body scroll">${baTable}</div></details>
+    <details class="more"><summary>Every swap tested <span class="faint">${t.rows.length}</span></summary><div class="body">${tested}</div></details>
+    <details class="more"><summary>Cut candidates <span class="faint">${p.cuts.length}</span></summary><div class="body"><ul>${p.cuts.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p class="small muted">${esc(p.short_roles)}</p></div></details>
+    <details class="more"><summary>Import lists <span class="faint">Archidekt, Moxfield</span></summary><div class="body grid2">
+      <div><div class="spread"><h3>Owned swaps</h3><button data-copy="${d.key}-b">Copy</button></div><pre id="${d.key}-b">${esc(p.import_binder)}</pre></div>
+      <div><div class="spread"><h3>With buying</h3><button data-copy="${d.key}-y">Copy</button></div><pre id="${d.key}-y">${esc(p.import_buying)}</pre></div></div></details>
+    <p class="small faint mt-l">EDHREC data: ${esc(p.edhrec)}. Folder: ${esc(d.folder)}.</p>`;
+}
+
+// ---------- shopping and pull list ----------
+function shopping() {
+  const ds = DATA.decks;
+  const buys = ds.flatMap(d => d.proposal.buying.filter(s => s.buy !== null).map(s => ({ ...s, deck: d })));
+  const total = buys.reduce((a, s) => a + s.buy, 0);
+  const recBuys = buys.filter(s => recommendBuy(s.deck)), recTotal = recBuys.reduce((a, s) => a + s.buy, 0);
+  const buyRows = buys.sort((a, b) => recommendBuy(b.deck) - recommendBuy(a.deck) || b.buy - a.buy).map(s => `<tr><td><b>${esc(s.in)}</b></td><td class="r">${money(s.buy)}</td>
+    <td><a href="#${s.deck.key}">${esc(shortName(s.deck))}</a></td><td class="muted">${esc(s.out)}</td><td>${result(s)}</td>
+    <td>${recommendBuy(s.deck) ? `<span class="chg good">✓ Recommended</span>` : `<span class="faint">Optional</span>`}</td></tr>`).join("");
+
+  const pulls = {};
+  for (const d of ds) for (const [pkg, list] of [["owned", d.proposal.binder], ["buying", d.proposal.buying]])
+    for (const s of list) if (s.buy === null) {
+      const k = s.source + "|" + s.in + "|" + d.key;
+      pulls[k] = pulls[k] || { ...s, deck: d, pkgs: [] };
+      pulls[k].pkgs.push(pkg);
+    }
+  const demand = {};
+  for (const x of Object.values(pulls)) demand[x.in] = (demand[x.in] || 0) + 1;
+  const byBinder = {};
+  for (const x of Object.values(pulls)) (byBinder[x.source] = byBinder[x.source] || []).push(x);
+  const pullHtml = Object.keys(byBinder).sort().map(bn => `<div class="panel"><div class="spread"><h3>${esc(bn)}</h3><span class="small faint">${plural(byBinder[bn].length, "card")}</span></div><div class="scroll"><table><thead><tr><th>Card</th><th>For deck</th><th>Replaces</th><th class="r">You own</th></tr></thead><tbody>
+    ${byBinder[bn].sort((a, b) => a.in.localeCompare(b.in)).map(x => { const q = (DATA.binder_qty[x.in] || {})[bn] || 0, short = demand[x.in] > q;
+      return `<tr><td><b>${esc(x.in)}</b>${x.pkgs.length === 1 && x.pkgs[0] === "buying" ? `<div class="small faint">buying package only</div>` : ""}</td><td><a href="#${x.deck.key}">${esc(shortName(x.deck))}</a></td><td class="muted">${esc(x.out)}</td>
+      <td class="r">${q}${demand[x.in] > 1 ? `<div class="small ${short ? "chg bad" : "faint"}" ${tip(`${demand[x.in]} decks want this card; you own ${q} in ${esc(bn)}`)}>${short ? "✗ " : ""}${demand[x.in]} decks want it</div>` : ""}</td></tr>`; }).join("")}
+    </tbody></table></div></div>`).join("");
+  const list = buys.map(s => `1 ${s.in}`).join("\n");
+  return `<h1>Shopping and pull list</h1>
+    <p class="lede">What to buy, and where to find each owned card for the swaps.</p>
+    <div class="tiles"><div class="tile"><div class="l">Recommended buys</div><div class="v">${money(recTotal)}</div><div class="s">${plural(recBuys.length, "card")}, where buying makes the deck faster</div></div>
+      <div class="tile"><div class="l">Everything proposed</div><div class="v">${money(total)}</div><div class="s">${plural(buys.length, "card")}</div></div>
+      <div class="tile"><div class="l">Owned cards to pull</div><div class="v">${Object.keys(pulls).length}</div><div class="s">from ${plural(Object.keys(byBinder).length, "binder")}</div></div></div>
+    <h2>Buy list</h2>
+    <p class="sub">Prices are TCGplayer at the time of the proposal. "Result" is the card tested alone against the current deck.</p>
+    <div class="panel"><div class="spread" style="margin-bottom:6px"><span></span><button data-copy="buylist">Copy as list</button></div><div class="scroll">
+      <table><thead><tr><th>Card</th><th class="r">Price</th><th>For deck</th><th>Replaces</th><th>Result</th><th></th></tr></thead><tbody>${buyRows}</tbody></table></div>
+      <pre id="buylist" class="hidden">${esc(list)}</pre></div>
+    <h2>Pull list by binder</h2>
+    <p class="sub">Owned cards in either package. A red line means more decks want the card than you own in that binder.</p>
+    <div class="grid2">${pullHtml}</div>`;
+}
+
+// ---------- shell ----------
+const pages = { overview: { label: "Overview", render: overview } };
+for (const d of DATA.decks) pages[d.key] = { label: shortName(d), render: () => deckPage(d) };
+pages.shopping = { label: "Shopping list", render: shopping };
+$("#nav").innerHTML = Object.entries(pages).map(([k, p]) => `<a href="#${k}" data-k="${k}">${esc(p.label)}</a>`).join("");
+
+function route() {
+  const k = pages[location.hash.slice(1)] ? location.hash.slice(1) : "overview";
+  $("#app").innerHTML = pages[k].render();
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("active", a.dataset.k === k));
+  document.title = (k === "overview" ? "" : pages[k].label + " · ") + "Commander Deck Dashboard";
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+
+document.addEventListener("click", e => {
+  const sw = e.target.closest(".sw");
+  if (sw) sw.classList.toggle("open");
+  const cp = e.target.closest("[data-copy]");
+  if (cp) { navigator.clipboard.writeText($("#" + cp.dataset.copy).textContent); const t = cp.textContent; cp.textContent = "Copied"; setTimeout(() => cp.textContent = t, 1200); }
+  const th = e.target.closest("th.sortable");
+  if (th) {
+    const tbl = th.closest("table"), col = +th.dataset.col, tb = tbl.tBodies[0];
+    const dir = th.dataset.dir = th.dataset.dir === "asc" ? "desc" : "asc";
+    const val = tr => { const t = tr.cells[col].textContent.trim(); const n = parseFloat(t.replace("−", "-")); return col === 3 && !isNaN(n) ? n : t.toLowerCase(); };
+    [...tb.rows].sort((a, b) => { const x = val(a), y = val(b); return (x > y ? 1 : x < y ? -1 : 0) * (dir === "asc" ? 1 : -1); }).forEach(r => tb.appendChild(r));
+  }
+});
+document.addEventListener("input", e => {
+  const key = e.target.dataset.filter || e.target.dataset.chosen;
+  if (!key) return;
+  const q = $(`[data-filter="${key}"]`).value.toLowerCase(), only = $(`input[data-chosen="${key}"]`).checked;
+  for (const tr of $(`table[data-tested="${key}"]`).tBodies[0].rows)
+    tr.classList.toggle("hidden", !tr.textContent.toLowerCase().includes(q) || (only && tr.dataset.chosen !== "1"));
+});
+
+const tipEl = $("#tip");
+document.addEventListener("mousemove", e => {
+  const t = e.target.closest("[data-tip]");
+  if (!t) { tipEl.style.display = "none"; return; }
+  tipEl.innerHTML = t.dataset.tip; tipEl.style.display = "block";
+  const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+  tipEl.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + "px";
+  tipEl.style.top = (e.clientY + 14 + h > innerHeight ? e.clientY - h - 10 : e.clientY + 14) + "px";
+});
+
+const themes = ["auto", "light", "dark"];
+const store = { get: () => { try { return localStorage.getItem("deck-theme"); } catch { return null; } }, set: v => { try { localStorage.setItem("deck-theme", v); } catch {} } };
+function applyTheme(t) { if (t === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t; $("#theme").textContent = "Theme: " + t; store.set(t); }
+applyTheme(store.get() || "auto");
+$("#theme").onclick = () => applyTheme(themes[(themes.indexOf(store.get() || "auto") + 1) % 3]);
+</script>
+</body>
+</html>
