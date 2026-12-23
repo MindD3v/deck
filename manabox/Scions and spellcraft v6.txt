@@ -1,0 +1,95 @@
+// COMMANDER
+1 Y'shtola, Night's Blessed (FIC) 7 *F*
+
+1 Alisaie Leveilleur (FIC) 9
+1 Alphinaud Leveilleur (FIC) 33
+1 Anguished Unmaking (SLD) 2298 *F*
+1 Arcane Sanctum (FIC) 373
+1 Arcane Signet (FIC) 335
+1 Archaeomancer's Map (FIC) 230
+1 Archmage Emeritus (FIC) 261
+1 Ash Barrens (FIC) 374
+1 Authority of the Consuls (FIC) 232
+1 Bender's Waterskin (TLA) 255
+1 Brainstorm (TLE) 155
+1 Choked Estuary (FIC) 379
+1 Circle of Power (FIN) 92
+1 Command Tower (FIC) 382
+1 Counterspell (FCA) 4
+1 Curiosity (WOT) 17 *F*
+1 Cyclonic Rift (SLD) 1869 *F*
+1 Damn (SLD) 1870
+1 Darkwater Catacombs (FIC) 384
+1 Demolition Field (FIC) 385
+1 Demonic Tutor (SLD) 1856
+1 Desolate Mire (FIC) 386
+1 Dig Through Time (FIC) 263
+1 Dismember (MM2) 79
+1 Drowned Catacomb (FIC) 388
+1 Emet-Selch of the Third Seat (FIC) 81
+1 Enlightened Tutor (TLE) 305
+1 Evolving Wilds (FIC) 389
+1 Exotic Orchard (FIC) 390
+1 Exquisite Blood (LCC) 195
+1 Exsanguinate (FIC) 276
+1 Fandaniel, Telophoroi Ascian (FIC) 46
+1 Fellwar Stone (SLD) 7062 *F*
+1 Fetid Heath (FIC) 391
+1 Frantic Search (TDC) 153
+1 Ghostly Prison (TDC) 116
+1 Glacial Fortress (FIC) 400
+1 Godless Shrine (EOE) 254 *F*
+1 Hallowed Fountain (ECL) 265
+1 Helm of the Ghastlord (SHM) 166
+1 Hermes, Overseer of Elpis (FIC) 36
+1 Idyllic Beachfront (FIC) 404
+3 Island (SOS) 274
+1 Isolated Chapel (FIC) 405
+1 Kambal, Consul of Allocation (2X2) 237
+1 Krile Baldesion (FIC) 86
+1 Lyse Hext (FIC) 88
+1 Murderous Rider (FIC) 279
+1 Negate (ORI) 65
+1 Observed Stasis (FIC) 40
+1 Ophidian Eye (TSP) 70
+1 Painful Truths (SLD) 2302 *F*
+1 Papalymo Totolymo (FIC) 90
+1 Path of Ancestry (FIC) 411
+3 Plains (SOS) 272
+1 Ponder (TDC) 159
+1 Port Town (FIC) 412
+1 Prairie Stream (FIC) 413
+1 Preordain (TDC) 161
+1 Propaganda (FIC) 268
+1 Relic of Legends (FIC) 354
+1 Rewind (M21) 63
+1 Risky Shortcut (DFT) 103
+1 Sanguine Bond (C21) 153
+1 Scavenger Grounds (FIC) 419
+1 Shineshadow Snarl (FIC) 422
+1 Skycloud Expanse (FIC) 423
+1 Snuff Out (FIC) 285
+1 Sol Ring (FIC) 359
+1 Stormscape Familiar (TSB) 32
+1 Stroke of Midnight (FCA) 26
+1 Sublime Epiphany (FIC) 271
+1 Sunken Hollow (FIC) 429
+1 Sunken Ruins (FIC) 430
+4 Swamp (SOS) 276
+1 Swords to Plowshares (FIC) 256
+1 Sygg, River Cutthroat (ZNC) 103
+1 Syphon Mind (FIC) 288
+1 Talisman of Dominance (FIC) 364
+1 Talisman of Hierarchy (FIC) 365
+1 Talisman of Progress (FIC) 367
+1 Tataru Taru (FIC) 30
+1 Thought Vessel (FIC) 368
+1 Toxic Deluge (SLD) 1860
+1 Transpose (FIC) 52
+1 Treasure Cruise (TDC) 169
+1 Underground River (FIC) 439
+1 Unwind (DOM) 72
+1 Vindicate (FIC) 330
+1 Vito, Thorn of the Dusk Rose (M21) 127 *F*
+1 Void Rend (FIC) 331
+1 Watery Grave (GTC) 249

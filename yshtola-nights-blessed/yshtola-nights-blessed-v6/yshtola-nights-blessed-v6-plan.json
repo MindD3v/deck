@@ -1,0 +1,46 @@
+{
+  "_comment": "Goldfish plan for Y'shtola v6 (see README.md). Goals say what 'engine online' and 'win' mean; triggers model the cards whose value comes from repeated triggers, which the generic sim can't read from oracle text. interaction one_per_turn: Y'shtola's removal and counterspells are also engine fuel, so one per turn cycle is cast with leftover mana.",
+  "goals": [
+    {
+      "name": "Exquisite Blood combo",
+      "type": "combo",
+      "any_of": [
+        ["Exquisite Blood", "Sanguine Bond"],
+        ["Exquisite Blood", "Vito, Thorn of the Dusk Rose"]
+      ],
+      "wins": true,
+      "note": "Assumes a life gain trigger follows (Y'shtola, Papalymo, Kambal or Krile)."
+    },
+    {
+      "name": "Drain engine",
+      "type": "engine",
+      "commander": true,
+      "count": 1,
+      "cards": ["Curiosity", "Ophidian Eye", "Helm of the Ghastlord", "Sygg, River Cutthroat"],
+      "note": "Y'shtola on the battlefield with a card that turns her drain into cards."
+    },
+    {
+      "name": "Damage",
+      "type": "damage"
+    }
+  ],
+  "triggers": [
+    {"card": "Y'shtola, Night's Blessed", "on": "noncreature_spell", "min_mv": 3, "drain": 2},
+    {"card": "Y'shtola, Night's Blessed", "on": "end_step", "min_drain": 4, "draw": 1},
+    {"card": "Papalymo Totolymo", "on": "noncreature_spell", "drain": 1},
+    {"card": "Curiosity", "on": "noncreature_spell", "min_mv": 3, "requires": "Y'shtola, Night's Blessed", "draw": 3},
+    {"card": "Ophidian Eye", "on": "noncreature_spell", "min_mv": 3, "requires": "Y'shtola, Night's Blessed", "draw": 3},
+    {"card": "Helm of the Ghastlord", "on": "noncreature_spell", "min_mv": 3, "requires": "Y'shtola, Night's Blessed", "draw": 3},
+    {"card": "Sygg, River Cutthroat", "on": "end_step", "min_drain": 3, "draw": 1, "per_opponent": true},
+    {"card": "Archmage Emeritus", "on": "instant_sorcery", "draw": 1},
+    {"card": "Alphinaud Leveilleur", "on": "second_spell", "draw": 1},
+    {"card": "Hermes, Overseer of Elpis", "on": "noncreature_spell", "tokens": 1, "power": 1}
+  ],
+  "effects": {
+    "Circle of Power": {"draw": 2},
+    "Transpose": {"draw": 1, "discard": 1}
+  },
+  "interaction": "one_per_turn",
+  "keep_cards": [],
+  "protected": ["Exquisite Blood", "Sanguine Bond", "Vito, Thorn of the Dusk Rose"]
+}

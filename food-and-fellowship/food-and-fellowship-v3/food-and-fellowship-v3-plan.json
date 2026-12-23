@@ -1,0 +1,401 @@
+{
+  "_comment": "Goldfish plan for Food and Fellowship v3 (see README.md). Food tokens are counted, not tracked as permanents. Treasure is spent the turn it is made. Life gain is an event: Sanguine Bond and the token drains turn it into damage. Activations use leftover mana after combat, in the order listed. Matches the sleeved deck (2026-12-17): Exquisite Blood + Sanguine Bond is the combo kill; Witch's Oven replaced Motivated Pony after that. Exquisite Blood alone (life gain from opponents' losses) isn't modeled.",
+  "goals": [
+    {
+      "name": "Exquisite Blood combo",
+      "type": "combo",
+      "any_of": [
+        [
+          "Exquisite Blood",
+          "Sanguine Bond"
+        ]
+      ],
+      "wins": true,
+      "note": "Assumes a life gain or drain follows, which this deck does nearly every turn."
+    },
+    {
+      "name": "Food engine",
+      "type": "engine",
+      "all": [
+        "Sam, Loyal Attendant"
+      ],
+      "count": 1,
+      "cards": [
+        "Peregrin Took",
+        "Academy Manufactor",
+        "Samwise Gamgee",
+        "Gyome, Master Chef",
+        "Tireless Provisioner"
+      ],
+      "note": "Sam on the battlefield with a second steady Food maker."
+    },
+    {
+      "name": "Drain engine",
+      "type": "engine",
+      "count": 1,
+      "cards": [
+        "Sanguine Bond",
+        "Mirkwood Bats",
+        "Nadier's Nightblade",
+        "Al Bhed Salvagers"
+      ],
+      "note": "A card that turns life gain or token churn into opponents' life loss."
+    },
+    {
+      "name": "Damage",
+      "type": "damage"
+    }
+  ],
+  "replacements": [
+    {
+      "card": "Peregrin Took",
+      "extra_food": 1
+    },
+    {
+      "card": "Academy Manufactor",
+      "one_of_each": true
+    },
+    {
+      "card": "Bilbo, Birthday Celebrant",
+      "lifegain_plus": 1
+    }
+  ],
+  "triggers": [
+    {
+      "card": "Sam, Loyal Attendant",
+      "on": "combat_start",
+      "food": 1
+    },
+    {
+      "card": "Meriadoc Brandybuck",
+      "on": "attack",
+      "food": 1
+    },
+    {
+      "card": "Savvy Hunter",
+      "on": "attack",
+      "self_attacks": true,
+      "food": 1
+    },
+    {
+      "card": "Blossoming Bogbeast",
+      "on": "attack",
+      "self_attacks": true,
+      "gain": 2,
+      "pump_by_gain": true
+    },
+    {
+      "card": "Samwise Gamgee",
+      "on": "creature_etb",
+      "nontoken": true,
+      "another": true,
+      "food": 1
+    },
+    {
+      "card": "Essence Warden",
+      "on": "creature_etb",
+      "another": true,
+      "gain": 1
+    },
+    {
+      "card": "Prosperous Innkeeper",
+      "on": "creature_etb",
+      "another": true,
+      "gain": 1
+    },
+    {
+      "card": "Tireless Provisioner",
+      "on": "landfall",
+      "food": 1
+    },
+    {
+      "card": "Tireless Tracker",
+      "on": "landfall",
+      "clue": 1
+    },
+    {
+      "card": "Mirkwood Bats",
+      "on": "token_created",
+      "drain": 1
+    },
+    {
+      "card": "Mirkwood Bats",
+      "on": "token_leaves",
+      "drain": 1
+    },
+    {
+      "card": "Nadier's Nightblade",
+      "on": "token_leaves",
+      "drain": 1,
+      "gain": 1
+    },
+    {
+      "card": "Al Bhed Salvagers",
+      "on": "artifact_dies",
+      "drain_one": 1,
+      "gain": 1
+    },
+    {
+      "card": "Al Bhed Salvagers",
+      "on": "creature_dies",
+      "drain_one": 1,
+      "gain": 1
+    },
+    {
+      "card": "Belladonna Took",
+      "on": "token_created",
+      "sequence": [
+        {
+          "gain": 1
+        },
+        {
+          "draw": 1
+        },
+        {
+          "counter_each": 1
+        }
+      ]
+    },
+    {
+      "card": "Rosie Cotton of South Lane",
+      "on": "token_created",
+      "counter_one": 1
+    },
+    {
+      "card": "Merry, Warden of Isengard",
+      "on": "artifact_enters",
+      "max_per_turn": 1,
+      "tokens": 1,
+      "power": 1,
+      "lifelink": true
+    },
+    {
+      "card": "Sanguine Bond",
+      "on": "lifegain",
+      "drain_one": "amount"
+    },
+    {
+      "card": "Treebeard, Gracious Host",
+      "on": "lifegain",
+      "counter_one": "amount"
+    },
+    {
+      "card": "Dawn of Hope",
+      "on": "lifegain",
+      "pay": 2,
+      "draw": 1
+    },
+    {
+      "card": "Well of Lost Dreams",
+      "on": "lifegain",
+      "pay_x_draw": true
+    },
+    {
+      "card": "The Gaffer",
+      "on": "end_step",
+      "min_gain": 3,
+      "draw": 1
+    },
+    {
+      "card": "Witch of the Moors",
+      "on": "end_step",
+      "min_gain": 1,
+      "regrow_creature": 1
+    },
+    {
+      "card": "Gyome, Master Chef",
+      "on": "end_step",
+      "food_per_etb": true
+    }
+  ],
+  "activations": [
+    {
+      "name": "Oven and Familiar loop",
+      "requires": [
+        "Witch's Oven",
+        "Cauldron Familiar"
+      ],
+      "per_turn": 1,
+      "steps": [
+        [
+          "creature_dies",
+          1
+        ],
+        [
+          "food",
+          1
+        ],
+        [
+          "sac_food",
+          1
+        ],
+        [
+          "etb_creature",
+          1
+        ],
+        [
+          "drain",
+          1
+        ],
+        [
+          "gain",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "The Shire makes Food",
+      "requires": [
+        "The Shire"
+      ],
+      "cost": 2,
+      "per_turn": 1,
+      "steps": [
+        [
+          "food",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "Pippin makes Food",
+      "requires": [
+        "Pippin, Warden of Isengard"
+      ],
+      "cost": 1,
+      "per_turn": 1,
+      "steps": [
+        [
+          "food",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "Peregrin draws",
+      "requires": [
+        "Peregrin Took"
+      ],
+      "steps": [
+        [
+          "sac_food",
+          3
+        ],
+        [
+          "draw",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "Savvy Hunter draws",
+      "requires": [
+        "Savvy Hunter"
+      ],
+      "steps": [
+        [
+          "sac_food",
+          2
+        ],
+        [
+          "draw",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "Crack a Clue",
+      "cost": 2,
+      "steps": [
+        [
+          "sac_clue",
+          1
+        ],
+        [
+          "draw",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "Eat a Food",
+      "cost": 2,
+      "cheaper": {
+        "Sam, Loyal Attendant": 1
+      },
+      "only_with": [
+        "Sanguine Bond",
+        "Dawn of Hope",
+        "Well of Lost Dreams",
+        "The Gaffer",
+        "Witch of the Moors",
+        "Treebeard, Gracious Host",
+        "Blossoming Bogbeast",
+        "Al Bhed Salvagers",
+        "Mirkwood Bats",
+        "Nadier's Nightblade"
+      ],
+      "steps": [
+        [
+          "sac_food",
+          1
+        ],
+        [
+          "gain",
+          3
+        ]
+      ]
+    }
+  ],
+  "effects": {
+    "Cauldron Familiar": {
+      "etb": [
+        [
+          "drain",
+          1
+        ],
+        [
+          "gain",
+          1
+        ]
+      ]
+    },
+    "Field-Tested Frying Pan": {
+      "etb": [
+        [
+          "food",
+          1
+        ],
+        [
+          "tokens",
+          1
+        ]
+      ]
+    },
+    "Treebeard, Gracious Host": {
+      "etb": [
+        [
+          "food",
+          2
+        ]
+      ]
+    },
+    "Prosperous Innkeeper": {
+      "etb": [
+        [
+          "treasure",
+          1
+        ]
+      ]
+    }
+  },
+  "interaction": "hold",
+  "keep_cards": [],
+  "protected": [
+    "Exquisite Blood",
+    "Sanguine Bond",
+    "Peregrin Took",
+    "Academy Manufactor",
+    "Witch's Oven"
+  ]
+}

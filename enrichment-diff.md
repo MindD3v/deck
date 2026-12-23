@@ -1,16 +1,16 @@
 # Enrichment report
 
-- Rows written: 2840
-- Rows with at least one functional tag: 1949 (69%)
+- Rows written: 2914
+- Rows with at least one functional tag: 2004 (69%)
 
 ## Functional_Tags source
 
 | Source | Rows |
 | --- | --- |
-| Carried over from Collection-enriched.csv | 1794 |
+| Carried over from Collection-enriched.csv | 1790 |
 | Hand-assigned in manual_tags.json | 56 |
-| Derived by oracle-text rules | 653 |
-| No tags (lands, vanilla creatures) | 337 |
+| Derived by oracle-text rules | 706 |
+| No tags (lands, vanilla creatures) | 362 |
 
 ## Objective columns re-derived from Scryfall
 

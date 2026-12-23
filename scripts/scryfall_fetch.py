@@ -13,6 +13,8 @@ import time
 import urllib.request
 from pathlib import Path
 
+from web import cached, request_json
+
 API_URL = "https://api.scryfall.com/cards/collection"
 CACHE_PATH = Path(__file__).resolve().parent.parent / "scryfall_cache.json"
 BATCH_SIZE = 75
@@ -80,3 +82,48 @@ def fetch_cards(scryfall_ids, path=CACHE_PATH, verbose=True):
     not_found.extend(still_missing)
 
     return {i: cache[i] for i in wanted if i in cache}, not_found
+
+
+NAMED_DELAY = 0.5
+GAME_CHANGERS_PATH = CACHE_PATH.parent / "gamechangers.json"
+GAME_CHANGERS_MAX_AGE_DAYS = 7
+
+
+def fetch_by_names(names, path=CACHE_PATH):
+    """Add cards to the cache by exact name (front face for double-faced cards).
+
+    Returns the names Scryfall could not resolve.
+    """
+    cache = load_cache(path)
+    known = set()
+    for card in cache.values():
+        known.add(card["name"])
+        known.add(card["name"].split(" // ")[0])
+    missing = [n for n in dict.fromkeys(names) if n not in known]
+    not_found = []
+    for start in range(0, len(missing), BATCH_SIZE):
+        batch = missing[start : start + BATCH_SIZE]
+        payload = _post([{"name": name.split(" // ")[0]} for name in batch])
+        for card in payload.get("data", []):
+            cache[card["id"]] = card
+        not_found.extend(entry.get("name") for entry in payload.get("not_found", []))
+        time.sleep(NAMED_DELAY)
+    if missing:
+        save_cache(cache, path)
+    return not_found
+
+
+def game_changers(refresh=False):
+    """Current Game Changer names from Scryfall's is:gamechanger search, cached weekly."""
+
+    def fetch():
+        names = []
+        url = "https://api.scryfall.com/cards/search?q=is%3Agamechanger&unique=cards"
+        while url:
+            page = request_json(url)
+            names.extend(card["name"] for card in page["data"])
+            url = page.get("next_page") if page.get("has_more") else None
+            time.sleep(NAMED_DELAY)
+        return sorted(names)
+
+    return cached(GAME_CHANGERS_PATH, "is:gamechanger", GAME_CHANGERS_MAX_AGE_DAYS, fetch, refresh)
