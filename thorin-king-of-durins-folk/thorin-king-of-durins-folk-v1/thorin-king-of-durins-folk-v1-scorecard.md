@@ -1,0 +1,204 @@
+# Scorecard: Thorin, King of Durin's Folk EDH Deck — v1
+
+Generated 2026-12-22 by `scripts/deck_scorecard.py` from [thorin-king-of-durins-folk-v1.md](thorin-king-of-durins-folk-v1.md). Brackets: Commander Brackets beta, 2026-12-14 update. EDHREC data: upgraded, optimized pages (899 decks). Combo data from [Commander Spellbook](https://commanderspellbook.com).
+
+## Summary
+
+- **Rules bracket:** 1 (Exhibition), the lowest bracket these cards allow. Target is 3 or 4: the cards also fit Bracket 3, since Brackets 1 to 3 differ only by Game Changers and intent; the goldfish speed says whether it plays like a 3.
+- **Commander Spellbook's estimate:** Exhibition (its own letter scale, which predates the December 2026 brackets; a second opinion only).
+- **Game Changers:** 0 (fast mana: 0). **Two-card combos:** 0. **Combos in the deck:** 0.
+- **Lands:** 36. **Average mana value** (nonland): 2.81.
+- **Cut candidates** (EDHREC inclusion under 5% and synergy at or below 0, or not on EDHREC's page): 2.
+
+## Rules bracket
+
+| Check | This deck | Bracket 3 (Clash) | Bracket 4 (High-Power) |
+| --- | --- | --- | --- |
+| Game Changers | 0 | up to 3 | up to 6 |
+| Fast-mana Game Changers | 0 | 0 | up to 3 |
+| Two-card combos | 0 | none | allowed |
+| Extra-turn cards | 0 | at most 1 | allowed |
+| Mass land denial | 0 | none | none |
+
+Tutors (context only, no bracket rule): 3: Magda, Brazen Outlaw, Thrór's Map, The Arkenstone // Seek the Heart.
+
+## Roles
+
+Counts come from `Functional_Tags` rules (curated, then `manual_tags.json`, then regex). A card can fill several roles. Template ranges and EDHREC average decks are context, not targets.
+
+| Role | This deck | Template | EDHREC avg (upgraded) | EDHREC avg (optimized) |
+| --- | --- | --- | --- | --- |
+| Lands | 36 | 36 to 38 | 36 | 33 |
+| Ramp | 16 | 10 to 12 | 24 | 22 |
+| Card draw | 11 | 10 to 12 | 11 | 9 |
+| Targeted removal | 7 | 8 to 10 | 5 | 6 |
+| Board wipes | 3 | 2 to 4 | 3 | 3 |
+| Counterspells | 2 |  | 2 | 0 |
+| Protection | 4 |  | 7 | 7 |
+| Tutors | 3 |  | 3 | 5 |
+| Recursion | 1 |  | 0 | 0 |
+
+- **Ramp:** Fíli and Kíli, Joyous, Glóin the Mighty // Easy Pickings, Dori, Bearer of Friends, Glóin, Dwarf Emissary, Magda, Brazen Outlaw, Smaug the Magnificent, Sol Ring, Arcane Signet, Big Score, Thrór's Map, Talisman of Conviction, Diamond Pick-Axe, Seize the Spoils, Bilbo's Gambit, The Misty Mountains Cold, Orcrist, Goblin-cleaver
+- **Card draw:** Kíli the Resourceful, Balin, Loremaster, Óin the Brave, Giott, King of the Dwarves, Big Score, Thrór's Map, Seize the Spoils, Celebrate the Mountain-king, Reprieve, The Arkenstone // Seek the Heart, Key to the Side-Door
+- **Targeted removal:** Smaug the Magnificent, Path to Exile, Thorin's Last Stand, Celebrate the Mountain-king, The Black Arrow, Swords to Plowshares, Vandalblast
+- **Board wipes:** Glóin the Mighty // Easy Pickings, Ori, Plate Stacker, Blasphemous Act
+- **Counterspells:** Reprieve, Dwarven Mattock
+- **Protection:** Bofur, Reliable Guardian // Concerted Care, Lightning Greaves, Swiftfoot Boots, Unbreakable Formation
+- **Tutors:** Magda, Brazen Outlaw, Thrór's Map, The Arkenstone // Seek the Heart
+- **Recursion:** Forge Anew
+
+**No role tag** (26 nonland cards). Engines and payoffs belong in the plan file; real misses (removal, draw, ramp) should be added to `manual_tags.json`: Fíli the Pathfinder, Thorin Oakenshield, Bifur, Melodic Rider, Dáin, Lord of the Iron Hills, Dáin Ironfoot, Dwalin, Weaponmaster, Iron Hills Blacksmith, Nori, Teller of Tales, Bombur, Gentle Dreamer, Dwarven Mauler, Ori, Keeper of Songs, Gimli, Counter of Kills, Iron Hills Stalwart, Dwarven Provisioner, Dáin's Company, Thorin, Mountain-king, Bruenor Battlehammer, Xorn, The Eagles Are Coming!, Flowering of the White Tree, Vow to Erebor, An Unexpected Party // At the Door, Long-Lost Lances, Dwarven Shortsword, Colossus Hammer, Sting, Bilbo's Sword.
+
+## Mana curve
+
+63 nonland cards, average mana value 2.81.
+
+| MV | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7+ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Cards | 0 | 9 | 24 | 13 | 11 | 3 | 1 | 2 |
+
+## Colors
+
+Pip share is this color's share of all colored pips in nonland cards. Land share is this color's share of colored land sources. A pip share well above the land share hints at color problems; the goldfish (Layer 2) will measure them directly.
+
+| Color | Cards needing it | Pips | Pip share | Land sources | Land share | Ramp sources |
+| --- | --- | --- | --- | --- | --- | --- |
+| W | 28 | 33 | 52% | 21 | 48% | 8 |
+| R | 28 | 31 | 48% | 23 | 52% | 10 |
+
+## Combos
+
+**In the deck:**
+
+- none
+
+**One card away** (owned binder copies shown; a two-card combo would require Bracket 4):
+
+| Missing | Combo | Result | Binder copies | Bracket effect |
+| --- | --- | --- | --- | --- |
+| Fall of Cair Andros | Fall of Cair Andros + Blasphemous Act | Near-infinite damage to creatures, Near-infinite +1/+1 counters on a creature | 2 | two-card combo: Bracket 4 |
+| Approach of the Second Sun | Approach of the Second Sun + Bilbo's Gambit | Win the game | 0 | two-card combo: Bracket 4 |
+| Approach of the Second Sun | Approach of the Second Sun + Reprieve | Win the game | 0 | two-card combo: Bracket 4 |
+| Repercussion | Blasphemous Act + Repercussion | Near-infinite damage to all players | 0 | two-card combo: Bracket 4 |
+| Crackdown Construct | Crackdown Construct + Lightning Greaves | Infinitely large creature until end of turn | 0 | two-card combo: Bracket 4 |
+| Expedited Inheritance | Expedited Inheritance + Blasphemous Act | Each player may exile a portion of their library with the ability to play the exiled cards until the end of their next turn, Exile your library with the ability to play the exiled cards until the end of your next turn | 0 | two-card combo: Bracket 4 |
+| Aggravated Assault | Magda, Brazen Outlaw + Aggravated Assault | Infinite combat phases | 0 | two-card combo: Bracket 4 |
+| Mycosynth Lattice | Mycosynth Lattice + Vandalblast | Destroy all permanents opponents control, Mass Land Denial | 0 | two-card combo: Bracket 4 |
+| Toralf, God of Fury // Toralf's Hammer | Toralf, God of Fury // Toralf's Hammer + Blasphemous Act | Near-infinite damage | 0 | two-card combo: Bracket 4 |
+
+## EDHREC comparison
+
+Inclusion is the share of 899 upgraded/optimized decks that run the card. Synergy compares that with how often the card appears in all decks of these colors. Basic lands are left out.
+
+**Cut candidates:**
+
+- Dwarven Provisioner: not on EDHREC's page
+- Key to the Side-Door: not on EDHREC's page
+
+**Top EDHREC cards not in the deck** (positive synergy):
+
+| Card | Inclusion | Synergy | Lift | Binder copies |
+| --- | --- | --- | --- | --- |
+| Gimli of the Glittering Caves | 73% | +0.69 | 10.9 | 0 |
+| The Reaver Cleaver | 67% | +0.56 | 4.0 | 0 |
+| Dáin of the Ancient Halls | 62% | +0.57 | 15.1 | 0 |
+| Gleaming Splendor | 59% | +0.47 | 4.9 | 0 |
+| Thorin, Company's Leader | 56% | +0.49 | 11.6 | 0 |
+| Smothering Tithe | 53% | +0.35 | 1.9 | 0 |
+| Minas Tirith | 52% | +0.39 | 2.9 | 0 |
+| Academy Manufactor | 50% | +0.44 | 6.6 | 0 |
+| Dwarven Recruiter | 49% | +0.47 | 11.9 | 0 |
+| Boros Charm | 48% | +0.02 | 1.0 | 0 |
+| Mithril Coat | 48% | +0.37 | 3.2 | 0 |
+| Spectator Seating | 46% | +0.07 | 0.9 | 0 |
+| Goldspan Dragon | 46% | +0.41 | 5.8 | 0 |
+| Treasure Vault | 44% | +0.39 | 5.5 | 0 |
+| Bloodforged Battle-Axe | 39% | +0.31 | 4.4 | 0 |
+| Bearded Axe | 37% | +0.35 | 10.1 | 0 |
+| Herald's Horn | 36% | +0.31 | 7.6 | 0 |
+| Akroma's Will | 35% | +0.22 | 1.9 | 0 |
+| Tataru Taru | 34% | +0.29 | 4.7 | 1 |
+| Hammers of Moradin | 34% | +0.32 | 11.0 | 0 |
+
+**Every card in the deck**, lowest inclusion first:
+
+| Card | Inclusion | Synergy | Lift |
+| --- | --- | --- | --- |
+| Dwarven Provisioner | not listed | | |
+| Key to the Side-Door | not listed | | |
+| The Black Arrow | 6% | +0.04 | 9.3 |
+| Celebrate the Mountain-king | 9% | +0.06 | 8.1 |
+| The Eagles Are Coming! | 13% | +0.10 | 8.0 |
+| Thrór's Map | 13% | +0.10 | 9.2 |
+| Unbreakable Formation | 13% | +0.06 | 2.3 |
+| Iron Hills Stalwart | 15% | +0.11 | 9.8 |
+| Colossus Hammer | 16% | +0.04 | 1.2 |
+| Flowering of the White Tree | 17% | +0.11 | 2.7 |
+| Vandalblast | 20% | +0.05 | 1.3 |
+| Seize the Spoils | 21% | +0.14 | 2.8 |
+| Thorin's Last Stand | 21% | +0.17 | 12.3 |
+| Vow to Erebor | 21% | +0.16 | 11.2 |
+| Forge Anew | 21% | +0.11 | 1.6 |
+| Ori, Keeper of Songs | 22% | +0.17 | 11.8 |
+| Gimli, Counter of Kills | 23% | +0.22 | 11.3 |
+| Dwarven Shortsword | 25% | +0.19 | 10.7 |
+| Reprieve | 26% | +0.17 | 2.1 |
+| Sting, Bilbo's Sword | 27% | +0.21 | 7.8 |
+| Swiftfoot Boots | 30% | -0.10 | 0.8 |
+| Dwarven Mattock | 32% | +0.24 | 10.2 |
+| Dwarven Mauler | 32% | +0.25 | 9.0 |
+| Bombur, Gentle Dreamer | 32% | +0.26 | 12.3 |
+| Long-Lost Lances | 34% | +0.29 | 10.9 |
+| Big Score | 35% | +0.20 | 2.3 |
+| Bilbo's Gambit | 37% | +0.29 | 5.1 |
+| Nori, Teller of Tales | 38% | +0.31 | 11.6 |
+| Rogue's Passage | 39% | +0.10 | 1.3 |
+| Bruenor Battlehammer | 40% | +0.29 | 3.2 |
+| Radiant Summit | 42% | +0.15 | 1.2 |
+| Rugged Prairie | 43% | -0.03 | 0.8 |
+| Iron Hills | 43% | +0.35 | 10.6 |
+| Furycalm Snarl | 44% | +0.00 | 1.0 |
+| Xorn | 45% | +0.43 | 12.2 |
+| Talisman of Conviction | 46% | -0.05 | 0.8 |
+| Lightning Greaves | 46% | +0.17 | 1.5 |
+| Óin the Brave | 46% | +0.38 | 12.2 |
+| Blasphemous Act | 48% | +0.14 | 1.4 |
+| The Misty Mountains Cold | 49% | +0.43 | 13.1 |
+| Giott, King of the Dwarves | 50% | +0.46 | 9.9 |
+| Dwarven Mine | 52% | +0.49 | 10.6 |
+| Diamond Pick-Axe | 53% | +0.46 | 6.8 |
+| Dragon-Cursed Halls | 55% | +0.49 | 12.5 |
+| Path of Ancestry | 57% | +0.40 | 3.5 |
+| Sundown Pass | 59% | +0.18 | 1.1 |
+| Iron Hills Blacksmith | 60% | +0.51 | 12.0 |
+| Sacred Foundry | 60% | +0.11 | 0.9 |
+| Battlefield Forge | 64% | +0.05 | 0.9 |
+| Dori, Bearer of Friends | 65% | +0.56 | 12.4 |
+| Path to Exile | 66% | +0.08 | 1.0 |
+| Mines of Moria | 67% | +0.61 | 6.7 |
+| Smaug the Magnificent | 68% | +0.63 | 11.6 |
+| Ori, Plate Stacker | 68% | +0.60 | 13.2 |
+| Dwalin, Weaponmaster | 69% | +0.58 | 9.2 |
+| Thorin, Mountain-king | 70% | +0.62 | 9.3 |
+| Balin, Loremaster | 74% | +0.64 | 11.4 |
+| The Arkenstone // Seek the Heart | 74% | +0.68 | 9.6 |
+| Clifftop Retreat | 77% | +0.09 | 1.0 |
+| Glóin the Mighty // Easy Pickings | 77% | +0.65 | 10.7 |
+| Dáin Ironfoot | 77% | +0.65 | 10.3 |
+| An Unexpected Party // At the Door | 77% | +0.70 | 12.4 |
+| Swords to Plowshares | 78% | +0.11 | 1.1 |
+| Bofur, Reliable Guardian // Concerted Care | 79% | +0.67 | 9.9 |
+| Glóin, Dwarf Emissary | 80% | +0.74 | 9.6 |
+| Dáin, Lord of the Iron Hills | 82% | +0.69 | 10.0 |
+| Arcane Signet | 84% | +0.05 | 1.0 |
+| Orcrist, Goblin-cleaver | 84% | +0.73 | 10.4 |
+| The Lonely Mountain | 85% | +0.72 | 8.2 |
+| Magda, Brazen Outlaw | 86% | +0.81 | 9.3 |
+| Dáin's Company | 86% | +0.74 | 10.9 |
+| Bifur, Melodic Rider | 87% | +0.75 | 12.3 |
+| Fíli and Kíli, Joyous | 88% | +0.77 | 12.1 |
+| Command Tower | 90% | +0.04 | 1.0 |
+| Kíli the Resourceful | 90% | +0.73 | 6.7 |
+| Thorin Oakenshield | 90% | +0.77 | 10.1 |
+| Sol Ring | 92% | +0.08 | 1.0 |
+| Fíli the Pathfinder | 93% | +0.81 | 11.5 |
