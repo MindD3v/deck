@@ -100,6 +100,10 @@ class Sim:
         self.activations = plan.get("activations", [])
         self.anthems = plan.get("anthems", {})
         self.transform = plan.get("transform")
+        self.flip_cards = set((self.transform or {}).get("flip_cards", []))
+        for card in self.cards:
+            if card.name in self.flip_cards:
+                card.held = True  # cast at end of turn by flip_at_end, not in the main phase
         self.graveyard_casting = plan.get("graveyard_casting")
         self.cast_last = set(plan.get("cast_last", []))
         for card in self.cards:
@@ -237,6 +241,18 @@ class Sim:
                 generic -= reduction(card, reducer, g.spells)
             if g.spells == 1:
                 generic -= p.card.second_spell_reduction
+        back = (self.transform or {}).get("back_reduction")
+        if back and g.transformed and g.commander_out:
+            # Like "{W}{U}{B}{R}{G} less": matching colored pips go first, the rest comes off generic
+            pips = list(pips)
+            left = 0
+            for color in back:
+                pip = next((p for p in pips if p == frozenset(color)), None)
+                if pip:
+                    pips.remove(pip)
+                else:
+                    left += 1
+            generic -= left
         if card.delve:
             generic -= min(len(g.graveyard), max(generic, 0))
         if commander:
@@ -534,6 +550,8 @@ class Sim:
             self.dig(g, value("dig"), depth)
         if "bend" in fx:
             self.bend(g, fx["bend"], depth)
+        if fx.get("transform"):
+            self.flip(g)
         if value("regrow_creature"):
             creature = next((c for c in g.graveyard if c.is_creature), None)
             if creature:
@@ -582,14 +600,42 @@ class Sim:
     def bend(self, g, kind, depth=0):
         g.bent.add(kind)
         self.event(g, "bend", depth=depth + 1)
-        rule = self.transform
-        if rule and not g.transformed and g.commander_out and set(rule["needs"]) <= g.bent:
+        if self.transform and set(self.transform["needs"]) <= g.bent:
+            self.flip(g)
+
+    def flip(self, g):
+        if self.transform and not g.transformed and g.commander_out:
             g.transformed = True
-            g.result.setdefault("goals", {}).setdefault(rule["goal"], g.turn)
+            g.result.setdefault("goals", {}).setdefault(self.transform["goal"], g.turn)
+
+    def flip_at_end(self, g):
+        """Cast a flip card (such as Moonmist) with leftover mana after combat, so its damage prevention costs nothing."""
+        if g.transformed or not g.commander_out:
+            return
+        for card in g.hand:
+            if card.name in self.flip_cards:
+                left = self.castable(g, card, g.pool)
+                if left is not None:
+                    g.hand.remove(card)
+                    g.pool = left
+                    self.cast(g, card, False)
+                    return
+
+    def combo_ready(self, g):
+        """A winning combo that needs the back face has every piece in hand or on the battlefield."""
+        have = {c.name for c in g.hand} | {p.card.name for p in g.battlefield} | {self.commander.name}
+        return any(
+            all(n in have for n in group)
+            for goal in self.goals
+            if goal["type"] == "combo" and goal.get("requires_transformed") and goal.get("wins")
+            for group in goal["any_of"]
+        )
 
     def upkeep(self, g):
         self.event(g, "upkeep")
         if self.transform and g.transformed and g.commander_out:
+            if self.transform.get("stay_for_combo") and self.combo_ready(g):
+                return  # keep the cost reduction for the combo turn
             g.transformed = False
             self.apply(g, self.transform["upkeep"])
 
@@ -852,6 +898,7 @@ class Sim:
                 self.spend_on_interaction(g)
             self.combat(g)
             self.activate(g)
+            self.flip_at_end(g)
             self.end_step(g)
             self.check_goals(g)
             if turn == DEAD_TURN:

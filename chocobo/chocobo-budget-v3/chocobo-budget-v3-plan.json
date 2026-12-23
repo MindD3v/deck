@@ -1,0 +1,64 @@
+{
+  "_comment": "Goldfish plan for Choco v3 (see README.md). Landfall makes Bird tokens and counters; anthems pump every attacker (most of the deck is Birds or flyers). Choco's attack trigger digs one card per attacking creature and puts lands onto the battlefield, which fires landfall again. Not modeled: Traveling Chocobo's casting from the top, Seedborn Muse, Mockingbird, Herald's Horn's upkeep look, Bartz and Boko's cost reduction, Choco/Mog ending after chapter IV.",
+  "goals": [
+    {
+      "name": "Landfall engine",
+      "type": "engine",
+      "commander": true,
+      "count": 1,
+      "cards": ["Chocobo Racetrack", "Emeria Angel", "Felidar Retreat", "Tatyova, Benthic Druid", "Ride the Shoopuf"],
+      "note": "Choco on the battlefield with a card that turns land drops into tokens, counters or cards."
+    },
+    {
+      "name": "Team pump",
+      "type": "engine",
+      "count": 1,
+      "cards": ["Mirari's Wake", "Favorable Winds", "Empyrean Eagle", "Patchwork Banner", "Murmuration", "Kangee, Sky Warden"],
+      "note": "An anthem or attack pump on the battlefield."
+    },
+    {
+      "name": "Damage",
+      "type": "damage"
+    }
+  ],
+  "anthems": {
+    "Mirari's Wake": 1,
+    "Favorable Winds": 1,
+    "Empyrean Eagle": 1,
+    "Patchwork Banner": 1,
+    "Murmuration": 1
+  },
+  "replacements": [
+    {"card": "Traveling Chocobo", "double_on": ["landfall"]}
+  ],
+  "triggers": [
+    {"card": "Choco, Seeker of Paradise", "on": "attack", "dig": "attackers"},
+    {"card": "Choco, Seeker of Paradise", "on": "landfall", "pump_commander": 1},
+    {"card": "Chocobo Racetrack", "on": "landfall", "tokens": 1, "power": 2},
+    {"card": "Emeria Angel", "on": "landfall", "tokens": 1, "power": 1},
+    {"card": "Felidar Retreat", "on": "landfall", "choose": [{"counter_each": 1}, {"tokens": 1, "power": 2}], "choose_min_creatures": 3},
+    {"card": "Tatyova, Benthic Druid", "on": "landfall", "gain": 1, "draw": 1},
+    {"card": "Ride the Shoopuf", "on": "landfall", "counter_one": 1},
+    {"card": "Sazh's Chocobo", "on": "landfall", "counter_self": 1},
+    {"card": "Kangee, Sky Warden", "on": "attack", "self_attacks": true, "pump_all": 2},
+    {"card": "Sazh Katzroy", "on": "attack", "self_attacks": true, "counter_one": 2},
+    {"card": "Summon: Choco/Mog", "on": "combat_start", "pump_all": 1},
+    {"card": "Kastral, the Windcrested", "on": "combat_damage", "counter_each": 1},
+    {"card": "Hermes, Overseer of Elpis", "on": "noncreature_spell", "tokens": 1, "power": 1},
+    {"card": "Tawnos, the Toymaker", "on": "creature_spell", "types": ["Bird", "Beast"], "tokens": 1, "power": "amount"},
+    {"card": "Plumecreed Mentor", "on": "creature_etb", "counter_one": 1},
+    {"card": "Murmuration", "on": "end_step", "tokens": "spells", "power": 1}
+  ],
+  "effects": {
+    "Sidequest: Raise a Chocobo // Black Chocobo": {"etb": [{"tokens": 1, "power": 2}]},
+    "Summon: Fat Chocobo": {"etb": [{"tokens": 1, "power": 2}]},
+    "Gysahl Greens": {"etb": [{"tokens": 1, "power": 2}]},
+    "Perch Protection": {"etb": [{"tokens": 4, "power": 2}]},
+    "Flurry of Wings": {"etb": [["tokens", 2]]},
+    "Airborne Aid": {"draw": 0, "etb": [["draw", "creatures"]]},
+    "Winged Portent": {"draw": 0, "etb": [["draw", "creatures"]]}
+  },
+  "interaction": "hold",
+  "keep_cards": [],
+  "protected": ["Chocobo Racetrack", "Mirari's Wake", "Felidar Retreat", "Traveling Chocobo"]
+}

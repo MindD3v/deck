@@ -1,6 +1,6 @@
 # Swap proposal: Y'shtola, Night's Blessed EDH Deck — v5
 
-Generated 2026-12-17 by `scripts/propose_swaps.py` from [yshtola-nights-blessed-v5.md](yshtola-nights-blessed-v5.md) with plan [yshtola-nights-blessed-v5-plan.json](yshtola-nights-blessed-v5-plan.json).
+Generated 2026-12-20 by `scripts/propose_swaps.py` from [yshtola-nights-blessed-v5.md](yshtola-nights-blessed-v5.md) with plan [yshtola-nights-blessed-v5-plan.json](yshtola-nights-blessed-v5-plan.json).
 Source: binder cards, and singles up to $10 compared separately. Goldfish: seed 20261216, 2,000 normal games, 500 per stress mode, interaction `one_per_turn`. EDHREC: upgraded, optimized pages (12,094 decks).
 
 A swap is kept when the goldfish win turn is not slower (within two standard errors, on the same shuffles) and EDHREC favors the incoming card. The goldfish never casts held removal or protection, so those swaps rest on EDHREC alone. This tool never edits deck files.
@@ -121,7 +121,7 @@ Each swap alone against the current deck, on the same shuffles. Win turn change 
 
 ## Cut candidates
 
-Inclusion under 5% and synergy at or below 0, or not on EDHREC's page. Cards the plan file names are never cut (12 in this deck).
+Inclusion under 5% and synergy at or below +0.00, or not on EDHREC's page. Cards the plan file protects or names as goal pieces are never cut (7 in this deck).
 
 - Preordain: not on EDHREC's page; role Card draw; dead in hand 0%
 - Painful Truths: not on EDHREC's page; role Card draw; dead in hand 0%

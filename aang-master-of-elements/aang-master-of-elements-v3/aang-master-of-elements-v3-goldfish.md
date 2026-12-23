@@ -1,6 +1,6 @@
 # Goldfish: Aang, Master of Elements EDH Deck — v3
 
-Generated 2026-12-17 by `scripts/goldfish.py` from [aang-master-of-elements-v3.md](aang-master-of-elements-v3.md) with plan [aang-master-of-elements-v3-plan.json](aang-master-of-elements-v3-plan.json).
+Generated 2026-12-20 by `scripts/goldfish.py` from [aang-master-of-elements-v3.md](aang-master-of-elements-v3.md) with plan [aang-master-of-elements-v3-plan.json](aang-master-of-elements-v3-plan.json).
 Seed 20261216: 2,000 normal games, 500 per stress mode, 5,000 opening hands. On the play, three opponents who do nothing, up to turn 12.
 
 Interaction: held, never cast (no targets in a goldfish).
@@ -18,9 +18,10 @@ Interaction: held, never cast (no targets in a goldfish).
 | Dead cards in hand at turn 6 (average) | 0.58 |
 | Aang transformed online (median, worst 10%) | >12, >12 (reached in 41%) |
 | Appa combo online (median, worst 10%) | >12, >12 (reached in 18%) |
+| Searing Touch combo online (median, worst 10%) | >12, >12 (reached in 0%) |
 | Ally engine online (median, worst 10%) | 12, >12 (reached in 52%) |
 | One opponent dead (median, worst 10%) | 9, 12 (reached in 95%) |
-| Win: table dead or winning combo (median, worst 10%) | >12, >12 (reached in 46%) |
+| Win: table dead or winning combo (median, worst 10%) | >12, >12 (reached in 47%) |
 
 ## Speed against the brackets
 
@@ -33,11 +34,11 @@ Wizards expects about 7 turns of setup before losing in Bracket 3 and about 5 in
 - **Commander removed:** the commander is removed at the end of the turn it first resolves.
 - **Board wipe:** all creatures, tokens and auras on creatures die after turn 5.
 
-| Mode | Commander cast (median) | Aang transformed (median) | Appa combo (median) | Ally engine (median) | Win (median, reached) |
-| --- | --- | --- | --- | --- | --- |
-| normal | 5 | >12 | >12 | 12 | >12, 46% |
-| commander removed | 5 | >12 | >12 | >12 | >12, 28% |
-| wipe | 5 | >12 | >12 | >12 | >12, 7% |
+| Mode | Commander cast (median) | Aang transformed (median) | Appa combo (median) | Searing Touch combo (median) | Ally engine (median) | Win (median, reached) |
+| --- | --- | --- | --- | --- | --- | --- |
+| normal | 5 | >12 | >12 | >12 | 12 | >12, 47% |
+| commander removed | 5 | >12 | >12 | >12 | >12 | >12, 28% |
+| wipe | 5 | >12 | >12 | >12 | >12 | >12, 7% |
 
 ## Dead cards at turn 6
 
@@ -67,7 +68,8 @@ Cards still in hand at the end of turn 6 that the available mana could not cast.
 
 **Plan goals:**
 
-- Aang transformed (flag): All four bending types in one turn with Avatar Aang on the battlefield.
-- Appa combo (combo): Appa and Aang, the Last Airbender airbend each other for free while Aang's back face reduces costs: unbounded Ally tokens and casts from exile.
+- Aang transformed (flag): Avatar Aang flipped: all four bending types in one turn, or Moonmist.
+- Appa combo (combo): Appa and another airbender airbend each other for free while Aang's back face reduces costs: unbounded Ally tokens, enters and casts.
+- Searing Touch combo (combo): With Aang flipped, Searing Touch with buyback costs nothing: unbounded damage at instant speed.
 - Ally engine (engine): Two of the Ally payoffs on the battlefield.
 - Damage (damage)

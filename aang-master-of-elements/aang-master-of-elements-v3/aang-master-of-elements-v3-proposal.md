@@ -1,13 +1,13 @@
 # Swap proposal: Aang, Master of Elements EDH Deck — v3
 
-Generated 2026-12-18 by `scripts/propose_swaps.py` from [aang-master-of-elements-v3.md](aang-master-of-elements-v3.md) with plan [aang-master-of-elements-v3-plan.json](aang-master-of-elements-v3-plan.json).
+Generated 2026-12-20 by `scripts/propose_swaps.py` from [aang-master-of-elements-v3.md](aang-master-of-elements-v3.md) with plan [aang-master-of-elements-v3-plan.json](aang-master-of-elements-v3-plan.json).
 Source: binder cards, and singles up to $10 compared separately. Goldfish: seed 20261216, 2,000 normal games, 500 per stress mode, interaction `hold`. EDHREC: upgraded, optimized pages (2,165 decks).
 
 A swap is kept when the goldfish win turn is not slower (within two standard errors, on the same shuffles) and EDHREC favors the incoming card. The goldfish never casts held removal or protection, so those swaps rest on EDHREC alone. This tool never edits deck files.
 
 ## Is buying worth it?
 
-The package with buying against the binder-only package, on the same shuffles: win turn -0.01 (standard error 0.01, no change), for $0.55 (1 card). Against the current deck: binder only -0.17 turns (standard error 0.02, faster); with buying -0.17 turns (standard error 0.02, faster).
+The package with buying against the binder-only package, on the same shuffles: win turn -0.01 (standard error 0.01, no change), for $0.55 (1 card). Against the current deck: binder only -0.16 turns (standard error 0.02, faster); with buying -0.17 turns (standard error 0.02, faster).
 
 The binder-only package is the default. Buying is worth it only when its line says faster, or when EDHREC's case for a card (often removal or protection, which the goldfish holds) is strong.
 
@@ -33,7 +33,7 @@ The binder-only package is the default. Buying is worth it only when its line sa
 
 ## Before and after
 
-Each package against the current deck. Average win turn change: binder only -0.17 turns (standard error 0.02, faster); with buying -0.17 turns (standard error 0.02, faster).
+Each package against the current deck. Average win turn change: binder only -0.16 turns (standard error 0.02, faster); with buying -0.17 turns (standard error 0.02, faster).
 
 | Metric | Current | Binder only | With buying |
 | --- | --- | --- | --- |
@@ -42,12 +42,13 @@ Each package against the current deck. Average win turn change: binder only -0.1
 | Missing a color, turn 3 | 49% | 39% | 34% |
 | Mana available, turn 4 / turn 6 | 4.3 / 6.2 | 4.4 / 6.4 | 4.4 / 6.4 |
 | Commander cast (median) | 5 | 5 | 5 |
-| Dead cards in hand at turn 6 | 0.58 | 0.48 | 0.44 |
+| Dead cards in hand at turn 6 | 0.58 | 0.48 | 0.43 |
 | Aang transformed online (median, reached) | >12 (41%) | >12 (44%) | >12 (46%) |
-| Appa combo online (median, reached) | >12 (18%) | >12 (20%) | >12 (20%) |
+| Appa combo online (median, reached) | >12 (18%) | >12 (20%) | >12 (21%) |
+| Searing Touch combo online (median, reached) | >12 (0%) | >12 (0%) | >12 (0%) |
 | Ally engine online (median, reached) | 12 (52%) | 12 (57%) | 12 (58%) |
-| Win (median, reached by turn 12) | >12 (46%) | 12 (55%) | 12 (55%) |
-| Average win turn (no win counts as 13) | 12.23 | 12.07 | 12.06 |
+| Win (median, reached by turn 12) | >12 (47%) | 12 (55%) | 12 (55%) |
+| Average win turn (no win counts as 13) | 12.22 | 12.06 | 12.05 |
 | Win, commander removed (median, reached) | >12 (28%) | >12 (34%) | >12 (33%) |
 | Win, wipe (median, reached) | >12 (7%) | >12 (8%) | >12 (9%) |
 | Rules bracket | 4 (0 Game Changers, 1 two-card combos) | 4 (0 Game Changers, 1 two-card combos) | 4 (0 Game Changers, 1 two-card combos) |
@@ -91,23 +92,23 @@ Each swap alone against the current deck, on the same shuffles. Win turn change 
 | Barrels of Blasting Jelly | Waterbender's Restoration | TLE (Box) | +0.00 ± 0.01 | no change |  |
 | Boiling Rock Prison | Agna Qel'a | TLA (Box) | +0.00 ± 0.01 | no change |  |
 | Momo, Friendly Flier | Katara, Bending Prodigy | TLA (Box) | +0.00 ± 0.01 | no change |  |
-| Island | Agna Qel'a | TLA (Box) | +0.01 ± 0.01 | no change |  |
 | Boiling Rock Prison | Secret Tunnel | buy $1.53 | +0.01 ± 0.01 | no change |  |
 | Boiling Rock Prison | Reliquary Tower | buy $3.98 | +0.01 ± 0.01 | no change |  |
+| Island | Agna Qel'a | TLA (Box) | +0.01 ± 0.01 | no change |  |
 | Gran-Gran | Bitter Work | TLA (Box) | +0.01 ± 0.01 | no change |  |
 | Forest | Thriving Heath | Bulk (Chocobo) | +0.01 ± 0.02 | no change |  |
-| Forest | Omashu City | TLA (Box) | +0.02 ± 0.02 | no change |  |
 | Momo, Friendly Flier | Earthshape | Scenes (Binder) | +0.02 ± 0.01 | slower |  |
+| Forest | Omashu City | TLA (Box) | +0.02 ± 0.02 | no change |  |
 | Momo, Friendly Flier | Waterbender's Restoration | TLE (Box) | +0.02 ± 0.01 | slower |  |
-| Wayfarer's Bauble | Bender's Waterskin | TLA (Box) | +0.02 ± 0.02 | no change |  |
 | Plains | Abandoned Air Temple | buy $7.22 | +0.02 ± 0.02 | slower |  |
+| Wayfarer's Bauble | Bender's Waterskin | TLA (Box) | +0.02 ± 0.02 | no change |  |
 | Forest | Secret Tunnel | buy $1.53 | +0.02 ± 0.02 | slower |  |
 | Forest | Reliquary Tower | buy $3.98 | +0.02 ± 0.02 | slower |  |
-| Wayfarer's Bauble | Toph, Hardheaded Teacher | buy $0.96 | +0.02 ± 0.02 | slower |  |
-| Wayfarer's Bauble | Katara, Bending Prodigy | TLA (Box) | +0.03 ± 0.02 | slower |  |
 | The Lion-Turtle | Bender's Waterskin | TLA (Box) | +0.03 ± 0.02 | slower |  |
-| Wayfarer's Bauble | Hakoda, Selfless Commander | buy $0.33 | +0.03 ± 0.02 | slower |  |
+| Wayfarer's Bauble | Toph, Hardheaded Teacher | buy $0.96 | +0.03 ± 0.02 | slower |  |
+| Wayfarer's Bauble | Katara, Bending Prodigy | TLA (Box) | +0.03 ± 0.02 | slower |  |
 | Gran-Gran | The Legend of Kuruk // Avatar Kuruk | buy $2.91 | +0.03 ± 0.02 | slower |  |
+| Wayfarer's Bauble | Hakoda, Selfless Commander | buy $0.33 | +0.03 ± 0.02 | slower |  |
 | Gran-Gran | The Legend of Yangchen // Avatar Yangchen | buy $3.55 | +0.03 ± 0.02 | slower |  |
 | Barrels of Blasting Jelly | The Legend of Yangchen // Avatar Yangchen | buy $3.55 | +0.03 ± 0.01 | slower |  |
 | Return to Nature | The Legend of Yangchen // Avatar Yangchen | buy $3.55 | +0.04 ± 0.01 | slower |  |
@@ -117,13 +118,13 @@ Each swap alone against the current deck, on the same shuffles. Win turn change 
 | The Lion-Turtle | Katara, Bending Prodigy | TLA (Box) | +0.06 ± 0.02 | slower |  |
 | The Lion-Turtle | Toph, Hardheaded Teacher | buy $0.96 | +0.06 ± 0.02 | slower |  |
 | The Lion-Turtle | Hakoda, Selfless Commander | buy $0.33 | +0.06 ± 0.02 | slower |  |
-| Wayfarer's Bauble | The Legend of Yangchen // Avatar Yangchen | buy $3.55 | +0.06 ± 0.02 | slower |  |
-| The Lion-Turtle | Waterbender's Restoration | TLE (Box) | +0.08 ± 0.02 | slower |  |
+| Wayfarer's Bauble | The Legend of Yangchen // Avatar Yangchen | buy $3.55 | +0.07 ± 0.02 | slower |  |
+| The Lion-Turtle | Waterbender's Restoration | TLE (Box) | +0.07 ± 0.02 | slower |  |
 | The Lion-Turtle | The Legend of Yangchen // Avatar Yangchen | buy $3.55 | +0.10 ± 0.02 | slower |  |
 
 ## Cut candidates
 
-Inclusion under 5% and synergy at or below +0.00, or not on EDHREC's page. Cards the plan file protects or names as goal pieces are never cut (7 in this deck).
+Inclusion under 5% and synergy at or below +0.00, or not on EDHREC's page. Cards the plan file protects or names as goal pieces are never cut (8 in this deck).
 
 - The Lion-Turtle: not on EDHREC's page; role Ramp; dead in hand 1%
 - Momo, Friendly Flier: not on EDHREC's page; role none; dead in hand 1%

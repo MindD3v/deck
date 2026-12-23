@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T06:41:02+00:00",
+  "title": "Design System: Deck Evaluation Form",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Newsprint",
+        "canonical": "#f1f0ec",
+        "tonalRamp": [
+          "#292823",
+          "#494636",
+          "#67614c",
+          "#847d61",
+          "#9e977b",
+          "#b3ae98",
+          "#d4d1c4",
+          "#f3f3f1"
+        ]
+      },
+      "paper-shade": {
+        "role": "neutral",
+        "displayName": "Newsprint Shade",
+        "canonical": "#e7e5df",
+        "tonalRamp": [
+          "#292823",
+          "#494437",
+          "#66604c",
+          "#837b62",
+          "#9d947c",
+          "#b2ac99",
+          "#d3d0c5",
+          "#f3f3f1"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#121212",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#8c8c8c",
+          "#a6a6a6",
+          "#cccccc",
+          "#f2f2f2"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#4f4d48",
+        "tonalRamp": [
+          "#272725",
+          "#43413d",
+          "#5d5b55",
+          "#78756d",
+          "#928f87",
+          "#aaa8a2",
+          "#cecdca",
+          "#f3f2f2"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Faint Ink",
+        "canonical": "#74716a",
+        "tonalRamp": [
+          "#272725",
+          "#43413d",
+          "#5d5b55",
+          "#78756e",
+          "#918e87",
+          "#aaa7a2",
+          "#cecdca",
+          "#f3f2f2"
+        ]
+      },
+      "dot-rule": {
+        "role": "neutral",
+        "displayName": "Dot Rule",
+        "canonical": "#9b988f",
+        "tonalRamp": [
+          "#272725",
+          "#43423c",
+          "#5e5c54",
+          "#79766c",
+          "#938f86",
+          "#aba8a1",
+          "#cfcdc9",
+          "#f3f2f2"
+        ]
+      },
+      "rail-red": {
+        "role": "primary",
+        "displayName": "Rail Red",
+        "canonical": "#c8312b",
+        "tonalRamp": [
+          "#341a19",
+          "#691a17",
+          "#932420",
+          "#bd2e29",
+          "#d64842",
+          "#df706c",
+          "#edaeab",
+          "#f7eeee"
+        ]
+      },
+      "post-red": {
+        "role": "tertiary",
+        "displayName": "Post Red",
+        "canonical": "#d3302b",
+        "tonalRamp": [
+          "#341918",
+          "#6a1816",
+          "#94221e",
+          "#bf2b27",
+          "#d84540",
+          "#e16e6b",
+          "#eeacaa",
+          "#f7eeee"
+        ]
+      },
+      "post-white": {
+        "role": "tertiary",
+        "displayName": "Post White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#8c8c8c",
+          "#a6a6a6",
+          "#cccccc",
+          "#f2f2f2"
+        ]
+      },
+      "post-blue": {
+        "role": "tertiary",
+        "displayName": "Post Blue",
+        "canonical": "#1f5fae",
+        "tonalRamp": [
+          "#182535",
+          "#133b6c",
+          "#1b5398",
+          "#236ac3",
+          "#3c84dc",
+          "#679fe4",
+          "#a8c8f0",
+          "#edf2f7"
+        ]
+      },
+      "post-yellow": {
+        "role": "tertiary",
+        "displayName": "Post Yellow",
+        "canonical": "#e9c43b",
+        "tonalRamp": [
+          "#373015",
+          "#735d0d",
+          "#a08212",
+          "#cea717",
+          "#e8c131",
+          "#edcf5f",
+          "#f5e3a3",
+          "#f8f5ed"
+        ]
+      },
+      "post-green": {
+        "role": "tertiary",
+        "displayName": "Post Green",
+        "canonical": "#2e7d46",
+        "tonalRamp": [
+          "#1d3022",
+          "#225d34",
+          "#308249",
+          "#3ea85e",
+          "#57c177",
+          "#7dcf96",
+          "#b4e4c3",
+          "#eff5f1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "masthead": {
+        "displayName": "Masthead",
+        "purpose": "Page title, once, over the 6px rule."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "The single headline number in the glance column."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section openers and saddle-cloth numerals."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Entry names."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "Glance and split-column heads over a 3px rule."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading prose at 68ch."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Keys, hints and fact descriptions in Soft Ink."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Every table cell, tabular figures."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Section strip links and condensed inline labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Table column heads and the copy button."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ink-edge",
+        "value": "inset 0 0 0 1.5px #121212",
+        "purpose": "Drawn ink edge on the white saddle cloth and swap boxes; a border, not elevation."
+      },
+      {
+        "name": "dot-edge",
+        "value": "inset 0 0 0 1.5px #9b988f",
+        "purpose": "Empty pick marker."
+      }
+    ],
+    "motion": [
+      {
+        "name": "fill-swap",
+        "value": "160ms ease-out",
+        "purpose": "Copy button background and color on hover."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px)",
+        "purpose": "Copy button active state."
+      },
+      {
+        "name": "scroll",
+        "value": "smooth",
+        "purpose": "Anchor scrolling when reduced motion is not requested; all transitions off under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "1000px"
+      }
+    ],
+    "rules": [
+      {
+        "name": "masthead",
+        "value": "6px solid #121212"
+      },
+      {
+        "name": "opener",
+        "value": "3px solid #121212"
+      },
+      {
+        "name": "entry",
+        "value": "2px solid #121212"
+      },
+      {
+        "name": "column-head",
+        "value": "1.5px solid #121212"
+      },
+      {
+        "name": "row",
+        "value": "1px dotted #9b988f"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Saddle Cloth",
+      "kind": "custom",
+      "refersTo": "saddle-cloth",
+      "description": "Numbered post-position square that opens each entry, colored in gate order.",
+      "html": "<div class=\"ds-cloths\"><span class=\"ds-cloth ds-p1\">1</span><span class=\"ds-cloth ds-p2\">2</span><span class=\"ds-cloth ds-p3\">3</span><span class=\"ds-cloth ds-p4\">4</span><span class=\"ds-cloth ds-p5\">5</span></div>",
+      "css": ":host{--paper:#f1f0ec;--paper-2:#e7e5df;--ink:#121212;--ink-2:#4f4d48;--ink-3:#74716a;--dots:#9b988f;--rail:#c8312b;--data:'Barlow Condensed','Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;} .ds-cloths{display:flex;gap:8px;background:var(--paper);padding:12px;} .ds-cloth{width:52px;height:52px;display:grid;place-items:center;font:800 32px/1 var(--data);color:#fff;} .ds-p1{background:#d3302b;} .ds-p2{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);} .ds-p3{background:#1f5fae;} .ds-p4{background:#e9c43b;color:var(--ink);} .ds-p5{background:#2e7d46;}"
+    },
+    {
+      "name": "Entry Head",
+      "kind": "custom",
+      "refersTo": "saddle-cloth",
+      "description": "Saddle cloth, entry name with commander, and the verdict call at right on a 2px ink rule.",
+      "html": "<header class=\"ds-entry\"><span class=\"ds-cloth\">1</span><div class=\"ds-who\"><h3>Iroh v4</h3><span>Iroh, Grand Lotus</span></div><div class=\"ds-call\"><b>Buy the 3 cards</b><span>Faster than binder only (0.27 turns), for $14.01</span></div></header>",
+      "css": ":host{--paper:#f1f0ec;--paper-2:#e7e5df;--ink:#121212;--ink-2:#4f4d48;--ink-3:#74716a;--dots:#9b988f;--rail:#c8312b;--data:'Barlow Condensed','Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;} .ds-entry{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;border-top:2px solid var(--ink);padding:10px 0;background:var(--paper);color:var(--ink);} .ds-cloth{width:52px;height:52px;display:grid;place-items:center;font:800 32px/1 var(--data);color:#fff;background:#d3302b;} .ds-who{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;} .ds-who h3{margin:0;font:800 25px/1.05 var(--data);text-transform:uppercase;} .ds-who span{font:500 15px var(--data);color:var(--ink-2);} .ds-call{text-align:right;display:flex;flex-direction:column;align-items:flex-end;} .ds-call b{font:800 17px/1.1 var(--data);text-transform:uppercase;letter-spacing:.02em;} .ds-call span{font:500 14px var(--data);color:var(--ink-2);}"
+    },
+    {
+      "name": "Run Line Table",
+      "kind": "custom",
+      "refersTo": "run-line",
+      "description": "Package rows for one entry; the picked line is filled and set in 800.",
+      "html": "<table class=\"ds-runs\"><thead><tr><th>Package</th><th class=\"ds-n\">Avg win turn</th><th class=\"ds-n\">Turns saved</th><th class=\"ds-n\">Won by T12</th></tr></thead><tbody><tr><th><span class=\"ds-mark\"></span>Current</th><td class=\"ds-n\">11.49</td><td class=\"ds-n ds-gain\"></td><td class=\"ds-n\">49%</td></tr><tr><th><span class=\"ds-mark\"></span>Binder only</th><td class=\"ds-n\">10.70</td><td class=\"ds-n ds-gain\">0.79</td><td class=\"ds-n\">67%</td></tr><tr class=\"ds-pick\"><th><span class=\"ds-mark\"></span>With buying</th><td class=\"ds-n\">10.43</td><td class=\"ds-n ds-gain\">1.06</td><td class=\"ds-n\">75%</td></tr></tbody></table>",
+      "css": ":host{--paper:#f1f0ec;--paper-2:#e7e5df;--ink:#121212;--ink-2:#4f4d48;--ink-3:#74716a;--dots:#9b988f;--rail:#c8312b;--data:'Barlow Condensed','Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;} .ds-runs{border-collapse:collapse;width:100%;font:500 16px/1.3 var(--data);font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink);} .ds-runs th,.ds-runs td{padding:4px 12px 4px 0;text-align:left;} .ds-runs thead th{font:700 12px var(--data);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);border-bottom:1.5px solid var(--ink);padding-top:8px;} .ds-runs tbody th,.ds-runs tbody td{border-bottom:1px dotted var(--dots);} .ds-runs tbody th{font-weight:700;text-transform:uppercase;} .ds-n{text-align:right!important;} .ds-gain{color:var(--ink-2);} .ds-mark{display:inline-block;width:9px;height:9px;margin-right:8px;box-shadow:inset 0 0 0 1.5px var(--dots);} .ds-pick th,.ds-pick td{font-weight:800;color:var(--ink);} .ds-pick .ds-mark{background:var(--ink);box-shadow:none;}"
+    },
+    {
+      "name": "Section Opener",
+      "kind": "custom",
+      "description": "Race-header section opener: heading left, descriptor right, on a 3px rule.",
+      "html": "<div class=\"ds-opener\"><h2>Verdicts</h2><span>Current · binder only · with buying</span></div>",
+      "css": ":host{--paper:#f1f0ec;--paper-2:#e7e5df;--ink:#121212;--ink-2:#4f4d48;--ink-3:#74716a;--dots:#9b988f;--rail:#c8312b;--data:'Barlow Condensed','Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;} .ds-opener{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-bottom:3px solid var(--ink);padding-bottom:4px;background:var(--paper);color:var(--ink);} .ds-opener h2{margin:0;font:800 30px/1 var(--data);text-transform:uppercase;letter-spacing:-.005em;} .ds-opener span{font:600 15px var(--data);text-transform:uppercase;letter-spacing:.03em;color:var(--ink-2);}"
+    },
+    {
+      "name": "Section Strip",
+      "kind": "nav",
+      "refersTo": "section-strip",
+      "description": "Sticky section links; the live section is underlined in Rail Red.",
+      "html": "<nav class=\"ds-strip\"><a href=\"#\" class=\"ds-on\">Verdicts</a><a href=\"#\">Entries</a><a href=\"#\">How it was run</a><a href=\"#\">Timeline</a></nav>",
+      "css": ":host{--paper:#f1f0ec;--paper-2:#e7e5df;--ink:#121212;--ink-2:#4f4d48;--ink-3:#74716a;--dots:#9b988f;--rail:#c8312b;--data:'Barlow Condensed','Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;} .ds-strip{display:flex;gap:28px;background:var(--paper);border-bottom:1.5px solid var(--ink);padding:0 12px;} .ds-strip a{display:block;padding:9px 0 7px;font:700 14px/1 var(--data);text-transform:uppercase;letter-spacing:.05em;text-decoration:none;color:var(--ink);border-bottom:3px solid transparent;} .ds-strip a:hover{border-bottom-color:var(--dots);} .ds-strip a.ds-on{border-bottom-color:var(--rail);} .ds-strip a:focus-visible{outline:2px solid var(--rail);outline-offset:2px;}"
+    },
+    {
+      "name": "Glance Facts",
+      "kind": "custom",
+      "description": "Headline figure and a definition list of large figures on dotted rules.",
+      "html": "<div class=\"ds-glance\"><p class=\"ds-big\">67 <span>→</span> 74</p><dl class=\"ds-facts\"><div><dt>29</dt><dd>free swaps, every card already in a binder</dd></div><div><dt>$33.18</dt><dd>to buy where it pays</dd></div></dl></div>",
+      "css": ":host{--paper:#f1f0ec;--paper-2:#e7e5df;--ink:#121212;--ink-2:#4f4d48;--ink-3:#74716a;--dots:#9b988f;--rail:#c8312b;--data:'Barlow Condensed','Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;} .ds-glance{background:var(--paper);color:var(--ink);border-left:1.5px solid var(--ink);padding-left:28px;max-width:340px;} .ds-big{font:800 66px/1 var(--data);margin:6px 0 12px;font-variant-numeric:tabular-nums;} .ds-big span{font-weight:600;color:var(--ink-3);} .ds-facts{margin:0;} .ds-facts div{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:8px 0;border-top:1px dotted var(--dots);} .ds-facts dt{font:800 22px/1.1 var(--data);font-variant-numeric:tabular-nums;} .ds-facts dd{margin:0;font:400 14px/1.4 var(--read);color:var(--ink-2);}"
+    },
+    {
+      "name": "Swap Boxes",
+      "kind": "chip",
+      "description": "Square package membership boxes in the swap table, filled when included.",
+      "html": "<div class=\"ds-boxes\"><span class=\"ds-box ds-on\"></span><span class=\"ds-box\"></span></div>",
+      "css": ":host{--paper:#f1f0ec;--paper-2:#e7e5df;--ink:#121212;--ink-2:#4f4d48;--ink-3:#74716a;--dots:#9b988f;--rail:#c8312b;--data:'Barlow Condensed','Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;} .ds-boxes{display:flex;gap:24px;background:var(--paper);padding:12px;} .ds-box{display:inline-block;width:13px;height:13px;box-shadow:inset 0 0 0 1.5px var(--ink);} .ds-box.ds-on{background:var(--ink);}"
+    },
+    {
+      "name": "Copy Button",
+      "kind": "button",
+      "refersTo": "button-copy",
+      "description": "The only button: outlined in ink, fills ink on hover.",
+      "html": "<button type=\"button\" class=\"ds-copy\">Copy 100 cards</button>",
+      "css": ":host{--paper:#f1f0ec;--paper-2:#e7e5df;--ink:#121212;--ink-2:#4f4d48;--ink-3:#74716a;--dots:#9b988f;--rail:#c8312b;--data:'Barlow Condensed','Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;} .ds-copy{font:700 13px var(--data);text-transform:uppercase;letter-spacing:.05em;background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:5px 10px;cursor:pointer;transition:background 160ms ease-out,color 160ms ease-out;} .ds-copy:hover{background:var(--ink);color:var(--paper);} .ds-copy:active{transform:translateY(1px);} .ds-copy:focus-visible{outline:2px solid var(--rail);outline-offset:2px;}"
+    },
+    {
+      "name": "Import List",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "Collapsible import list between dotted rules, opening to a shaded block.",
+      "html": "<details class=\"ds-import\" open><summary>Import list, binder only</summary><pre>1 Iroh, Grand Lotus\n1 Sol Ring\n1 Arcane Signet</pre></details>",
+      "css": ":host{--paper:#f1f0ec;--paper-2:#e7e5df;--ink:#121212;--ink-2:#4f4d48;--ink-3:#74716a;--dots:#9b988f;--rail:#c8312b;--data:'Barlow Condensed','Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;} .ds-import{background:var(--paper);color:var(--ink);border-top:1px dotted var(--dots);border-bottom:1px dotted var(--dots);padding:8px 0;} .ds-import summary{cursor:pointer;font:700 16px var(--data);text-transform:uppercase;letter-spacing:.03em;} .ds-import summary:hover{color:var(--rail);} .ds-import summary:focus-visible{outline:2px solid var(--rail);outline-offset:2px;} .ds-import pre{margin:8px 0 0;max-height:300px;overflow:auto;background:var(--paper-2);padding:10px 14px;font:500 15px/1.4 var(--data);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Past-Performance Page",
+    "overview": "Each deck is a numbered entry on a racing form, and its packages (current, binder only, with buying) are its run lines. The page reads like newsprint set by a handicapper: gray-white paper, black ink, heavy horizontal rules, and dense condensed columns of tabular figures that a practiced eye scans down rather than across. A verdict sits at the right of every entry head, the way a form prints its pick.\n\nThe world is grounded, not decorative. Structure comes from rules of different weights, never from boxes, cards or fills. Color is rationed: it lives only in the saddle-cloth number squares (post-position red, white, blue, yellow, green) and in one red rail rule that marks the live section and focus. Everything else is ink on paper. The page refuses the analytics-dashboard default: no stat tiles, no bar charts, no gradient badges, no rounded cards.\n\nTwo voices share the page. Barlow Condensed sets every number, label, heading and the masthead, always uppercase where it labels and always tabular where it counts. Source Serif 4 carries the reading prose, the keys and the notes, so explanation never looks like data.",
+    "keyCharacteristics": [
+      "Newsprint paper and black ink, with color only in saddle cloths and the red rail.",
+      "A rule hierarchy (6px, 3px, 2px, 1.5px, 1px dotted) does all the structuring.",
+      "Condensed uppercase labels and tabular figures in tight columns.",
+      "Serif prose for anything meant to be read as sentences.",
+      "Square corners everywhere; no shadows that lift anything off the page."
+    ],
+    "rules": [
+      {
+        "name": "The Saddle Cloth Rule",
+        "body": "Post-position colors appear only inside the numbered entry squares, in gate order. They never tint a table, a row, a chart or a verdict.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Red Rule",
+        "body": "Rail Red marks where you are (active section, hover, focus) and nothing else. If red appears on a number, it is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Numbers, labels and headings are Barlow Condensed; sentences are Source Serif 4. A number set in serif or a paragraph set in condensed breaks the page.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every column of figures uses tabular numerals and right alignment, so decimals line up down a run line.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rule Weight Rule",
+        "body": "Hierarchy is carried by rule weight: 6px closes the page (masthead and footer), 3px opens a section or a subhead, 2px opens an entry, 1.5px sits under column heads and the strip, 1px dotted separates rows. Never add a box or a drop shadow to separate content.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do separate content with rules of the established weights (6px, 3px, 2px, 1.5px, 1px dotted) on Newsprint (#f1f0ec).",
+      "Do set every figure in Barlow Condensed with tabular numerals, right aligned.",
+      "Do set prose, keys and notes in Source Serif 4, with prose held to 68ch.",
+      "Do mark the chosen package with the filled ink pick marker and an 800-weight row.",
+      "Do keep Rail Red (#c8312b) for the active strip link, hover underlines and the 2px focus outline.",
+      "Do number entries with saddle cloths in gate order and keep them square."
+    ],
+    "donts": [
+      "Don't use stat tiles, bar charts, cards or tinted panels; this is a form, not a dashboard.",
+      "Don't put post-position colors anywhere but the saddle cloths.",
+      "Don't round any corner or add a drop shadow.",
+      "Don't set numbers in the serif or paragraphs in the condensed face.",
+      "Don't use Faint Ink (#74716a) for small text; it is for large figures only.",
+      "Don't add a second accent color; red is the only hue outside the saddle cloths."
+    ]
+  }
+}

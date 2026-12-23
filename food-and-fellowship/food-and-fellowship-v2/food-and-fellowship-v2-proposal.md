@@ -7,7 +7,7 @@ A swap is kept when the goldfish win turn is not slower (within two standard err
 
 ## Is buying worth it?
 
-The package with buying against the binder-only package, on the same shuffles: win turn -0.01 (standard error 0.01, no change), for $6.66 (1 card). Against the current deck: binder only -0.16 turns (standard error 0.02, faster); with buying -0.17 turns (standard error 0.01, faster).
+The package with buying against the binder-only package, on the same shuffles: win turn -0.01 (standard error 0.01, no change), for $9.42 (1 card). Against the current deck: binder only -0.10 turns (standard error 0.01, faster); with buying -0.11 turns (standard error 0.01, faster).
 
 The binder-only package is the default. Buying is worth it only when its line says faster, or when EDHREC's case for a card (often removal or protection, which the goldfish holds) is strong.
 
@@ -15,50 +15,50 @@ The binder-only package is the default. Buying is worth it only when its line sa
 
 | Out | In | Source | Why |
 | --- | --- | --- | --- |
-| Sidequest: Catch a Fish // Cooking Campsite | Avacyn's Pilgrim | Cactuar Binder | Ramp. Win turn -0.08 (faster), mana by turn 4 +0.1, dead in hand 0% → 0%. In: EDHREC 15%, synergy +0.00. Out: not on EDHREC's page. Bracket unchanged. |
-| Nature's Claim | Prize Pig | Food and fellowship deck | Moves a slot from Targeted removal (7, EDHREC average 6) to Ramp (15, EDHREC average 20). Win turn -0.04 (faster), mana by turn 4 +0.1, dead in hand 0% → 0%. In: EDHREC 54%, synergy +0.45. Out: not on EDHREC's page. Bracket unchanged. |
-| Scavenging Ooze | Night's Whisper | Food and fellowship deck | Moves a slot from no role to Card draw (9, EDHREC average 10). Win turn -0.02 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 36%, synergy +0.23. Out: not on EDHREC's page. Bracket unchanged. |
+| Sidequest: Catch a Fish // Cooking Campsite | Prize Pig | The Hobbit Bulk (Avatar white box) | Ramp. Win turn -0.06 (faster), mana by turn 4 +0.1, dead in hand 0% → 0%. In: EDHREC 54%, synergy +0.45. Out: not on EDHREC's page. Bracket unchanged. |
+| Read the Bones | Night's Whisper | The Hobbit Bulk (Avatar white box) | Card draw. Win turn -0.02 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 36%, synergy +0.23. Out: not on EDHREC's page. Bracket unchanged. |
 | Witch of the Moors | Samwise the Stouthearted | Bulk (Chocobo) | Recursion. Win turn -0.01 (faster), mana by turn 4 +0.0, dead in hand 4% → 0%. In: EDHREC 14%, synergy +0.13. Out: not on EDHREC's page. Bracket unchanged. |
+| Prismatic Ending | Bilbo, Fellow Conspirator | Scenes (Binder) | Moves a slot from Targeted removal (7, EDHREC average 6) to Ramp (15, EDHREC average 20). Win turn -0.01 (no change), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 60%, synergy +0.51. Out: not on EDHREC's page. Bracket unchanged. |
 | Swamp | Scoured Barrens | Bulk (Chocobo) | Land: replaces one Swamp. Win turn -0.00 (no change), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 30%, synergy +0.18. Out: basic land. Bracket unchanged. |
 
 ## Swaps with buying
 
 | Out | In | Source | Why |
 | --- | --- | --- | --- |
-| Sidequest: Catch a Fish // Cooking Campsite | Avacyn's Pilgrim | Cactuar Binder | Ramp. Win turn -0.08 (faster), mana by turn 4 +0.1, dead in hand 0% → 0%. In: EDHREC 15%, synergy +0.00. Out: not on EDHREC's page. Bracket unchanged. |
-| Nature's Claim | Prize Pig | Food and fellowship deck | Moves a slot from Targeted removal (7, EDHREC average 6) to Ramp (15, EDHREC average 20). Win turn -0.04 (faster), mana by turn 4 +0.1, dead in hand 0% → 0%. In: EDHREC 54%, synergy +0.45. Out: not on EDHREC's page. Bracket unchanged. |
-| Scavenging Ooze | Night's Whisper | Food and fellowship deck | Moves a slot from no role to Card draw (9, EDHREC average 10). Win turn -0.02 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 36%, synergy +0.23. Out: not on EDHREC's page. Bracket unchanged. |
+| Sidequest: Catch a Fish // Cooking Campsite | Prize Pig | The Hobbit Bulk (Avatar white box) | Ramp. Win turn -0.06 (faster), mana by turn 4 +0.1, dead in hand 0% → 0%. In: EDHREC 54%, synergy +0.45. Out: not on EDHREC's page. Bracket unchanged. |
+| Read the Bones | Night's Whisper | The Hobbit Bulk (Avatar white box) | Card draw. Win turn -0.02 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 36%, synergy +0.23. Out: not on EDHREC's page. Bracket unchanged. |
 | Witch of the Moors | Samwise the Stouthearted | Bulk (Chocobo) | Recursion. Win turn -0.01 (faster), mana by turn 4 +0.0, dead in hand 4% → 0%. In: EDHREC 14%, synergy +0.13. Out: not on EDHREC's page. Bracket unchanged. |
-| Prismatic Ending | Bilbo, Fellow Conspirator | buy $6.66 | Moves a slot from Targeted removal (7, EDHREC average 6) to Ramp (15, EDHREC average 20). Win turn -0.01 (no change), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 60%, synergy +0.51. Out: not on EDHREC's page. Bracket unchanged. Against the best binder card for this slot (Go for the Throat): -0.01 (no change). |
+| Nature's Claim | Lotho, Corrupt Shirriff | buy $9.42 | Moves a slot from Targeted removal (7, EDHREC average 6) to Ramp (15, EDHREC average 20). Win turn -0.01 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 54%, synergy +0.45. Out: not on EDHREC's page. Bracket unchanged. |
+| Prismatic Ending | Bilbo, Fellow Conspirator | Scenes (Binder) | Moves a slot from Targeted removal (7, EDHREC average 6) to Ramp (15, EDHREC average 20). Win turn -0.01 (no change), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 60%, synergy +0.51. Out: not on EDHREC's page. Bracket unchanged. |
 
 ## Before and after
 
-Each package against the current deck. Average win turn change: binder only -0.16 turns (standard error 0.02, faster); with buying -0.17 turns (standard error 0.01, faster).
+Each package against the current deck. Average win turn change: binder only -0.10 turns (standard error 0.01, faster); with buying -0.11 turns (standard error 0.01, faster).
 
 | Metric | Current | Binder only | With buying |
 | --- | --- | --- | --- |
 | Opening 7 is a keep | 79% | 80% | 80% |
-| Land drop hit on turn 4 | 75% | 75% | 76% |
-| Missing a color, turn 3 | 14% | 11% | 12% |
-| Mana available, turn 4 / turn 6 | 4.2 / 5.8 | 4.4 / 6.1 | 4.4 / 6.1 |
+| Land drop hit on turn 4 | 75% | 75% | 75% |
+| Missing a color, turn 3 | 14% | 12% | 13% |
+| Mana available, turn 4 / turn 6 | 4.2 / 5.8 | 4.3 / 5.9 | 4.3 / 6.0 |
 | Commander cast (median) | 4 | 4 | 4 |
-| Dead cards in hand at turn 6 | 0.27 | 0.18 | 0.19 |
-| Exquisite Blood combo online (median, reached) | >12 (8%) | >12 (9%) | >12 (9%) |
-| Food engine online (median, reached) | 7 (76%) | 7 (78%) | 7 (78%) |
-| Drain engine online (median, reached) | 8 (75%) | 8 (76%) | 8 (76%) |
-| Win (median, reached by turn 12) | 11 (72%) | 11 (76%) | 11 (76%) |
-| Average win turn (no win counts as 13) | 11.32 | 11.16 | 11.15 |
-| Win, commander removed (median, reached) | 12 (64%) | 12 (67%) | 12 (67%) |
-| Win, wipe (median, reached) | >12 (11%) | >12 (12%) | >12 (14%) |
+| Dead cards in hand at turn 6 | 0.27 | 0.21 | 0.22 |
+| Exquisite Blood combo online (median, reached) | >12 (8%) | >12 (8%) | >12 (9%) |
+| Food engine online (median, reached) | 7 (76%) | 7 (76%) | 7 (76%) |
+| Drain engine online (median, reached) | 8 (75%) | 8 (75%) | 8 (74%) |
+| Win (median, reached by turn 12) | 11 (72%) | 11 (74%) | 11 (75%) |
+| Average win turn (no win counts as 13) | 11.32 | 11.22 | 11.21 |
+| Win, commander removed (median, reached) | 12 (64%) | 12 (66%) | 12 (67%) |
+| Win, wipe (median, reached) | >12 (11%) | >12 (10%) | >12 (11%) |
 | Rules bracket | 4 (0 Game Changers, 1 two-card combos) | 4 (0 Game Changers, 1 two-card combos) | 4 (0 Game Changers, 1 two-card combos) |
-| Cost | $0 | $0.00 | $6.66 |
+| Cost | $0 | $0.00 | $9.42 |
 
 **Roles** (EDHREC average in parentheses):
 
 | Role | Current | Binder only | With buying |
 | --- | --- | --- | --- |
 | Ramp (20) | 15 | 16 | 17 |
-| Card draw (10) | 9 | 10 | 10 |
+| Card draw (10) | 9 | 9 | 9 |
 | Targeted removal (6) | 7 | 6 | 5 |
 | Board wipes (4) | 2 | 2 | 2 |
 | Recursion (4) | 3 | 3 | 3 |
@@ -69,72 +69,72 @@ Each swap alone against the current deck, on the same shuffles. Win turn change 
 
 | Out | In | Source | Win turn change | Result | Chosen |
 | --- | --- | --- | --- | --- | --- |
-| Sidequest: Catch a Fish // Cooking Campsite | Avacyn's Pilgrim | Cactuar Binder | -0.08 ± 0.02 | faster | binder only, with buying |
-| Sidequest: Catch a Fish // Cooking Campsite | Prize Pig | Food and fellowship deck | -0.06 ± 0.02 | faster |  |
+| Sidequest: Catch a Fish // Cooking Campsite | Prize Pig | The Hobbit Bulk (Avatar white box) | -0.06 ± 0.02 | faster | binder only, with buying |
 | Sidequest: Catch a Fish // Cooking Campsite | Elanor Gardner | buy $3.14 | -0.05 ± 0.02 | faster |  |
-| Sidequest: Catch a Fish // Cooking Campsite | Commander's Sphere | Food and fellowship deck | -0.04 ± 0.01 | faster |  |
 | Sidequest: Catch a Fish // Cooking Campsite | Lotho, Corrupt Shirriff | buy $9.42 | -0.04 ± 0.01 | faster |  |
-| Nature's Claim | Prize Pig | Food and fellowship deck | -0.04 ± 0.02 | faster | binder only, with buying |
-| Prismatic Ending | Prize Pig | Food and fellowship deck | -0.03 ± 0.02 | faster |  |
-| Defile | Prize Pig | Food and fellowship deck | -0.03 ± 0.01 | faster |  |
-| Scavenging Ooze | Night's Whisper | Food and fellowship deck | -0.02 ± 0.02 | faster | binder only, with buying |
-| Sidequest: Catch a Fish // Cooking Campsite | Bilbo, Fellow Conspirator | buy $6.66 | -0.02 ± 0.01 | faster |  |
-| Read the Bones | Night's Whisper | Food and fellowship deck | -0.02 ± 0.01 | faster |  |
+| Nature's Claim | Prize Pig | The Hobbit Bulk (Avatar white box) | -0.04 ± 0.02 | faster |  |
+| Prismatic Ending | Prize Pig | The Hobbit Bulk (Avatar white box) | -0.03 ± 0.02 | faster |  |
+| Sidequest: Catch a Fish // Cooking Campsite | Many Partings | buy $0.28 | -0.03 ± 0.02 | faster |  |
+| Sidequest: Catch a Fish // Cooking Campsite | Bag End Banquet | Scenes (Binder) | -0.03 ± 0.01 | faster |  |
+| Defile | Prize Pig | The Hobbit Bulk (Avatar white box) | -0.03 ± 0.01 | faster |  |
+| Sidequest: Catch a Fish // Cooking Campsite | Bilbo, Fellow Conspirator | Scenes (Binder) | -0.02 ± 0.01 | faster |  |
+| Read the Bones | Night's Whisper | The Hobbit Bulk (Avatar white box) | -0.02 ± 0.01 | faster | binder only, with buying |
 | Witch of the Moors | Samwise the Stouthearted | Bulk (Chocobo) | -0.01 ± 0.01 | faster | binder only, with buying |
-| Scavenging Ooze | Prize Pig | Food and fellowship deck | -0.01 ± 0.01 | no change |  |
-| Prismatic Ending | Bilbo, Fellow Conspirator | buy $6.66 | -0.01 ± 0.01 | no change | with buying |
+| Nature's Claim | Lotho, Corrupt Shirriff | buy $9.42 | -0.01 ± 0.01 | faster | with buying |
+| Prismatic Ending | Lotho, Corrupt Shirriff | buy $9.42 | -0.01 ± 0.01 | no change |  |
+| Scavenging Ooze | Prize Pig | The Hobbit Bulk (Avatar white box) | -0.01 ± 0.01 | no change |  |
+| Prismatic Ending | Bilbo, Fellow Conspirator | Scenes (Binder) | -0.01 ± 0.01 | no change | binder only, with buying |
+| Defile | Lotho, Corrupt Shirriff | buy $9.42 | -0.01 ± 0.01 | no change |  |
 | Swamp | Scoured Barrens | Bulk (Chocobo) | -0.00 ± 0.01 | no change | binder only |
 | Forest | Bountiful Promenade | buy $4.86 | -0.00 ± 0.01 | no change |  |
 | Forest | Horizon Canopy | buy $4.79 | -0.00 ± 0.01 | no change |  |
-| Defile | Go for the Throat | Food and fellowship deck | +0.00 ± 0.00 | no change |  |
 | Defile | The Battle of Bywater | buy $2.15 | +0.00 ± 0.00 | no change |  |
-| Nature's Claim | Go for the Throat | Food and fellowship deck | +0.00 ± 0.00 | no change |  |
 | Nature's Claim | The Battle of Bywater | buy $2.15 | +0.00 ± 0.00 | no change |  |
-| Prismatic Ending | Go for the Throat | Food and fellowship deck | +0.00 ± 0.00 | no change |  |
 | Prismatic Ending | The Battle of Bywater | buy $2.15 | +0.00 ± 0.00 | no change |  |
-| Thought Vessel | Avacyn's Pilgrim | Cactuar Binder | +0.00 ± 0.02 | no change |  |
-| Defile | Bilbo, Fellow Conspirator | buy $6.66 | +0.00 ± 0.01 | no change |  |
+| Defile | Bilbo, Fellow Conspirator | Scenes (Binder) | +0.00 ± 0.01 | no change |  |
 | Forest | Llanowar Wastes | buy $0.98 | +0.00 ± 0.01 | no change |  |
 | Forest | Undergrowth Stadium | buy $5.08 | +0.00 ± 0.01 | no change |  |
-| Nature's Claim | Bilbo, Fellow Conspirator | buy $6.66 | +0.00 ± 0.01 | no change |  |
-| Forest | Hobbit Hole | The Hobbit Bulk (Avatar box) | +0.00 ± 0.03 | no change |  |
+| Nature's Claim | Bilbo, Fellow Conspirator | Scenes (Binder) | +0.00 ± 0.01 | no change |  |
+| Scavenging Ooze | Lotho, Corrupt Shirriff | buy $9.42 | +0.00 ± 0.01 | no change |  |
+| Forest | Hobbit Hole | Bulk (Avatar red box) | +0.00 ± 0.03 | no change |  |
 | Read the Bones | The Sackville-Bagginses | buy $1.11 | +0.01 ± 0.01 | no change |  |
-| Read the Bones | Commander's Sphere | Food and fellowship deck | +0.01 ± 0.02 | no change |  |
-| Tireless Tracker | Night's Whisper | Food and fellowship deck | +0.01 ± 0.02 | no change |  |
+| Read the Bones | Commander's Sphere | The Hobbit Bulk (Avatar white box) | +0.01 ± 0.02 | no change |  |
+| Tireless Tracker | Night's Whisper | The Hobbit Bulk (Avatar white box) | +0.01 ± 0.02 | no change |  |
 | Witch of the Moors | Dusk // Dawn | buy $0.34 | +0.01 ± 0.01 | slower |  |
-| Forest | Graypelt Refuge | Food and fellowship deck | +0.01 ± 0.01 | slower |  |
-| Defile | Revive the Shire | Food and fellowship deck | +0.01 ± 0.01 | slower |  |
-| Prismatic Ending | Revive the Shire | Food and fellowship deck | +0.01 ± 0.01 | slower |  |
+| Forest | Graypelt Refuge | Bulk (Avatar red box) | +0.01 ± 0.01 | slower |  |
+| Defile | Revive the Shire | The Hobbit Bulk (Avatar white box) | +0.01 ± 0.01 | slower |  |
+| Prismatic Ending | Revive the Shire | The Hobbit Bulk (Avatar white box) | +0.01 ± 0.01 | slower |  |
 | Prismatic Ending | Call of the Ring | buy $3.63 | +0.01 ± 0.01 | slower |  |
 | Defile | Call of the Ring | buy $3.63 | +0.02 ± 0.01 | slower |  |
 | Nature's Claim | Call of the Ring | buy $3.63 | +0.02 ± 0.01 | slower |  |
 | Scavenging Ooze | The Battle of Bywater | buy $2.15 | +0.02 ± 0.01 | slower |  |
-| Nature's Claim | Revive the Shire | Food and fellowship deck | +0.02 ± 0.01 | slower |  |
-| Forest | Rogue's Passage | Food and fellowship deck | +0.02 ± 0.01 | slower |  |
-| Forest | Access Tunnel | Food and fellowship deck | +0.02 ± 0.01 | slower |  |
+| Nature's Claim | Revive the Shire | The Hobbit Bulk (Avatar white box) | +0.02 ± 0.01 | slower |  |
+| Forest | Rogue's Passage | Bulk (Avatar red box) | +0.02 ± 0.01 | slower |  |
+| Forest | Access Tunnel | Bulk (Avatar red box) | +0.02 ± 0.01 | slower |  |
 | Plains | Minas Tirith | buy $6.68 | +0.02 ± 0.01 | slower |  |
-| Blossoming Bogbeast | Night's Whisper | Food and fellowship deck | +0.02 ± 0.02 | slower |  |
+| Thought Vessel | Many Partings | buy $0.28 | +0.02 ± 0.03 | no change |  |
 | Thought Vessel | Elanor Gardner | buy $3.14 | +0.02 ± 0.03 | no change |  |
-| Witch of the Moors | Revive the Shire | Food and fellowship deck | +0.02 ± 0.01 | slower |  |
-| Read the Bones | Mentor of the Meek | Food and fellowship deck | +0.03 ± 0.01 | slower |  |
-| Scavenging Ooze | Bilbo, Fellow Conspirator | buy $6.66 | +0.03 ± 0.01 | slower |  |
-| Blossoming Bogbeast | Prize Pig | Food and fellowship deck | +0.03 ± 0.02 | slower |  |
+| Witch of the Moors | Revive the Shire | The Hobbit Bulk (Avatar white box) | +0.02 ± 0.01 | slower |  |
+| Read the Bones | Mentor of the Meek | The Hobbit Bulk (Avatar white box) | +0.03 ± 0.01 | slower |  |
+| Scavenging Ooze | Bilbo, Fellow Conspirator | Scenes (Binder) | +0.03 ± 0.01 | slower |  |
+| Blossoming Bogbeast | Prize Pig | The Hobbit Bulk (Avatar white box) | +0.03 ± 0.02 | slower |  |
 | Read the Bones | Idol of Oblivion | buy $3.70 | +0.03 ± 0.01 | slower |  |
-| Thought Vessel | Prize Pig | Food and fellowship deck | +0.03 ± 0.02 | slower |  |
+| Thought Vessel | Prize Pig | The Hobbit Bulk (Avatar white box) | +0.03 ± 0.02 | slower |  |
 | Read the Bones | Call of the Ring | buy $3.63 | +0.03 ± 0.01 | slower |  |
-| Scavenging Ooze | Revive the Shire | Food and fellowship deck | +0.04 ± 0.01 | slower |  |
+| Scavenging Ooze | Revive the Shire | The Hobbit Bulk (Avatar white box) | +0.04 ± 0.01 | slower |  |
 | Scavenging Ooze | Call of the Ring | buy $3.63 | +0.04 ± 0.01 | slower |  |
 | Tireless Tracker | The Sackville-Bagginses | buy $1.11 | +0.05 ± 0.01 | slower |  |
-| Thought Vessel | Commander's Sphere | Food and fellowship deck | +0.05 ± 0.02 | slower |  |
-| Tireless Tracker | Commander's Sphere | Food and fellowship deck | +0.05 ± 0.02 | slower |  |
+| Blossoming Bogbeast | Lotho, Corrupt Shirriff | buy $9.42 | +0.05 ± 0.02 | slower |  |
+| Tireless Tracker | Commander's Sphere | The Hobbit Bulk (Avatar white box) | +0.05 ± 0.02 | slower |  |
 | Thought Vessel | Lotho, Corrupt Shirriff | buy $9.42 | +0.05 ± 0.02 | slower |  |
-| Witch of the Moors | Trading Post | Food and fellowship deck | +0.05 ± 0.01 | slower |  |
+| Witch of the Moors | Trading Post | The Hobbit Bulk (Avatar white box) | +0.05 ± 0.01 | slower |  |
+| Thought Vessel | Bag End Banquet | Scenes (Binder) | +0.06 ± 0.02 | slower |  |
 | Blossoming Bogbeast | The Battle of Bywater | buy $2.15 | +0.06 ± 0.01 | slower |  |
-| Thought Vessel | Bilbo, Fellow Conspirator | buy $6.66 | +0.06 ± 0.02 | slower |  |
-| Blossoming Bogbeast | Bilbo, Fellow Conspirator | buy $6.66 | +0.06 ± 0.02 | slower |  |
-| Tireless Tracker | Mentor of the Meek | Food and fellowship deck | +0.06 ± 0.01 | slower |  |
+| Thought Vessel | Bilbo, Fellow Conspirator | Scenes (Binder) | +0.06 ± 0.02 | slower |  |
+| Blossoming Bogbeast | Bilbo, Fellow Conspirator | Scenes (Binder) | +0.06 ± 0.02 | slower |  |
+| Tireless Tracker | Mentor of the Meek | The Hobbit Bulk (Avatar white box) | +0.06 ± 0.01 | slower |  |
 | Tireless Tracker | Idol of Oblivion | buy $3.70 | +0.07 ± 0.02 | slower |  |
-| Blossoming Bogbeast | Revive the Shire | Food and fellowship deck | +0.07 ± 0.02 | slower |  |
+| Blossoming Bogbeast | Revive the Shire | The Hobbit Bulk (Avatar white box) | +0.07 ± 0.02 | slower |  |
 | Blossoming Bogbeast | Call of the Ring | buy $3.63 | +0.07 ± 0.02 | slower |  |
 | Tireless Tracker | Call of the Ring | buy $3.63 | +0.08 ± 0.02 | slower |  |
 
@@ -206,7 +206,7 @@ Short roles (below the EDHREC average): Board wipes (2, EDHREC average 4), Card 
 1 Mortify
 1 Murmuring Bosk
 1 Nadier's Nightblade
-1 Prize Pig
+1 Nature's Claim
 1 Necroblossom Snarl
 1 Of Herbs and Stewed Rabbit
 1 Overgrown Tomb
@@ -215,20 +215,20 @@ Short roles (below the EDHREC average): Board wipes (2, EDHREC average 4), Card 
 1 Peregrin Took
 1 Pippin, Warden of Isengard
 4 Plains
-1 Prismatic Ending
+1 Bilbo, Fellow Conspirator
 1 Prosperous Innkeeper
 1 Rampant Growth
-1 Read the Bones
+1 Night's Whisper
 1 Rosie Cotton of South Lane
 1 Samwise Gamgee
 1 Sandsteppe Citadel
 1 Sanguine Bond
 1 Savvy Hunter
 1 Scattered Groves
-1 Night's Whisper
+1 Scavenging Ooze
 1 Shineshadow Snarl
 1 Shire Terrace
-1 Avacyn's Pilgrim
+1 Prize Pig
 1 Sol Ring
 1 Sunpetal Grove
 4 Swamp
@@ -300,7 +300,7 @@ Short roles (below the EDHREC average): Board wipes (2, EDHREC average 4), Card 
 1 Mortify
 1 Murmuring Bosk
 1 Nadier's Nightblade
-1 Prize Pig
+1 Lotho, Corrupt Shirriff
 1 Necroblossom Snarl
 1 Of Herbs and Stewed Rabbit
 1 Overgrown Tomb
@@ -312,17 +312,17 @@ Short roles (below the EDHREC average): Board wipes (2, EDHREC average 4), Card 
 1 Bilbo, Fellow Conspirator
 1 Prosperous Innkeeper
 1 Rampant Growth
-1 Read the Bones
+1 Night's Whisper
 1 Rosie Cotton of South Lane
 1 Samwise Gamgee
 1 Sandsteppe Citadel
 1 Sanguine Bond
 1 Savvy Hunter
 1 Scattered Groves
-1 Night's Whisper
+1 Scavenging Ooze
 1 Shineshadow Snarl
 1 Shire Terrace
-1 Avacyn's Pilgrim
+1 Prize Pig
 1 Sol Ring
 1 Sunpetal Grove
 5 Swamp

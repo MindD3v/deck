@@ -1,13 +1,13 @@
 # Swap proposal: Iroh, Grand Lotus EDH Deck — Budget Storm V4
 
-Generated 2026-12-17 by `scripts/propose_swaps.py` from [iroh-grand-lotus-deck-budget-storm-v4.md](iroh-grand-lotus-deck-budget-storm-v4.md) with plan [iroh-grand-lotus-budget-storm-v4-plan.json](iroh-grand-lotus-budget-storm-v4-plan.json).
+Generated 2026-12-20 by `scripts/propose_swaps.py` from [iroh-grand-lotus-deck-budget-storm-v4.md](iroh-grand-lotus-deck-budget-storm-v4.md) with plan [iroh-grand-lotus-budget-storm-v4-plan.json](iroh-grand-lotus-budget-storm-v4-plan.json).
 Source: binder cards, and singles up to $10 compared separately. Goldfish: seed 20261216, 2,000 normal games, 500 per stress mode, interaction `one_per_turn`. EDHREC: upgraded, optimized pages (1,546 decks).
 
 A swap is kept when the goldfish win turn is not slower (within two standard errors, on the same shuffles) and EDHREC favors the incoming card. The goldfish never casts held removal or protection, so those swaps rest on EDHREC alone. This tool never edits deck files.
 
 ## Is buying worth it?
 
-The package with buying against the binder-only package, on the same shuffles: win turn -0.17 (standard error 0.04, faster), for $2.00 (4 cards). Against the current deck: binder only -0.79 turns (standard error 0.04, faster); with buying -0.96 turns (standard error 0.04, faster).
+The package with buying against the binder-only package, on the same shuffles: win turn -0.27 (standard error 0.04, faster), for $14.01 (3 cards). Against the current deck: binder only -0.79 turns (standard error 0.04, faster); with buying -1.06 turns (standard error 0.04, faster).
 
 The binder-only package is the default. Buying is worth it only when its line says faster, or when EDHREC's case for a card (often removal or protection, which the goldfish holds) is strong.
 
@@ -19,12 +19,12 @@ The binder-only package is the default. Buying is worth it only when its line sa
 | Swan Song | Waterbending Lesson | TLA (Box) | Moves a slot from Counterspells (4, EDHREC average 3) to Card draw (20, EDHREC average 22). Win turn -0.21 (faster), mana by turn 4 +0.0, dead in hand 0% → 1%. In: EDHREC 72%, synergy +0.67. Out: EDHREC 11%, synergy -0.04. Bracket unchanged. |
 | Lightning Greaves | Cycle of Renewal | TLA (Box) | Moves a slot from Protection (3, EDHREC average 2) to Ramp (15, EDHREC average 18). Win turn -0.11 (faster), mana by turn 4 +0.2, dead in hand 0% → 0%. In: EDHREC 72%, synergy +0.65. Out: EDHREC 13%, synergy -0.12. Bracket unchanged. |
 | Mizzix's Mastery | Zuko's Exile | TLA (Box) | Targeted removal. Win turn -0.07 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 65%, synergy +0.59. Out: EDHREC 6%, synergy +0.04. Bracket unchanged. |
-| Nature's Claim | Price of Freedom | TLA (Box) | Targeted removal. Win turn -0.06 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 51%, synergy +0.47. Out: not on EDHREC's page. Bracket unchanged. |
+| Nature's Claim | Introduction to Annihilation | The Hobbit Bulk (Avatar white box) | Targeted removal. Win turn -0.06 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 34%, synergy +0.32. Out: not on EDHREC's page. Bracket unchanged. |
 | Underworld Breach | Regrowth | Cactuar Binder | Recursion. Win turn -0.02 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 10%, synergy +0.06. Out: EDHREC 13%, synergy +0.06. Bracket unchanged. |
 | Alchemist's Refuge | Stormcarved Coast | Cactuar Binder | Land. Win turn -0.02 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 36%, synergy +0.13. Out: EDHREC 10%, synergy +0.05. Bracket unchanged. |
-| Forest | Meditation Pools | TLA (Box) | Land: replaces one Forest. Win turn -0.01 (no change), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 13%, synergy +0.11. Out: basic land. Bracket unchanged. |
+| Forest | Dreamroot Cascade | Bulk (Avatar red box) | Land: replaces one Forest. Win turn -0.01 (no change), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 40%, synergy +0.10. Out: basic land. Bracket unchanged. |
+| Thornspire Verge | Rootbound Crag | Bulk (Avatar red box) | Land. Win turn -0.01 (no change), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 43%, synergy +0.01. Out: EDHREC 13%, synergy +0.05. Bracket unchanged. |
 | Talisman of Curiosity | Hermitic Herbalist | TLA (Box) | Ramp. Win turn -0.00 (no change), mana by turn 4 +0.0, dead in hand 0% → 1%. In: EDHREC 49%, synergy +0.45. Out: EDHREC 12%, synergy -0.03. Bracket unchanged. |
-| Forest | Ba Sing Se | TLA (Box) | Land: replaces one Forest. Win turn +0.00 (no change), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 18%, synergy +0.16. Out: basic land. Bracket unchanged. |
 
 ## Swaps with buying
 
@@ -35,33 +35,33 @@ The binder-only package is the default. Buying is worth it only when its line sa
 | Lightning Greaves | Teachings of the Archaics | buy $0.33 | Moves a slot from Protection (3, EDHREC average 2) to Card draw (20, EDHREC average 22). Win turn -0.17 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 42%, synergy +0.40. Out: EDHREC 13%, synergy -0.12. Bracket unchanged. |
 | Izzet Signet | Cycle of Renewal | TLA (Box) | Ramp. Win turn -0.08 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 72%, synergy +0.65. Out: EDHREC 6%, synergy -0.02. Bracket unchanged. |
 | Mizzix's Mastery | Zuko's Exile | TLA (Box) | Targeted removal. Win turn -0.07 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 65%, synergy +0.59. Out: EDHREC 6%, synergy +0.04. Bracket unchanged. |
-| Nature's Claim | Introduction to Annihilation | buy $0.30 | Targeted removal. Win turn -0.06 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 34%, synergy +0.32. Out: not on EDHREC's page. Bracket unchanged. Against the best binder card for this slot (Price of Freedom): -0.00 (no change). |
-| Alchemist's Refuge | White Lotus Hideout | buy $0.28 | Land. Win turn -0.02 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 51%, synergy +0.47. Out: EDHREC 10%, synergy +0.05. Bracket unchanged. Against the best binder card for this slot (Agna Qel'a): -0.01 (no change). |
+| Nature's Claim | Introduction to Annihilation | The Hobbit Bulk (Avatar white box) | Targeted removal. Win turn -0.06 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 34%, synergy +0.32. Out: not on EDHREC's page. Bracket unchanged. |
+| Mountain | Reliquary Tower | buy $3.98 | Land: replaces one Mountain. Win turn -0.05 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 32%, synergy +0.03. Out: basic land. Bracket unchanged. Against the best binder card for this slot (Rootbound Crag): -0.06 (faster). |
+| Alchemist's Refuge | Training Center | buy $9.70 | Land. Win turn -0.03 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 33%, synergy +0.04. Out: EDHREC 10%, synergy +0.05. Bracket unchanged. Against the best binder card for this slot (Stormcarved Coast): -0.00 (no change). |
 | Underworld Breach | Regrowth | Cactuar Binder | Recursion. Win turn -0.02 (faster), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 10%, synergy +0.06. Out: EDHREC 13%, synergy +0.06. Bracket unchanged. |
-| Forest | Dreamroot Cascade | buy $1.09 | Land: replaces one Forest. Win turn -0.01 (no change), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 40%, synergy +0.10. Out: basic land. Bracket unchanged. Against the best binder card for this slot (Meditation Pools): -0.00 (no change). |
-| Thornspire Verge | Stormcarved Coast | Cactuar Binder | Land. Win turn -0.01 (no change), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 36%, synergy +0.13. Out: EDHREC 13%, synergy +0.05. Bracket unchanged. |
+| Forest | Dreamroot Cascade | Bulk (Avatar red box) | Land: replaces one Forest. Win turn -0.01 (no change), mana by turn 4 +0.0, dead in hand 0% → 0%. In: EDHREC 40%, synergy +0.10. Out: basic land. Bracket unchanged. |
 
 ## Before and after
 
-Each package against the current deck. Average win turn change: binder only -0.79 turns (standard error 0.04, faster); with buying -0.96 turns (standard error 0.04, faster).
+Each package against the current deck. Average win turn change: binder only -0.79 turns (standard error 0.04, faster); with buying -1.06 turns (standard error 0.04, faster).
 
 | Metric | Current | Binder only | With buying |
 | --- | --- | --- | --- |
-| Opening 7 is a keep | 73% | 74% | 75% |
-| Land drop hit on turn 4 | 76% | 78% | 79% |
-| Missing a color, turn 3 | 20% | 17% | 16% |
+| Opening 7 is a keep | 73% | 74% | 74% |
+| Land drop hit on turn 4 | 76% | 79% | 79% |
+| Missing a color, turn 3 | 20% | 17% | 19% |
 | Mana available, turn 4 / turn 6 | 4.2 / 5.8 | 4.3 / 6.3 | 4.3 / 6.2 |
 | Commander cast (median) | 6 | 6 | 6 |
-| Dead cards in hand at turn 6 | 0.25 | 0.18 | 0.20 |
-| Dualcaster combo online (median, reached) | >12 (16%) | >12 (21%) | >12 (23%) |
-| Lesson engine online (median, reached) | >12 (30%) | 12 (52%) | 11 (56%) |
-| Free Lessons online (median, reached) | 9 (76%) | 8 (85%) | 8 (86%) |
-| Win (median, reached by turn 12) | >12 (49%) | 11 (68%) | 11 (71%) |
-| Average win turn (no win counts as 13) | 11.49 | 10.69 | 10.52 |
-| Win, commander removed (median, reached) | >12 (36%) | 12 (58%) | 12 (62%) |
-| Win, wipe (median, reached) | >12 (26%) | >12 (49%) | 12 (56%) |
+| Dead cards in hand at turn 6 | 0.25 | 0.19 | 0.23 |
+| Dualcaster combo online (median, reached) | >12 (16%) | >12 (21%) | >12 (24%) |
+| Lesson engine online (median, reached) | >12 (30%) | 12 (50%) | 11 (53%) |
+| Free Lessons online (median, reached) | 9 (76%) | 8 (85%) | 8 (87%) |
+| Win (median, reached by turn 12) | >12 (49%) | 11 (67%) | 10 (75%) |
+| Average win turn (no win counts as 13) | 11.49 | 10.70 | 10.43 |
+| Win, commander removed (median, reached) | >12 (36%) | 12 (59%) | 12 (63%) |
+| Win, wipe (median, reached) | >12 (26%) | >12 (48%) | 12 (59%) |
 | Rules bracket | 4 (3 Game Changers, 1 two-card combos) | 4 (2 Game Changers, 1 two-card combos) | 4 (2 Game Changers, 1 two-card combos) |
-| Cost | $0 | $0.00 | $2.00 |
+| Cost | $0 | $0.00 | $14.01 |
 
 **Roles** (EDHREC average in parentheses):
 
@@ -72,7 +72,7 @@ Each package against the current deck. Average win turn change: binder only -0.7
 | Targeted removal (10) | 9 | 9 | 9 |
 | Counterspells (3) | 4 | 3 | 3 |
 | Protection (2) | 3 | 2 | 2 |
-| Tutors (8) | 6 | 8 | 7 |
+| Tutors (8) | 6 | 7 | 7 |
 | Recursion (5) | 5 | 4 | 4 |
 
 ## Every swap tested
@@ -109,17 +109,17 @@ Each swap alone against the current deck, on the same shuffles. Win turn change 
 | Preordain | Teachings of the Archaics | buy $0.33 | -0.07 ± 0.03 | faster |  |
 | Opt | True Ancestry | TLA (Box) | -0.07 ± 0.03 | faster |  |
 | Mizzix's Mastery | Zuko's Exile | TLA (Box) | -0.07 ± 0.02 | faster | binder only, with buying |
-| Mizzix's Mastery | Introduction to Annihilation | buy $0.30 | -0.07 ± 0.02 | faster |  |
 | Sleight of Hand | Cycle of Renewal | TLA (Box) | -0.07 ± 0.04 | faster |  |
 | Opt | Teachings of the Archaics | buy $0.33 | -0.06 ± 0.03 | faster |  |
 | Nature's Claim | Zuko's Exile | TLA (Box) | -0.06 ± 0.02 | faster |  |
-| Nature's Claim | Introduction to Annihilation | buy $0.30 | -0.06 ± 0.02 | faster | with buying |
+| Nature's Claim | Introduction to Annihilation | The Hobbit Bulk (Avatar white box) | -0.06 ± 0.02 | faster | binder only, with buying |
 | Preordain | True Ancestry | TLA (Box) | -0.06 ± 0.03 | faster |  |
-| Nature's Claim | Price of Freedom | TLA (Box) | -0.06 ± 0.02 | faster | binder only |
+| Nature's Claim | Price of Freedom | TLA (Box) | -0.06 ± 0.02 | faster |  |
 | Past in Flames | Regrowth | Cactuar Binder | -0.05 ± 0.02 | faster |  |
 | Rite of Flame | Cycle of Renewal | TLA (Box) | -0.05 ± 0.04 | faster |  |
 | Mizzix's Mastery | Price of Freedom | TLA (Box) | -0.05 ± 0.02 | faster |  |
 | Past in Flames | Bala Ged Recovery // Bala Ged Sanctuary | buy $6.71 | -0.05 ± 0.02 | faster |  |
+| Mountain | Reliquary Tower | buy $3.98 | -0.05 ± 0.03 | faster | with buying |
 | Past in Flames | Doc Aurlock, Grizzled Genius | buy $0.36 | -0.04 ± 0.02 | faster |  |
 | Past in Flames | Toph, Hardheaded Teacher | buy $0.96 | -0.04 ± 0.02 | faster |  |
 | Gitaxian Probe | Waterbending Lesson | TLA (Box) | -0.04 ± 0.04 | faster |  |
@@ -127,36 +127,41 @@ Each swap alone against the current deck, on the same shuffles. Win turn change 
 | Arcane Denial | Zuko's Exile | TLA (Box) | -0.04 ± 0.03 | faster |  |
 | Past in Flames | Professor Zei, Anthropologist | TLA (Box) | -0.04 ± 0.02 | faster |  |
 | Lightning Greaves | Archmage of Runes | buy $3.49 | -0.03 ± 0.02 | faster |  |
-| Alchemist's Refuge | White Lotus Hideout | buy $0.28 | -0.02 ± 0.02 | faster | with buying |
+| Alchemist's Refuge | Training Center | buy $9.70 | -0.03 ± 0.02 | faster | with buying |
+| Alchemist's Refuge | White Lotus Hideout | buy $0.28 | -0.02 ± 0.02 | faster |  |
 | Underworld Breach | Regrowth | Cactuar Binder | -0.02 ± 0.02 | faster | binder only, with buying |
 | Alchemist's Refuge | Stormcarved Coast | Cactuar Binder | -0.02 ± 0.02 | faster | binder only |
-| Nature's Claim | Overwhelming Victory | TLE (Box) | -0.02 ± 0.02 | no change |  |
 | Expressive Iteration | Zuko's Exile | TLA (Box) | -0.02 ± 0.02 | no change |  |
 | Underworld Breach | Bala Ged Recovery // Bala Ged Sanctuary | buy $6.71 | -0.02 ± 0.02 | no change |  |
+| Alchemist's Refuge | Dreamroot Cascade | Bulk (Avatar red box) | -0.02 ± 0.02 | no change |  |
 | Alchemist's Refuge | Sulfur Falls | buy $0.36 | -0.01 ± 0.02 | no change |  |
 | Swan Song | Archmage of Runes | buy $3.49 | -0.01 ± 0.02 | no change |  |
 | Gitaxian Probe | Teachings of the Archaics | buy $0.33 | -0.01 ± 0.03 | no change |  |
-| Alchemist's Refuge | Agna Qel'a | TLA (Box) | -0.01 ± 0.02 | no change |  |
-| Alchemist's Refuge | Rootbound Crag | buy $0.35 | -0.01 ± 0.02 | no change |  |
-| Forest | Dreamroot Cascade | buy $1.09 | -0.01 ± 0.02 | no change | with buying |
-| Thornspire Verge | Stormcarved Coast | Cactuar Binder | -0.01 ± 0.02 | no change | with buying |
+| Alchemist's Refuge | Rootbound Crag | Bulk (Avatar red box) | -0.01 ± 0.02 | no change |  |
+| Forest | Dreamroot Cascade | Bulk (Avatar red box) | -0.01 ± 0.02 | no change | binder only, with buying |
+| Thornspire Verge | Stormcarved Coast | Cactuar Binder | -0.01 ± 0.02 | no change |  |
 | Gitaxian Probe | True Ancestry | TLA (Box) | -0.01 ± 0.03 | no change |  |
 | Thornspire Verge | Sulfur Falls | buy $0.36 | -0.01 ± 0.02 | no change |  |
-| Forest | Meditation Pools | TLA (Box) | -0.01 ± 0.02 | no change | binder only |
 | Swan Song | Illuminate History | buy $0.23 | -0.01 ± 0.02 | no change |  |
 | Lightning Greaves | Illuminate History | buy $0.23 | -0.01 ± 0.02 | no change |  |
-| Thornspire Verge | Rootbound Crag | buy $0.35 | -0.01 ± 0.01 | no change |  |
+| Thornspire Verge | Rootbound Crag | Bulk (Avatar red box) | -0.01 ± 0.01 | no change | binder only |
 | Cephalid Coliseum | White Lotus Hideout | buy $0.28 | -0.01 ± 0.02 | no change |  |
 | Flooded Grove | White Lotus Hideout | buy $0.28 | -0.00 ± 0.02 | no change |  |
+| Cephalid Coliseum | Dreamroot Cascade | Bulk (Avatar red box) | -0.00 ± 0.01 | no change |  |
+| Thornspire Verge | Training Center | buy $9.70 | -0.00 ± 0.02 | no change |  |
+| Cephalid Coliseum | Training Center | buy $9.70 | -0.00 ± 0.02 | no change |  |
 | Preordain | Zuko's Exile | TLA (Box) | -0.00 ± 0.03 | no change |  |
 | Talisman of Curiosity | Hermitic Herbalist | TLA (Box) | -0.00 ± 0.02 | no change | binder only |
 | Underworld Breach | Doc Aurlock, Grizzled Genius | buy $0.36 | +0.00 ± 0.02 | no change |  |
+| Flooded Grove | Training Center | buy $9.70 | +0.00 ± 0.02 | no change |  |
 | Rite of Flame | Hermitic Herbalist | TLA (Box) | +0.00 ± 0.03 | no change |  |
 | Thornspire Verge | White Lotus Hideout | buy $0.28 | +0.00 ± 0.02 | no change |  |
-| Alchemist's Refuge | Ba Sing Se | TLA (Box) | +0.00 ± 0.01 | no change |  |
-| Forest | Ba Sing Se | TLA (Box) | +0.00 ± 0.02 | no change | binder only |
+| Flooded Grove | Dreamroot Cascade | Bulk (Avatar red box) | +0.00 ± 0.01 | no change |  |
+| Forest | Ba Sing Se | TLA (Box) | +0.00 ± 0.02 | no change |  |
+| Thornspire Verge | Dreamroot Cascade | Bulk (Avatar red box) | +0.00 ± 0.03 | no change |  |
+| Nature's Claim | Snap | buy $3.14 | +0.01 ± 0.01 | no change |  |
 | Flooded Grove | Stormcarved Coast | Cactuar Binder | +0.01 ± 0.02 | no change |  |
-| Mountain | Lindblum, Industrial Regency // Mage Siege | Final Fantasy (FIN) Binder | +0.01 ± 0.01 | no change |  |
+| Mountain | Fire Nation Palace | buy $1.91 | +0.01 ± 0.01 | no change |  |
 | Cephalid Coliseum | Stormcarved Coast | Cactuar Binder | +0.01 ± 0.02 | no change |  |
 | Flooded Grove | Sulfur Falls | buy $0.36 | +0.01 ± 0.02 | no change |  |
 | Island | Agna Qel'a | TLA (Box) | +0.01 ± 0.02 | no change |  |
@@ -164,8 +169,7 @@ Each swap alone against the current deck, on the same shuffles. Win turn change 
 | Desperate Ritual | Hermitic Herbalist | TLA (Box) | +0.01 ± 0.03 | no change |  |
 | Mountain | White Lotus Hideout | buy $0.28 | +0.01 ± 0.02 | no change |  |
 | Underworld Breach | Professor Zei, Anthropologist | TLA (Box) | +0.01 ± 0.01 | no change |  |
-| Cephalid Coliseum | Agna Qel'a | TLA (Box) | +0.01 ± 0.02 | no change |  |
-| Mountain | Rootbound Crag | buy $0.35 | +0.01 ± 0.01 | no change |  |
+| Mountain | Rootbound Crag | Bulk (Avatar red box) | +0.01 ± 0.01 | no change |  |
 | Izzet Signet | Hermitic Herbalist | TLA (Box) | +0.01 ± 0.02 | no change |  |
 | Mountain | Sulfur Falls | buy $0.36 | +0.01 ± 0.02 | no change |  |
 | Mizzix's Mastery | Doc Aurlock, Grizzled Genius | buy $0.36 | +0.01 ± 0.02 | no change |  |
@@ -174,18 +178,14 @@ Each swap alone against the current deck, on the same shuffles. Win turn change 
 | Opt | Zuko's Exile | TLA (Box) | +0.02 ± 0.03 | no change |  |
 | Mountain | Training Center | buy $9.70 | +0.02 ± 0.02 | slower |  |
 | Nature's Claim | Electro, Assaulting Battery | buy $4.35 | +0.02 ± 0.02 | no change |  |
-| Flooded Grove | Rootbound Crag | buy $0.35 | +0.02 ± 0.02 | no change |  |
-| Thornspire Verge | Agna Qel'a | TLA (Box) | +0.02 ± 0.03 | no change |  |
+| Flooded Grove | Rootbound Crag | Bulk (Avatar red box) | +0.02 ± 0.02 | no change |  |
 | Nature's Claim | Caldera Pyremaw | buy $0.93 | +0.02 ± 0.02 | no change |  |
-| Cephalid Coliseum | Rootbound Crag | buy $0.35 | +0.02 ± 0.02 | no change |  |
-| Flooded Grove | Agna Qel'a | TLA (Box) | +0.03 ± 0.02 | slower |  |
+| Mizzix's Mastery | Toph, Hardheaded Teacher | buy $0.96 | +0.02 ± 0.02 | slower |  |
+| Cephalid Coliseum | Rootbound Crag | Bulk (Avatar red box) | +0.02 ± 0.02 | no change |  |
 | Pyretic Ritual | Hermitic Herbalist | TLA (Box) | +0.03 ± 0.03 | slower |  |
-| Thornspire Verge | Ba Sing Se | TLA (Box) | +0.03 ± 0.02 | slower |  |
 | Mizzix's Mastery | Electro, Assaulting Battery | buy $4.35 | +0.03 ± 0.02 | slower |  |
 | Arcane Denial | Archmage of Runes | buy $3.49 | +0.03 ± 0.02 | slower |  |
-| Cephalid Coliseum | Ba Sing Se | TLA (Box) | +0.03 ± 0.02 | slower |  |
 | Arcane Denial | Illuminate History | buy $0.23 | +0.03 ± 0.03 | slower |  |
-| Flooded Grove | Ba Sing Se | TLA (Box) | +0.04 ± 0.02 | slower |  |
 | Expressive Iteration | Illuminate History | buy $0.23 | +0.06 ± 0.03 | slower |  |
 | Gitaxian Probe | Zuko's Exile | TLA (Box) | +0.06 ± 0.03 | slower |  |
 | Expressive Iteration | Archmage of Runes | buy $3.49 | +0.06 ± 0.03 | slower |  |
@@ -283,9 +283,8 @@ Short roles (below the EDHREC average): Card draw (20, EDHREC average 22), Ramp 
 1 Farseek
 1 Firebending Lesson
 1 Flooded Grove
-4 Forest
-1 Meditation Pools
-1 Ba Sing Se
+5 Forest
+1 Dreamroot Cascade
 1 Frantic Search
 1 Gamble
 1 Gitaxian Probe
@@ -305,7 +304,7 @@ Short roles (below the EDHREC average): Card draw (20, EDHREC average 22), Ramp 
 1 Zuko's Exile
 7 Mountain
 1 Mystical Tutor
-1 Price of Freedom
+1 Introduction to Annihilation
 1 Nature's Lore
 1 Octopus Form
 1 Opt
@@ -330,7 +329,7 @@ Short roles (below the EDHREC average): Card draw (20, EDHREC average 22), Ramp 
 1 Stormcatch Mentor
 1 Waterbending Lesson
 1 Hermitic Herbalist
-1 Thornspire Verge
+1 Rootbound Crag
 1 Three Visits
 1 Twinflame
 1 Regrowth
@@ -348,7 +347,7 @@ Short roles (below the EDHREC average): Card draw (20, EDHREC average 22), Ramp 
 1 Abandon Attachments
 1 Accumulate Wisdom
 1 Aetherflux Reservoir
-1 White Lotus Hideout
+1 Training Center
 1 Arcane Denial
 1 Arcane Signet
 1 Archmage Emeritus
@@ -395,7 +394,8 @@ Short roles (below the EDHREC average): Card draw (20, EDHREC average 22), Ramp 
 1 Mana Geyser
 1 Manamorphose
 1 Zuko's Exile
-7 Mountain
+6 Mountain
+1 Reliquary Tower
 1 Mystical Tutor
 1 Introduction to Annihilation
 1 Nature's Lore
@@ -422,7 +422,7 @@ Short roles (below the EDHREC average): Card draw (20, EDHREC average 22), Ramp 
 1 Stormcatch Mentor
 1 Waterbending Lesson
 1 Talisman of Curiosity
-1 Stormcarved Coast
+1 Thornspire Verge
 1 Three Visits
 1 Twinflame
 1 Regrowth

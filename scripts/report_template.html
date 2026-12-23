@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck Evaluation Form</title>
+<style>
+{{FONTS}}
+:root {
+  color-scheme: light;
+  --paper: #f1f0ec; --paper-2: #e7e5df; --ink: #121212; --ink-2: #4f4d48; --ink-3: #74716a;
+  --dots: #9b988f; --rail: #c8312b;
+  --data: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --read: 'Source Serif 4', Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 56px; scrollbar-color: var(--ink-3) var(--paper-2); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--read); }
+::selection { background: var(--ink); color: var(--paper); }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--dots); }
+a:hover { text-decoration-color: var(--rail); }
+:focus-visible { outline: 2px solid var(--rail); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 56px; }
+
+/* masthead and strip */
+.mast { border-bottom: 6px solid var(--ink); }
+.mast .wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-top: 22px; padding-bottom: 10px; }
+.mast h1 { margin: 0; font: 800 56px/0.9 var(--data); text-transform: uppercase; letter-spacing: -0.01em; }
+.mast .meta { font: 600 15px/1.3 var(--data); text-transform: uppercase; letter-spacing: 0.03em; text-align: right; }
+.strip { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1.5px solid var(--ink); }
+.strip .wrap { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
+.strip a { display: block; padding: 9px 0 7px; font: 700 14px/1 var(--data); text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none; border-bottom: 3px solid transparent; white-space: nowrap; }
+.strip a:hover { border-bottom-color: var(--dots); }
+.strip a.on { border-bottom-color: var(--rail); }
+
+/* section openers: race header */
+section.part { padding: 34px 0 8px; }
+#verdicts { padding-top: 22px; }
+.opener { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; border-bottom: 3px solid var(--ink); padding-bottom: 4px; margin: 0 0 18px; }
+.opener h2 { margin: 0; font: 800 30px/1 var(--data); text-transform: uppercase; letter-spacing: -0.005em; }
+.opener span { font: 600 15px var(--data); text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink-2); text-align: right; }
+.prose { max-width: 68ch; }
+.prose p { margin: 0 0 14px; }
+.lede { font-size: 18px; max-width: 66ch; margin: 0 0 18px; }
+
+/* first viewport */
+.board { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 44px; }
+.glance { border-left: 1.5px solid var(--ink); padding-left: 28px; align-self: start; position: sticky; top: 58px; }
+.glance h3, .split h4, .entry.full h4 { font: 800 21px/1.1 var(--data); text-transform: uppercase; margin: 0 0 10px; padding-bottom: 4px; border-bottom: 3px solid var(--ink); }
+.big { font: 800 66px/1 var(--data); margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+.big span { font-weight: 600; color: var(--ink-3); }
+.big-label { font-size: 15px; margin: 0 0 18px; color: var(--ink-2); }
+.big-label b { color: var(--ink); font-family: var(--data); font-size: 18px; }
+.facts { margin: 0 0 22px; }
+.facts div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 8px 0; border-top: 1px dotted var(--dots); }
+.facts dt { font: 800 22px/1.1 var(--data); font-variant-numeric: tabular-nums; }
+.facts dd { margin: 0; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.key { font-size: 14px; line-height: 1.45; color: var(--ink-2); margin: 0 0 10px; }
+.key b { font: 700 15px var(--data); text-transform: uppercase; color: var(--ink); letter-spacing: 0.02em; }
+
+/* entries */
+.entry { border-top: 2px solid var(--ink); padding: 10px 0 12px; }
+.entry-head { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+.cloth { width: 52px; height: 52px; display: grid; place-items: center; font: 800 32px/1 var(--data); color: #fff; }
+.post-1 { background: #d3302b; }
+.post-2 { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.post-3 { background: #1f5fae; }
+.post-4 { background: #e9c43b; color: var(--ink); }
+.post-5 { background: #2e7d46; }
+.who { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.who h3 { margin: 0; font: 800 25px/1.05 var(--data); text-transform: uppercase; }
+.who h3 a { text-decoration: none; }
+.who h3 a:hover { text-decoration: underline; text-decoration-color: var(--rail); }
+.who span { font: 500 15px var(--data); color: var(--ink-2); }
+.call { text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
+.call b { display: block; font: 800 17px/1.1 var(--data); text-transform: uppercase; letter-spacing: 0.02em; }
+.call span { font: 500 14px var(--data); color: var(--ink-2); }
+
+table { border-collapse: collapse; width: 100%; font: 500 16px/1.3 var(--data); font-variant-numeric: tabular-nums; }
+th, td { padding: 4px 12px 4px 0; text-align: left; vertical-align: baseline; }
+thead th { font: 700 12px var(--data); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); border-bottom: 1.5px solid var(--ink); padding-top: 8px; }
+tbody td, tbody th { border-bottom: 1px dotted var(--dots); }
+.n { text-align: right; white-space: nowrap; }
+.runs { margin-top: 6px; table-layout: fixed; }
+@media (min-width: 1001px) { .board .entry + .entry .runs thead th { font-size: 0; line-height: 0; padding: 0; border-bottom-width: 1.5px; } }
+.runs thead th:nth-child(1) { width: 142px; }
+.runs thead th:nth-child(n+2):nth-child(-n+4) { width: 96px; }
+.runs thead th:nth-last-child(2) { width: 84px; }
+.runs.wide thead th:nth-child(n+5):nth-child(-n+8) { width: 92px; }
+.runs .note { line-height: 1.3; }
+.runs tbody th { font-weight: 700; text-transform: uppercase; white-space: nowrap; width: 130px; }
+.runs .note { color: var(--ink-2); padding-left: 18px; }
+.runs .gain { color: var(--ink-2); }
+.mark { display: inline-block; width: 9px; height: 9px; margin-right: 8px; vertical-align: 1px; box-shadow: inset 0 0 0 1.5px var(--dots); }
+tr.pick th, tr.pick td { font-weight: 800; color: var(--ink); }
+tr.pick .mark { background: var(--ink); box-shadow: none; }
+.entry.full { padding: 14px 0 30px; }
+.entry.full + .entry.full { margin-top: 10px; }
+.entry.full .meta { font-size: 14px; color: var(--ink-2); margin: 8px 0 4px 66px; }
+.entry.full h4 { font-size: 18px; margin: 26px 0 6px; border-bottom-width: 2px; }
+.hint { font-size: 14px; color: var(--ink-2); margin: 0 0 4px; max-width: 80ch; }
+.swaps td.in { font-weight: 700; }
+.swaps td.src { color: var(--ink-2); }
+.swaps td.src.buy { color: var(--ink); font-weight: 700; }
+.m { text-align: center; width: 64px; }
+.box { position: relative; display: inline-block; width: 13px; height: 13px; box-shadow: inset 0 0 0 1.5px var(--ink); vertical-align: -1px; }
+.box.on { background: var(--ink); }
+.split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 44px; }
+.measures { table-layout: fixed; }
+.measures thead th:first-child { width: 46%; }
+.measures tbody th { font-weight: 500; }
+.measures td.n { white-space: normal; }
+.blind { font-size: 15px; line-height: 1.5; margin: 0 0 14px; color: var(--ink-2); }
+.blind b { color: var(--ink); font-weight: 600; }
+details.import { border-top: 1px dotted var(--dots); padding: 8px 0; }
+details.import:last-child { border-bottom: 1px dotted var(--dots); }
+details.import summary { cursor: pointer; font: 700 16px var(--data); text-transform: uppercase; letter-spacing: 0.03em; }
+details.import summary:hover { color: var(--rail); }
+details.import pre { margin: 8px 0 0; max-height: 300px; overflow: auto; background: var(--paper-2); padding: 10px 14px; font: 500 15px/1.4 var(--data); }
+button.copy { font: 700 13px var(--data); text-transform: uppercase; letter-spacing: 0.05em; background: transparent; color: var(--ink); border: 1.5px solid var(--ink); padding: 5px 10px; margin-top: 8px; cursor: pointer; transition: background 160ms ease-out, color 160ms ease-out; }
+button.copy:hover { background: var(--ink); color: var(--paper); }
+button.copy:active { transform: translateY(1px); }
+
+/* package lists and buy list */
+.strip .gap { flex: 0 0 1px; background: var(--dots); margin: 8px 0; }
+.decks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 44px; }
+.deck { border-top: 2px solid var(--ink); padding: 10px 0 14px; }
+.deck-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.deck-head h3 { margin: 0; font: 800 22px/1.05 var(--data); text-transform: uppercase; }
+.deck-head h3 a { text-decoration: none; }
+.deck-head h3 a:hover { text-decoration: underline; text-decoration-color: var(--rail); }
+.deck-head .sum { font: 600 15px var(--data); color: var(--ink-2); }
+.cloth.small { width: 34px; height: 34px; font-size: 21px; }
+.swaps.list { margin-top: 6px; table-layout: fixed; }
+.swaps.list th:nth-child(1) { width: 29%; } .swaps.list th:nth-child(2) { width: 33%; }
+.swaps.list th:nth-child(4) { width: 84px; }
+.deck details.import { margin-top: 8px; }
+.buys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; margin-bottom: 22px; }
+.buyblock h3 { font: 800 20px/1.1 var(--data); text-transform: uppercase; margin: 0; padding-bottom: 4px; border-bottom: 2px solid var(--ink); }
+.buyblock h3 span { font-weight: 500; font-size: 15px; color: var(--ink-2); text-transform: none; margin-left: 8px; }
+.buyblock pre { margin: 10px 0 0; background: var(--paper-2); padding: 10px 14px; font: 500 16px/1.45 var(--data); white-space: pre-wrap; }
+
+/* pull list */
+.find { margin: 6px 0 4px; display: flex; gap: 12px; align-items: baseline; }
+.find label { font: 700 13px var(--data); text-transform: uppercase; letter-spacing: 0.05em; }
+.find input { font: 500 16px var(--data); padding: 5px 8px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); min-width: 260px; }
+.pull h3 { font: 800 20px/1.1 var(--data); text-transform: uppercase; margin: 22px 0 4px; }
+.pull h3 span { font-weight: 500; font-size: 14px; color: var(--ink-2); text-transform: none; margin-left: 8px; }
+.pull table { table-layout: fixed; }
+.pull th:nth-child(1) { width: 25%; } .pull th:nth-child(2) { width: 16%; } .pull th:nth-child(3) { width: 14%; }
+.pull th:nth-child(4) { width: 18%; } .pull th:nth-child(5) { width: 15%; }
+.pull td.short { font-weight: 700; color: var(--rail); }
+.pull td.short span { font-weight: 500; color: var(--ink-2); }
+
+/* story sections */
+.layers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); margin: 10px 0 18px; }
+.layers div { padding: 12px 22px 6px 0; }
+.layers div + div { padding-left: 22px; border-left: 1px dotted var(--dots); }
+.layers h3 { margin: 0 0 6px; font: 800 20px/1.1 var(--data); text-transform: uppercase; }
+.layers p { margin: 0 0 10px; font-size: 16px; }
+.layers code, .prose code, td code, ul.lines code { font: 600 0.95em var(--data); background: var(--paper-2); padding: 0 4px; }
+.chart td { padding-top: 7px; padding-bottom: 7px; }
+.chart td:first-child { width: 120px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.chart td:nth-child(2) { font: 400 16px/1.45 var(--read); }
+.chart td:last-child { color: var(--ink-2); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; }
+ul.lines { list-style: none; padding: 0; margin: 0; }
+ul.lines li { padding: 8px 0; border-top: 1px dotted var(--dots); font-size: 16px; }
+ul.lines li b { font: 700 16px var(--data); text-transform: uppercase; letter-spacing: 0.02em; margin-right: 6px; }
+footer { margin-top: 40px; border-top: 6px solid var(--ink); }
+footer .wrap { display: flex; justify-content: space-between; gap: 20px; padding-top: 12px; padding-bottom: 40px; font: 600 14px var(--data); text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink-2); }
+
+@media (max-width: 1000px) {
+  .wrap { padding: 0 22px; }
+  .board, .split, .two, .decks, .buys { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .glance { position: static; border-left: 0; padding-left: 0; border-top: 2px solid var(--ink); padding-top: 12px; }
+  .layers { grid-template-columns: 1fr; }
+  .layers div + div { padding-left: 0; border-left: 0; border-top: 1px dotted var(--dots); }
+  .mast h1 { font-size: 40px; }
+  .entry-head { grid-template-columns: 44px minmax(0, 1fr); }
+  .cloth { width: 44px; height: 44px; font-size: 27px; }
+  .call { grid-column: 2; text-align: left; }
+  .entry.full .meta { margin-left: 0; }
+  .scroll { overflow-x: auto; }
+  .runs { min-width: 640px; }
+  .runs .note { white-space: nowrap; }
+  .swaps { min-width: 820px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <h1>Deck Evaluation Form</h1>
+  <div class="meta">Goldfish card · {{DATE}}<br>Seed {{SEED}} · 2,000 games per deck</div>
+</div></header>
+<nav class="strip" aria-label="Sections"><div class="wrap">
+  <a href="#verdicts">Summary</a><a href="#binder">Binder only</a><a href="#buying">Binder + buy</a><a href="#buy">Buy list</a><span class="gap" aria-hidden="true"></span><a href="#entries">Per deck</a><a href="#aang">Aang plan</a><a href="#pull">Pull list</a><a href="#method">How it was run</a><a href="#timeline">Timeline</a><a href="#blind">Blind spots</a><a href="#open">Open decisions</a>
+</div></nav>
+
+<main class="wrap">
+<section class="part" id="verdicts" aria-labelledby="h-verdicts">
+  <div class="opener"><h2 id="h-verdicts">Summary</h2><span>Current · binder only · binder + buy</span></div>
+  <div class="board">
+    <div>
+      <p class="lede">{{LEDE}}</p>
+      <div class="scroll">{{VERDICTS}}</div>
+    </div>
+    <aside class="glance" aria-label="Summary">
+      <h3>The card at a glance</h3>
+      {{GLANCE}}
+      <h3>Reading a line</h3>
+      <p class="key"><b>Avg win turn:</b> the average turn the deck wins; a game with no win by turn 12 counts as 13. Lower is faster.</p>
+      <p class="key"><b>Turns saved:</b> how much sooner the package wins than the current deck, on the same shuffles.</p>
+      <p class="key"><b>Won by T12:</b> share of 2,000 games won by turn 12.</p>
+      <p class="key"><b>Bold line:</b> the package to take. Entries run from the biggest gain to the smallest.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="part" id="binder" aria-labelledby="h-binder">
+  <div class="opener"><h2 id="h-binder">Binder only</h2><span>Free swaps, every card already in a binder</span></div>
+  <p class="hint">From: the binder the card sits in. Saved alone: turns saved when the swap is tested by itself (a minus sign means slower). The <a href="#pull">pull list</a> has the printings by binder.</p>
+  <div class="decks">{{BINDER_LIST}}</div>
+</section>
+
+<section class="part" id="buying" aria-labelledby="h-buying">
+  <div class="opener"><h2 id="h-buying">Binder + buy</h2><span>Binder swaps plus singles up to $10</span></div>
+  <p class="hint">A price in From means the card is bought. Some binder swaps differ from the binder-only package, because a bought card took their slot.</p>
+  <div class="decks">{{BUYING_LIST}}</div>
+</section>
+
+<section class="part" id="buy" aria-labelledby="h-buy">
+  <div class="opener"><h2 id="h-buy">Buy list</h2><span>Paste into TCGplayer Mass Entry</span></div>
+  {{BUY_LIST}}
+</section>
+
+<section class="part" id="entries" aria-labelledby="h-entries">
+  <div class="opener"><h2 id="h-entries">Per deck</h2><span>Every measure, both packages side by side</span></div>
+  <div class="scroll">{{ENTRIES}}</div>
+</section>
+
+<section class="part" id="aang" aria-labelledby="h-aang">
+  <div class="opener"><h2 id="h-aang">Aang: a change of plan</h2><span>Research and a one-off test, December 20</span></div>
+  <div class="prose">
+    <p>Aang v3 flips its commander the hard way: water, earth, fire and air bending all in one turn. That happens in only 41% of goldfish games by turn 12, and most of the deck waits on it. The best swap package saves 0.16 turns, so small swaps were not going to fix it.</p>
+    <p>EDHREC's optimized Aang decks flip him with <b>Moonmist</b> instead, a 2-mana instant that transforms every Human (86% of combo decks, 76% of Ally decks). Then they win with the Appa airbend loop or <b>Searing Touch</b>, which costs nothing once Aang is flipped and deals unlimited damage. The Aang plan file now follows that plan, and the goldfish models the Moonmist flip, the flipped side's {W}{U}{B}{R}{G} cost reduction, and staying flipped for a combo turn.</p>
+  </div>
+  <div class="split">
+    <div>
+      <h3>Four swaps tested</h3>
+      <table class="swaps"><thead><tr><th scope="col">Out</th><th scope="col">In</th><th scope="col">From</th><th scope="col">Why</th></tr></thead>
+      <tbody>
+        <tr><td>Momo, Friendly Flier</td><td class="in">Moonmist</td><td class="src buy">buy $2.35</td><td>Flips Aang without four bends</td></tr>
+        <tr><td>Return to Nature</td><td class="in">Searing Touch</td><td class="src buy">buy $2.08</td><td>Free with Aang flipped: unlimited damage</td></tr>
+        <tr><td>Gran-Gran</td><td class="in">Toph, Hardheaded Teacher</td><td class="src buy">buy $0.95</td><td>Earthbends on every spell</td></tr>
+        <tr><td>Barrels of Blasting Jelly</td><td class="in">Redirect Lightning</td><td class="src">binder</td><td>Protects the combo</td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <h3>Measured on the same shuffles</h3>
+      <table class="measures"><thead><tr><th scope="col">Measure</th><th scope="col" class="n">v3</th><th scope="col" class="n">+ Moon&shy;mist</th><th scope="col" class="n">+ Searing</th><th scope="col" class="n">All 4</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Won by turn 12</th><td class="n">47%</td><td class="n">51%</td><td class="n">55%</td><td class="n">57%</td></tr>
+        <tr><th scope="row">Aang flipped by turn 12</th><td class="n">41%</td><td class="n">60%</td><td class="n">60%</td><td class="n">58%</td></tr>
+        <tr><th scope="row">Average win turn</th><td class="n">12.22</td><td class="n">12.11</td><td class="n">11.90</td><td class="n">11.88</td></tr>
+        <tr><th scope="row">Turns saved</th><td class="n">0.00</td><td class="n">0.11</td><td class="n">0.32</td><td class="n">0.34</td></tr>
+        <tr><th scope="row">Won, commander removed</th><td class="n">28%</td><td class="n">31%</td><td class="n">36%</td><td class="n">37%</td></tr>
+        <tr><th scope="row">Won, board wipe</th><td class="n">7%</td><td class="n">10%</td><td class="n">17%</td><td class="n">18%</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <div class="prose">
+    <p class="blind"><b>Why the proposal above doesn't list these:</b> the swap tool only replaces a card with one that fills the same role (ramp, removal, draw), and Moonmist and Searing Touch have none. These numbers come from a one-off test with the same seed and shuffles as the proposal. The optimized lists also run tutors (Mystical, Enlightened, Worldly) to find the combo; those are sleeved in other decks and were not tested.</p>
+  </div>
+</section>
+
+<section class="part" id="pull" aria-labelledby="h-pull">
+  <div class="opener"><h2 id="h-pull">Pull list</h2><span>{{PULL_COUNT}}</span></div>
+  <p class="hint">Every binder card a package uses, by the binder it sits in. Package names which swap list wants it: the binder-only package, the package with buying, or the Aang Moonmist test.</p>
+  <p class="find"><label for="find">Find a card, deck or binder</label><input id="find" type="search" autocomplete="off" placeholder="Type to filter"></p>
+  <div class="scroll">{{PULLS}}</div>
+</section>
+
+<section class="part" id="method" aria-labelledby="h-method">
+  <div class="opener"><h2 id="h-method">How it was run</h2><span>Three layers, run from the repo root</span></div>
+  <div class="prose">
+    <p>The old deck analyses were prompts: each run was an opinion with made-up scores, two runs could disagree, and versions could not be compared. They were replaced by measurements that come out the same every run, so v4 and v5 of a deck can be compared, and every evaluation ends in a list of swaps.</p>
+  </div>
+  <div class="layers">
+    <div><h3>Scorecard</h3>
+      <p>Counts roles (lands, ramp, draw, removal, wipes, protection, tutors), the mana curve and colored sources, and works out the rules bracket under the December 14, 2026 Commander Brackets, with reasons.</p>
+      <p>Compares the list with EDHREC's Upgraded and Optimized pages and finds combos one card away with Commander Spellbook. <code>deck_scorecard.py</code></p></div>
+    <div><h3>Goldfish</h3>
+      <p>Plays the deck alone thousands of times on fixed seeds: London mulligan, lands, ramp, draw, tutors and the plan file's engines and win conditions.</p>
+      <p>{{RUNS}}. Two stress modes: commander removed the first time it lands, and a board wipe on turn 5 or 6. <code>goldfish.py</code></p></div>
+    <div><h3>Swap proposal</h3>
+      <p>Cut candidates are cards EDHREC rarely plays with the commander; adds come from the binders or from singles up to $10. Each swap is tested alone on the same shuffles ({{TESTED}} in all), then as a package.</p>
+      <p>A swap is kept when the deck is not slower and EDHREC favors the new card. <code>propose_swaps.py</code></p></div>
+  </div>
+  <div class="prose">
+    <p>Sources go in order: binder cards first, then singles to buy. Cards sleeved in another deck and precons are not used yet. Every proposal is built twice, binder only and with buying, and the two are compared on the same shuffles, so it is clear whether buying is a lot better or only a little.</p>
+  </div>
+</section>
+
+<section class="part" id="timeline" aria-labelledby="h-timeline">
+  <div class="opener"><h2 id="h-timeline">Timeline</h2><span>December 15 to 21, 2026</span></div>
+  <div class="scroll"><table class="chart">
+    <thead><tr><th scope="col">Date</th><th scope="col">What happened</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      <tr><td>Dec 15</td><td>Design agreed: replace the prompt analyses with a scorecard, a goldfish and a swap tester. Power target set to Bracket 4 under the new brackets.</td><td>Plan written</td></tr>
+      <tr><td>Dec 16</td><td>Scorecard and goldfish built and run on Y'shtola v5.</td><td>Bracket 4 by its two-card combos; light ramp (9); win median turn 11</td></tr>
+      <tr><td>Dec 17</td><td>Scorecard and goldfish on the other four decks, with a plan file each. Food and Fellowship matched to its sleeves; Motivated Pony out for Witch's Oven.</td><td>All five decks Bracket 4; every goldfish win slower than turn 7</td></tr>
+      <tr><td>Dec 17</td><td>Swap proposals built and run on all five decks, binder only and then with buying.</td><td>Buying adds little for most decks</td></tr>
+      <tr><td>Dec 17</td><td>Iroh switched to a Lesson-focused plan after research showed Iroh decks run about 20 Lessons; Lesson flashback fixed in the goldfish.</td><td>Iroh's win by turn 12 from 49% to 68% with binder swaps</td></tr>
+      <tr><td>Dec 20</td><td>New sleeved export for Food and Fellowship (Assemble the Entmoot out for a Forest) and a new collection export with reorganized binders.</td><td>All proposals rerun</td></tr>
+      <tr><td>Dec 20</td><td>Aang research: optimized Aang decks flip him with Moonmist, then win with the Appa loop or Searing Touch. Aang plan changed to match; the goldfish now models the flip from a card and the flipped side's cost reduction.</td><td>Four swaps save 0.34 turns, against 0.16 for the best proposal</td></tr>
+      <tr><td>Dec 21</td><td>Choco v3, Food and Fellowship v3 and Y'shtola v6 sleeved with their binder-only packages. Scorecard, goldfish and proposals rerun on the new versions.</td><td>Each within 0.02 turns of its prediction; no binder swap left that helps</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="part" id="blind" aria-labelledby="h-blind">
+  <div class="opener"><h2 id="h-blind">Blind spots</h2><span>Read every number with these in mind</span></div>
+  <div class="two">
+    <ul class="lines">
+      <li><b>No opponents.</b> Nothing is blocked, countered or removed outside the two stress modes, so real games run longer. The speeds compare decks and versions; they do not place a deck in a bracket.</li>
+      <li><b>Held interaction.</b> Removal, counterspells and protection are held (or cast once a turn for decks whose engine triggers on spells), so swaps among them rest on EDHREC, not the goldfish.</li>
+      <li><b>Opponents' turns.</b> Cards that work on other players' turns (Seedborn Muse, Tataru Taru's Treasure) look worse than they are.</li>
+    </ul>
+    <ul class="lines">
+      <li><b>Scry and surveil</b> draw nothing, and untap effects are ignored.</li>
+      <li><b>Plan files.</b> Engines and win conditions are what each deck's plan file says; each entry lists what its plan leaves out.</li>
+      <li><b>Cutoffs are first guesses.</b> Cut candidates (EDHREC inclusion under 5%, synergy at or below 0) have not been calibrated against real games yet.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="part" id="open" aria-labelledby="h-open">
+  <div class="opener"><h2 id="h-open">Open decisions</h2><span>Nothing here edits a deck file</span></div>
+  <div class="two">
+    <ul class="lines">
+      <li><b>Pick the swaps</b> for Iroh v5 and Aang v4, then write each new version. Choco v3, Food and Fellowship v3 and Y'shtola v6 are sleeved; more speed there means buying.</li>
+      <li><b>New collection export:</b> the current one still lists the cards just sleeved as binder cards, and the cards just cut as sleeved.</li>
+      <li><b>Aang v4:</b> the Moonmist package (three singles to buy, about $5.40, plus Redirect Lightning from the binder) or the proposal's binder swaps.</li>
+      <li><b>Review the plan files</b> for Food, Choco, Aang and Iroh (drafts).</li>
+      <li><b>Fix tag misses</b> in <code>manual_tags.json</code> (Sleight of Hand, Accumulate Wisdom).</li>
+    </ul>
+    <ul class="lines">
+      <li><b>Calibrate:</b> compare these speeds with how the decks feel in real games, then tune the cut cutoffs.</li>
+      <li><b>Swap tool:</b> let it test cards the plan file names, such as Moonmist, even when no role matches.</li>
+      <li><b>More sources:</b> cards from other tracked decks and precons, with the donor's loss shown.</li>
+      <li><b>Archive</b> <code>deck-analysis/</code> and <code>solitaire_test.py</code> once the new results line up with the old reports.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Built {{DATE}} by scripts/build_report.py</span><span>Rerun after new goldfish or proposal runs</span></div></footer>
+
+<script>
+document.querySelectorAll("button.copy").forEach(b => b.addEventListener("click", async () => {
+  const text = document.getElementById(b.dataset.copy).textContent;
+  const label = b.textContent;
+  try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
+  catch { getSelection().selectAllChildren(document.getElementById(b.dataset.copy)); b.textContent = "Selected, press Cmd+C"; }
+  setTimeout(() => { b.textContent = label; }, 1800);
+}));
+const find = document.getElementById("find");
+find.addEventListener("input", () => {
+  const q = find.value.trim().toLowerCase();
+  document.querySelectorAll(".pull").forEach(box => {
+    let shown = 0;
+    box.querySelectorAll("tbody tr").forEach(tr => { const on = !q || tr.dataset.find.includes(q); tr.hidden = !on; shown += on; });
+    box.hidden = !shown;
+  });
+});
+const links = [...document.querySelectorAll(".strip a")];
+const watch = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("section.part").forEach(s => watch.observe(s));
+</script>
+</body>
+</html>

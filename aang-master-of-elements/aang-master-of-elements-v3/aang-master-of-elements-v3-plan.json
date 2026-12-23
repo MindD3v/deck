@@ -1,14 +1,28 @@
 {
-  "_comment": "Goldfish plan for Aang v3 (see deck-evaluation-plan.md). Bending is tracked per turn: airbend and earthbend from cards entering or resolving, firebend from attacking firebenders (adds red mana), waterbend from activations paid with leftover mana after combat (waterbend can also tap creatures and artifacts to pay; the sim pays with mana only). When all four happen in one turn Avatar Aang transforms; at the next upkeep he flips back for 4 damage to each opponent, 4 cards and 4 life. Not modeled: the back face's cost reduction, Iroh's flashback, casting from exile (Appa tokens, Fire Lord Zuko), Gran-Gran's looting, Mystic Remora.",
+  "_comment": "Goldfish plan for Aang (see README.md). Game plan: flip Aang, then win with the Appa airbend loop or Searing Touch. Aang flips two ways: all four bending types in one turn, or Moonmist (cast with leftover mana after combat, so its damage prevention costs nothing). Bending is tracked per turn: airbend and earthbend from cards entering or resolving, firebend from attacking firebenders (adds red mana), waterbend from activations paid with leftover mana after combat (waterbend can also tap creatures and artifacts to pay; the sim pays with mana only). While flipped, spells cost {W}{U}{B}{R}{G} less. At the next upkeep he flips back for 4 damage to each opponent, 4 cards and 4 life, unless a winning combo that needs the flipped side has every piece in hand or on the battlefield. Not modeled: Iroh's flashback, casting from exile (Appa tokens, Fire Lord Zuko), Gran-Gran's looting, Mystic Remora, opponents' upkeeps (the real flip back can happen on an opponent's upkeep).",
   "goals": [
-    {"name": "Aang transformed", "type": "flag", "note": "All four bending types in one turn with Avatar Aang on the battlefield."},
+    {"name": "Aang transformed", "type": "flag", "note": "Avatar Aang flipped: all four bending types in one turn, or Moonmist."},
     {
       "name": "Appa combo",
       "type": "combo",
-      "any_of": [["Appa, Steadfast Guardian", "Aang, the Last Airbender", "Avatar Aang // Aang, Master of Elements"]],
+      "any_of": [
+        ["Appa, Steadfast Guardian", "Aang, Swift Savior", "Avatar Aang // Aang, Master of Elements"],
+        ["Appa, Steadfast Guardian", "Aang, the Last Airbender", "Avatar Aang // Aang, Master of Elements"],
+        ["Appa, Steadfast Guardian", "Aang, Airbending Master", "Avatar Aang // Aang, Master of Elements"],
+        ["Appa, Steadfast Guardian", "Appa, Loyal Sky Bison", "Avatar Aang // Aang, Master of Elements"]
+      ],
       "requires_transformed": true,
       "wins": true,
-      "note": "Appa and Aang, the Last Airbender airbend each other for free while Aang's back face reduces costs: unbounded Ally tokens and casts from exile."
+      "note": "Appa and another airbender airbend each other for free while Aang's back face reduces costs: unbounded Ally tokens, enters and casts."
+    },
+    {
+      "name": "Searing Touch combo",
+      "type": "combo",
+      "from_hand": true,
+      "any_of": [["Searing Touch", "Avatar Aang // Aang, Master of Elements"]],
+      "requires_transformed": true,
+      "wins": true,
+      "note": "With Aang flipped, Searing Touch with buyback costs nothing: unbounded damage at instant speed."
     },
     {
       "name": "Ally engine",
@@ -23,6 +37,9 @@
     "card": "Avatar Aang // Aang, Master of Elements",
     "needs": ["water", "earth", "fire", "air"],
     "goal": "Aang transformed",
+    "flip_cards": ["Moonmist"],
+    "back_reduction": "WUBRG",
+    "stay_for_combo": true,
     "upkeep": {"drain": 4, "draw": 4, "gain": 4}
   },
   "replacements": [
@@ -42,6 +59,7 @@
     {"name": "Yue waterbends", "requires": ["Yue, the Moon Spirit"], "cost": 5, "per_turn": 1, "missing_bend": "water", "steps": [{"bend": "water"}]}
   ],
   "effects": {
+    "Moonmist": {"etb": [{"transform": true}]},
     "Aang, Swift Savior": {"etb": [{"bend": "air"}]},
     "Aang, the Last Airbender": {"etb": [{"bend": "air"}]},
     "Appa, Steadfast Guardian": {"etb": [{"bend": "air"}]},

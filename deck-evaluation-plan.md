@@ -551,6 +551,35 @@ Binder-only swaps now: Sidequest: Catch a Fish → Avacyn's Pilgrim, Nature's Cl
 - All five tracked deck files match their sleeved binders, apart from basics (ManaBox doesn't list them in deck binders) and a second Command Tower listed in the Food deck binder (the sleeved export has one).
 - Binder contents changed (for example Bilbo, Fellow Conspirator is now in Scenes (Binder), and Cactuar Binder gained shock lands), so the Layer 3 proposals from before this export are out of date.
 
+### 2026-12-20: Layer 3 rerun on all decks with the new collection
+
+Same settings as before: `--source any --max-price 10`, seed 20261216; Iroh with `--max-swaps 10`.
+
+| Deck | Binder only (average win turn) | With buying | Change from the last run |
+| --- | --- | --- | --- |
+| Y'shtola v5 | 10.79 → 10.72 | 10.69, $9.65 | None |
+| Aang v3 | 12.23 → 12.07 | 12.06, $0.55 | None |
+| Chocobo v2 | 10.05 → 9.87 | 9.78, $9.52 | Same swaps from new homes: Breeding Pool and Hallowed Fountain from Cactuar Binder, Dreamroot Cascade from Bulk (Avatar red box). Buying fell from $15.00 to $9.52. |
+| Food and Fellowship v2 | 11.32 → 11.22 | 11.21, $9.42 | Bilbo, Fellow Conspirator is now free (Scenes) for Prismatic Ending. Prize Pig takes Sidequest's slot, Night's Whisper takes Read the Bones' slot. Avacyn's Pilgrim dropped out. Buying adds Lotho, Corrupt Shirriff ($9.42) for Nature's Claim, no faster. |
+| Iroh v4 | 11.49 → 10.70 | 10.43, $14.01 | Free now: Introduction to Annihilation (white box) for Nature's Claim, Dreamroot Cascade and Rootbound Crag (red box). Price of Freedom, Meditation Pools and Ba Sing Se dropped out. Buying is 0.27 turns faster than binder only: Teachings of the Archaics ($0.33), Reliquary Tower ($3.98), Training Center ($9.70). |
+
+- Iroh still has the largest gain: win by turn 12 from 49% to 67% (binder only) or 75% (with buying).
+- Food's binder package is a little slower than the 2026-12-20 morning run (11.16) because the swaps changed; it is still faster than the current deck.
+
+### 2026-12-21: Three decks sleeved with their binder-only packages
+
+New ManaBox exports for Choco v3, Food and Fellowship v3 and Y'shtola v6 (in `manabox/`). Each one is the previous version plus exactly its binder-only package from the 2026-12-20 proposals. New deck files and plan files (copied, comment updated) are in `chocobo-budget-v3/`, `food-and-fellowship-v3/` and `yshtola-nights-blessed-v6/`; `decks.json` points the existing binder names at them until the next collection export renames the binders. Scorecard, goldfish and `propose_swaps.py --source any --max-price 10` rerun on all three.
+
+| Deck | Predicted by the proposal | Measured (average win turn, won by turn 12) | Next proposal |
+| --- | --- | --- | --- |
+| Choco v3 | 9.87 | 9.89, 94% | Binder: 1 swap, no change. Buying: 0.11 turns faster for $20.43 (5 cards); cutting Seedborn Muse drops it to Bracket 3. |
+| Food and Fellowship v3 | 11.22 | 11.23, 73% | Binder: 5 swaps, no change. Buying: 0.06 turns faster than binder only for $25.13 (5 cards). |
+| Y'shtola v6 | 10.72 | 10.71, 78% | Binder: 1 swap, no change. Buying: no faster ($12.17, 4 cards). |
+
+- The goldfish agrees with itself: each sleeved deck measures within 0.02 turns of its prediction.
+- The binders have nothing left that speeds these three decks up. Further gains come from buying, or from changing the plan, as with Aang.
+- The collection export is from 2026-12-20, so it still shows the cards just sleeved as binder cards. Replace it with a new export before the next proposals for the other decks.
+
 ## Sources
 
 
