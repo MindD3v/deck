@@ -1,0 +1,143 @@
+{
+  "_comment": "Goldfish plan for Thorin, King of Durin's Folk v2 (see README.md). Thorin's Treasure is modeled as a creature_etb trigger (tokens and non-Dwarves included, since nearly every creature here is a Dwarf). Xorn is modeled as one more Treasure per creature entry while Thorin is out. The sim spends Treasure the turn it is made, so Thorin's +1/+0 per artifact token is a flat +1 anthem, a stand-in for holding one token. Diamond Pick-Axe is assumed equipped. Not modeled: holding Treasure for a bigger pump, Equipment bonuses and equip costs, Storied, Bifur's trigger doubling, Balin and Giott card flow, Smaug's attack damage, evasion (every attack is unblocked anyway). interaction hold: removal waits for a target. v2 additions: Hammers of Moradin's myriad copies as 4 damage to one opponent on its attack; Gimli of the Glittering Caves and Goldvein Pick (assumed equipped) on combat damage; Depala as a +1 anthem; Minas Tirith's draw. Not modeled: double strike, Boros Charm (held).",
+  "goals": [
+    {
+      "name": "Treasure engine",
+      "type": "engine",
+      "commander": true,
+      "count": 1,
+      "cards": [
+        "Xorn",
+        "Magda, Brazen Outlaw",
+        "Glóin, Dwarf Emissary",
+        "Fíli the Pathfinder",
+        "Diamond Pick-Axe"
+      ],
+      "note": "Thorin on the battlefield with a second card that makes Treasure or Dwarves every turn."
+    },
+    {
+      "name": "Damage",
+      "type": "damage"
+    }
+  ],
+  "triggers": [
+    {
+      "card": "Thorin, King of Durin's Folk",
+      "on": "creature_etb",
+      "treasure": 1
+    },
+    {
+      "card": "Xorn",
+      "on": "creature_etb",
+      "requires": "Thorin, King of Durin's Folk",
+      "treasure": 1
+    },
+    {
+      "card": "Fíli the Pathfinder",
+      "on": "creature_etb",
+      "nontoken": true,
+      "tokens": 1,
+      "power": 2
+    },
+    {
+      "card": "Magda, Brazen Outlaw",
+      "on": "attack",
+      "treasure": "attackers"
+    },
+    {
+      "card": "Glóin, Dwarf Emissary",
+      "on": "spell",
+      "max_per_turn": 1,
+      "treasure": 1
+    },
+    {
+      "card": "Diamond Pick-Axe",
+      "on": "attack",
+      "treasure": 1
+    },
+    {
+      "card": "Smaug the Magnificent",
+      "on": "upkeep",
+      "treasure": 1
+    },
+    {
+      "card": "The Misty Mountains Cold",
+      "on": "upkeep",
+      "max_per_turn": 1,
+      "treasure": 1
+    },
+    {
+      "card": "Hammers of Moradin",
+      "on": "attack",
+      "self_attacks": true,
+      "drain_one": 4
+    },
+    {
+      "card": "Gimli of the Glittering Caves",
+      "on": "combat_damage",
+      "treasure": 1
+    },
+    {
+      "card": "Goldvein Pick",
+      "on": "combat_damage",
+      "treasure": 1
+    }
+  ],
+  "anthems": {
+    "Thorin, King of Durin's Folk": 1,
+    "Magda, Brazen Outlaw": 1,
+    "The Arkenstone // Seek the Heart": 1,
+    "Flowering of the White Tree": 1,
+    "An Unexpected Party // At the Door": 2,
+    "Depala, Pilot Exemplar": 1
+  },
+  "effects": {
+    "Dori, Bearer of Friends": {
+      "etb": [
+        [
+          "treasure",
+          1
+        ]
+      ]
+    },
+    "Dwarven Shortsword": {
+      "etb": [
+        [
+          "tokens",
+          1
+        ]
+      ]
+    },
+    "Big Score": {
+      "draw": 2,
+      "discard": 1
+    },
+    "Seize the Spoils": {
+      "draw": 2,
+      "discard": 1
+    }
+  },
+  "interaction": "hold",
+  "keep_cards": [],
+  "protected": [
+    "Xorn",
+    "Smaug the Magnificent",
+    "The Arkenstone // Seek the Heart"
+  ],
+  "replacements": [],
+  "activations": [
+    {
+      "card": "Minas Tirith",
+      "requires": [
+        "Minas Tirith"
+      ],
+      "cost": 2,
+      "per_turn": 1,
+      "steps": [
+        {
+          "draw": 1
+        }
+      ]
+    }
+  ]
+}

@@ -14,6 +14,16 @@ The sleeved set as of **2026-12-21**. Each deck file matches its ManaBox export 
 | Iroh v4 | Iroh, Grand Lotus | Temur (U R G) | [`iroh-grand-lotus-deck-budget-storm-v4.md`](iroh-grand-lotus/iroh-grand-lotus-budget-storm-v4/iroh-grand-lotus-deck-budget-storm-v4.md) | `Uncle Iroh (budget-storm) v4 (1).txt` | 4: Dualcaster combo | over 12, 49% |
 | Aang v3 | Avatar Aang // Aang, Master of Elements | Five colors | [`aang-master-of-elements-v3.md`](aang-master-of-elements/aang-master-of-elements-v3/aang-master-of-elements-v3.md) | `Aang, master of elements v3 (1).txt` | 4: combo | over 12, 47% |
 
+**Drafted, not sleeved:** Thorin (Thorin, King of Durin's Folk, Boros R W), built from [the build plan](thorin-king-of-durins-folk/thorin-king-of-durins-folk-build-plan.md) and [the Bracket 3 upgrade path](thorin-king-of-durins-folk/thorin-king-of-durins-folk-bracket-3-path.md). All three are rules bracket 1 (fits 3), with no Game Changers or combos.
+
+| Version | What it is | Binder / buy | Goldfish win (median turn, won by turn 12) |
+| --- | --- | --- | --- |
+| [v1](thorin-king-of-durins-folk/thorin-king-of-durins-folk-v1/thorin-king-of-durins-folk-v1.md) | first draft | 76 / 24 (about $34) | 12, 67% |
+| [v2](thorin-king-of-durins-folk/thorin-king-of-durins-folk-v2/thorin-king-of-durins-folk-v2.md) | v1 + stage 1 (6 swaps) | 70 / 30 (about $48) | 11, 73% |
+| [v3](thorin-king-of-durins-folk/thorin-king-of-durins-folk-v3/thorin-king-of-durins-folk-v3.md) | v2 + stage 2 (7 swaps) | 64 / 36 (about $178) | 11, 79% |
+
+v1 and v2 stay in the working tree until the Thorin folder is committed. Add the sleeved version to the table above and `decks.json` once it is exported.
+
 Choco, Food and Y'shtola were each sleeved with exactly the binder-only package from their 2026-12-20 proposal. Iroh and Aang did not change.
 
 | Deck | Before | Predicted | Measured after sleeving |
@@ -28,22 +38,9 @@ The goldfish agrees with itself: each sleeved deck measured within 0.02 turns of
 
 **Precons** (kept intact, never a source of free cards): Counter Blitz (Bant, Tidus / Yuna), Limit Break (Naya, Cloud / Tifa), Revival Trance (Mardu, Terra / Celes), The Hosts of Mordor (Grixis, Sauron / Saruman), Riders of Rohan (Jeskai, Aragorn / Éowyn), Elven Council (blue-green), Red-White and Blue-Black (partial).
 
-## Goal: one deck per three-color combination
+## Long-term goals
 
-| Combo | Colors | Deck |
-| --- | --- | --- |
-| Esper | W U B | Y'shtola v6 |
-| Bant | W U G | Choco v3; Counter Blitz precon |
-| Temur | U R G | Iroh v4 |
-| Abzan | W B G | Food and Fellowship v3 |
-| Grixis | U B R | The Hosts of Mordor precon |
-| Naya | W R G | Limit Break precon |
-| Mardu | W B R | Revival Trance precon |
-| Jeskai | W U R | Riders of Rohan precon |
-| **Sultai** | U B G | none. Owned commander: Sin, Spira's Punishment (binder) |
-| **Jund** | B R G | none. No Jund commander owned, and no three-color Jund cards in the binders |
-
-Open question: whether precons count toward the goal. If not, the free binder commanders are Grixis: Kefka, Fire Lord Azula, Mai and Zuko, Edea, Baron Vladimir Harkonnen; Naya: Gishath, Samut; Mardu: Kaalia of the Vast, Squall; Jeskai: Gandalf, Party Guest, Sokka and Suki. Dual lands are not the bottleneck: each combination has 34 to 43 free dual lands (2026-12-20 export).
+One deck of my own for each three-color combination (precons don't count): 4 of 10 done. Status, candidate commanders and next steps are in [`long-term-goals.md`](long-term-goals.md).
 
 ## How decks are evaluated
 
@@ -111,7 +108,7 @@ All requests use a generic User-Agent. Caches: `edhrec_cache.json` and `spellboo
 
 1. `python3 scripts/propose_swaps.py <deck.md> --source any --max-price 10`
 2. Pick swaps, write `<deck>-vN+1/` (deck file plus a copied plan file), sleeve it, export it to `manabox/`, and point `decks.json` at the new file.
-3. Rerun `deck_scorecard.py` and `goldfish.py` on the new deck, then `build_dashboard.py` and `build_report.py`.
+3. Rerun `deck_scorecard.py` and `goldfish.py` on the new deck.
 
 ## Open items
 
